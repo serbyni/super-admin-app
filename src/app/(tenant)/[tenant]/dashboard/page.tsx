@@ -53,22 +53,20 @@ async function Dashboard({
     staff: can(ability, "staff.manage"),
   };
   const locale = await applyOwnerLocale();
-  const [t, tn, tc] = await Promise.all([
-    getTranslations("dashboard"),
-    getTranslations("nav"),
-    getTranslations("common"),
-  ]);
+  const [t, tn] = await Promise.all([getTranslations("dashboard"), getTranslations("nav")]);
   const country = new Intl.DisplayNames([locale], { type: "region" });
   const api = serverApi();
   const cafe = await api.cafes.mine(tenant);
   if (!cafe) notFound();
   const c = cafePalette(cafe.seed);
   // Only what this role may read (the database refuses the rest anyway).
-  const [menu, floor, site] = await Promise.all([
+  const [menu, floor, site, staff] = await Promise.all([
     may.menu ? api.menu.get(tenant) : null,
     may.tables ? api.tables.floor(tenant) : null,
     may.website ? api.website.get(tenant) : null,
+    may.staff ? api.staff.list(tenant) : null,
   ]);
+  const team = (staff?.members ?? []).filter((m) => !m.isOwner);
   const today = may.orders ? await api.orders.board(tenant, "day").catch(() => null) : null;
   const totals = dayTotals(today?.orders ?? []);
   const newOrders = (today?.orders ?? []).filter((o) => o.status === "new").length;
@@ -83,8 +81,6 @@ async function Dashboard({
     : JSON.stringify(site.draft) !== JSON.stringify(site.published)
       ? "unpublishedChanges"
       : "published";
-  /** Modules not built yet. */
-  const soon = may.staff ? [{ icon: "group", title: tn("staff"), body: t("staffBody") }] : [];
   const allModules: {
     show: boolean;
     href: string;
@@ -160,6 +156,21 @@ async function Dashboard({
               },
             ]
           : []),
+      ],
+    },
+    {
+      show: may.staff,
+      href: `${base}/staff`,
+      icon: "group",
+      title: tn("staff"),
+      cta: t("manageStaff"),
+      stats: [
+        { label: t("staffMembers"), value: team.length },
+        { label: t("staffOnShift"), value: team.filter((m) => !m.paused && m.onShift).length },
+        {
+          label: t("staffInvites"),
+          value: staff?.invites.length ?? 0,
+        },
       ],
     },
   ];
@@ -244,29 +255,6 @@ async function Dashboard({
             </Link>
           ))}
         </div>
-
-        {soon.length > 0 && (
-          <div className="grid grid-cols-1 gap-md sm:grid-cols-2">
-            {soon.map((n) => (
-              <div
-                key={n.title}
-                className="flex items-center gap-md rounded-xl bg-surface-container-lowest p-md opacity-80 shadow-sm"
-              >
-                <Icon name={n.icon} className="text-icon-xl text-outline" />
-
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold text-on-surface">{n.title}</span>
-
-                  <span className="block text-body-sm text-on-surface-variant">{n.body}</span>
-                </span>
-
-                <span className="text-caption font-semibold text-outline uppercase">
-                  {tc("soon")}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
 
         <Suspense fallback={<StatsSkeleton />}>
           <StatsSection

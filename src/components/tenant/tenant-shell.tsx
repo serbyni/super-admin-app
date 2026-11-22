@@ -61,7 +61,7 @@ function cafeNav(
         </Suspense>
       ),
     },
-    { section: "staff", href: `${base}/staff`, icon: "group", label: t("staff"), soon: true },
+    { section: "staff", href: `${base}/staff`, icon: "group", label: t("staff") },
     { section: "settings", href: `${base}/settings`, icon: "settings", label: t("settings") },
   ];
   return all.filter((n) => sections.includes(n.section));

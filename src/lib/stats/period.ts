@@ -68,3 +68,6 @@ export function delta(current: number, previous: number): number | null {
   if (!previous) return null;
   return ((current - previous) / previous) * 100;
 }
+
+/** Current time in ms (server pages after connection(): "x ago" labels rendered with this). */
+export const nowMs = () => Date.now();
