@@ -50,17 +50,11 @@ function useRun() {
   return { pending, errors, setErrors, run };
 }
 
+/** Role label: built-in roles translated until renamed. */
 function useRoleName() {
   const t = useTranslations("roles");
-  return (r: {
-    key?: string | null;
-    roleKey?: string | null;
-    name?: string | null;
-    roleName?: string | null;
-  }) =>
-    roleLabel({ key: r.key ?? r.roleKey ?? null, name: r.name ?? r.roleName ?? null }, (k) =>
-      t(`builtin.${k}`),
-    );
+  return (key: string | null, name: string | null) =>
+    roleLabel({ key, name }, (k) => t(`builtin.${k}`));
 }
 
 /* ── Members ────────────────────────────────────────────────────────────── */
@@ -128,7 +122,7 @@ export function MembersTab({
                 className={`inline-flex items-center gap-xs rounded-full px-sm py-xs text-caption font-semibold ${m.isOwner ? "bg-primary-container text-on-primary-container" : "bg-surface-container text-on-surface"}`}
               >
                 {m.isOwner ? <Icon name="lock" className="text-icon-sm" /> : null}
-                {roleName(m)}
+                {roleName(m.roleKey, m.roleName)}
               </span>
               {m.isOwner ? null : (
                 <span className="text-caption text-on-surface-variant">
@@ -331,7 +325,7 @@ export function InvitesTab({ ctx, invites, now }: { ctx: Ctx; invites: Invite[];
                   <span className="min-w-0">
                     <span className="block truncate font-semibold text-on-surface">{i.email}</span>
                     <span className="block text-caption text-on-surface-variant">
-                      {roleName(i)} ·{" "}
+                      {roleName(i.roleKey, i.roleName)} ·{" "}
                       {i.emailSentAt
                         ? `${t("colSent")} ${format.relativeTime(new Date(i.emailSentAt), now)}`
                         : t("notSent")}
@@ -539,7 +533,7 @@ function MemberForm({
                   : "bg-surface-container text-on-surface-variant hover:bg-surface-container-high"
               }`}
             >
-              {roleName(r)}
+              {roleName(r.key, r.name)}
             </button>
           ))}
         </div>
