@@ -31,7 +31,8 @@ async function NoAccess({
   const [t, tn] = await Promise.all([getTranslations("access"), getTranslations("nav")]);
   const cafe = await serverApi().cafes.mine(tenant);
   if (!cafe) notFound();
-  const off = !access.onShift;
+  const paused = access.paused;
+  const off = !paused && !access.onShift;
   const next = access.nextShift;
   const days = t("days").split("|");
   const when = next
@@ -45,12 +46,17 @@ async function NoAccess({
 
   return (
     <TenantShell cafe={cafe} email={access.user.email} active="no-access">
-      <PageHeader title={off ? t("offShiftTitle") : t("title")} />
+      <PageHeader title={paused ? t("pausedTitle") : off ? t("offShiftTitle") : t("title")} />
       <section className="flex max-w-card-md flex-col gap-md rounded-xl bg-surface-container-lowest p-lg shadow-sm">
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-container text-on-surface-variant">
-          <Icon name={off ? "schedule" : "lock"} className="text-icon-xl" />
+          <Icon
+            name={paused ? "pause_circle" : off ? "schedule" : "lock"}
+            className="text-icon-xl"
+          />
         </span>
-        <p className="text-body-md text-on-surface">{off ? t("offShiftBody") : t("body")}</p>
+        <p className="text-body-md text-on-surface">
+          {paused ? t("pausedBody") : off ? t("offShiftBody") : t("body")}
+        </p>
         {off && next && when ? (
           <p className="rounded-lg bg-surface-container-low px-md py-sm text-body-md font-semibold text-on-surface">
             {t("nextShift", { name: next.name, when, time: next.starts })}
@@ -70,7 +76,7 @@ async function NoAccess({
                 }
                 className="inline-flex items-center gap-xs rounded-full bg-surface-container px-md py-xs text-body-sm font-semibold text-on-surface hover:bg-surface-container-high"
               >
-                {s === "settings" && off ? t("profile") : tn(s)}
+                {s === "settings" && (off || paused) ? t("profile") : tn(s)}
                 <Icon name="arrow_forward" className="text-icon-md" flipRtl />
               </Link>
             ))}

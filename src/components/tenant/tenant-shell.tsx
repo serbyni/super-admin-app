@@ -5,6 +5,7 @@ import { AccessProvider } from "@/components/access/access-provider";
 import { visibleSections, type Section } from "@/lib/access/permissions";
 import { roleLabel } from "@/lib/access/schema";
 import { getTenantAccess } from "@/lib/access/server";
+import { CafeSwitcher } from "./cafe-switcher";
 import { AppShell, type ShellNavItem } from "@/components/shell/app-shell";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { tenantDashboard } from "@/lib/auth/routes";
@@ -91,12 +92,32 @@ export async function TenantShell({
     getTenantAccess(cafe.slug),
   ]);
   const member = access && access !== "signed-out" ? access : null;
+  // Staff working in several cafés get a switcher (owners have one café).
+  const cafes =
+    member && !member.isOwner
+      ? await serverApi()
+          .staff.myCafes()
+          .catch(() => [])
+      : [];
   const permissions = member?.permissions ?? [];
   const c = cafePalette(cafe.seed);
   const nav = cafeNav(cafe.slug, tn, visibleSections(permissions), cafe.menuMode === "menu_only");
   const activeHref = nav.find((n) => n.href.endsWith(`/${active}`))?.href ?? nav[0].href;
   return (
     <AppShell
+      switcher={
+        <CafeSwitcher
+          current={cafe.slug}
+          label={ts("switchCafe")}
+          cafes={cafes.map((x) => ({
+            slug: x.slug,
+            name: x.name,
+            seed: x.seed,
+            paused: x.paused,
+            role: roleLabel({ key: x.roleKey, name: x.roleName }, (k) => tr(k)),
+          }))}
+        />
+      }
       homeHref={nav[0].href}
       nav={nav}
       active={activeHref}

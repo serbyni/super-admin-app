@@ -146,6 +146,8 @@ export class AuthService {
    */
   async homePath(next?: string | null): Promise<string> {
     const target = safeNext(next);
+    // Invitation links: anyone signed in goes back to accept it.
+    if (target && /^\/join\/[a-f0-9]{64}$/.test(target)) return target;
     if (await this.admins.isPlatformAdmin()) {
       return target && isAdminPath(target) ? target : ROUTES.adminHome;
     }

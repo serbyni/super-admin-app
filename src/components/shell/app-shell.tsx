@@ -28,6 +28,8 @@ type Props = {
   accent?: { background: string; color: string };
   /** Extra content above "Sign out" (e.g. signed-in email, "Powered by Serbi"). */
   footer?: ReactNode;
+  /** Under the brand (e.g. the café switcher of staff working in several cafés). */
+  switcher?: ReactNode;
   /** Texts of the frame (default English: admin console). */
   labels?: ShellLabels;
   children: ReactNode;
@@ -109,6 +111,7 @@ export function AppShell({
   active,
   accent,
   footer,
+  switcher,
   labels = EN_LABELS,
   children,
 }: Props) {
@@ -131,6 +134,7 @@ export function AppShell({
           </span>
         </summary>
         <div className="flex flex-col gap-sm px-gutter pb-md">
+          {switcher}
           <NavList nav={nav} active={active} accent={accent} soon={labels.soon} />
           {footer}
           <SignOut label={labels.signOut} />
@@ -139,9 +143,13 @@ export function AppShell({
 
       {/* Desktop: sidebar */}
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-e border-surface-container-high bg-surface-container-lowest p-md md:flex">
-        <Link href={homeHref} className="mb-xl flex items-center gap-sm px-sm">
+        <Link
+          href={homeHref}
+          className={`flex items-center gap-sm px-sm ${switcher ? "mb-sm" : "mb-xl"}`}
+        >
           {brand}
         </Link>
+        {switcher ? <div className="mb-lg">{switcher}</div> : null}
         <div className="flex-1 overflow-y-auto">
           <NavList nav={nav} active={active} accent={accent} soon={labels.soon} />
         </div>

@@ -1571,6 +1571,7 @@
     "askOwner": "Demandez au propriétaire du café de vous envoyer une nouvelle invitation.",
     "ownerTitle": "Vous êtes propriétaire d'un café",
     "ownerBody": "Un propriétaire ne peut pas rejoindre un autre café comme membre. Utilisez une autre adresse e-mail.",
-    "goHome": "Aller à mon tableau de bord"
+    "goHome": "Aller à mon tableau de bord",
+    "joining": "Connexion à l'équipe…"
   }
 }

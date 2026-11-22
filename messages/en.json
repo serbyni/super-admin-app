@@ -1571,6 +1571,7 @@
     "askOwner": "Ask the café owner to send you a new invitation.",
     "ownerTitle": "You own a café",
     "ownerBody": "Café owners can't join another café as staff. Use a different e-mail address.",
-    "goHome": "Go to my dashboard"
+    "goHome": "Go to my dashboard",
+    "joining": "Joining…"
   }
 }
