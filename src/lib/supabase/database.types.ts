@@ -578,6 +578,42 @@ export type Database = {
         }[];
       };
       get_my_access: { Args: { p_slug: string }; Returns: Json };
+      get_my_staff: { Args: { p_slug: string }; Returns: Json };
+      get_my_staff_stats: { Args: { p_from: string; p_slug: string; p_to: string }; Returns: Json };
+      invite_my_staff: {
+        Args: {
+          p_access: string;
+          p_email: string;
+          p_locale: string;
+          p_role_id: string;
+          p_shift_ids: string[];
+          p_slug: string;
+        };
+        Returns: Json;
+      };
+      resend_my_invite: { Args: { p_id: string; p_slug: string }; Returns: Json };
+      revoke_my_invite: { Args: { p_id: string; p_slug: string }; Returns: undefined };
+      set_my_member: {
+        Args: {
+          p_access: string;
+          p_role_id: string;
+          p_shift_ids: string[];
+          p_slug: string;
+          p_user_id: string;
+        };
+        Returns: undefined;
+      };
+      pause_my_member: {
+        Args: { p_paused: boolean; p_slug: string; p_user_id: string };
+        Returns: undefined;
+      };
+      remove_my_member: { Args: { p_slug: string; p_user_id: string }; Returns: undefined };
+      get_invite: { Args: { p_token: string }; Returns: Json };
+      accept_invite: { Args: { p_token: string }; Returns: string };
+      invite_for_email: { Args: { p_id: string }; Returns: Json };
+      mark_invite_sent: { Args: { p_id: string; p_token: string }; Returns: undefined };
+      touch_my_presence: { Args: { p_slug: string }; Returns: undefined };
+      get_my_cafes: { Args: never; Returns: Json };
       get_my_cafe_slugs: { Args: never; Returns: string[] };
       get_my_roles: { Args: { p_slug: string }; Returns: Json };
       save_my_role: {

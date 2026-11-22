@@ -10,6 +10,7 @@ export const accessSchema = z.object({
   isOwner: z.boolean(),
   access: z.enum(["always", "shifts"]).catch("always"),
   onShift: z.boolean(),
+  paused: z.boolean().catch(false),
   nextShift: z
     .object({ name: z.string(), inDays: num, day: num, starts: z.string() })
     .nullable()

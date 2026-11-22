@@ -10,6 +10,10 @@ export const DATA_ERROR_CODES = [
   "conflict", // unique violation (23505)
   "in_use",
   "name_taken", // e.g. a menu tag with the same name
+  "already_member", // staff invite: already in the café
+  "already_invited", // staff invite: an open invitation exists
+  "is_owner", // staff invite: owners can't join another café as staff
+  "email_mismatch", // accepting an invitation with another e-mail
 
   "stale_list",
   "profile_already_completed",

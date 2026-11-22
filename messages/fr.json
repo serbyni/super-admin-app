@@ -1427,5 +1427,24 @@
       "manager": "Gérant",
       "waiter": "Serveur"
     }
+  },
+  "inviteEmail": {
+    "subject": "{inviter} vous invite à rejoindre {cafe} sur Serbi",
+    "preview": "Rejoignez {cafe} en tant que {role}.",
+    "badge": "Invitation",
+    "heroLabel": "Invitation d'équipe",
+    "heroTitle": "Rejoignez {cafe}",
+    "title": "Vous êtes invité·e !",
+    "intro": "{inviter} vous invite à rejoindre l'équipe de {cafe} en tant que {role}.",
+    "details": "Invitation",
+    "cafe": "Café",
+    "role": "Rôle",
+    "expires": "Valable jusqu'au",
+    "button": "Accepter l'invitation",
+    "how": "Vous choisirez votre nom et votre mot de passe (ou vous vous connecterez si vous avez déjà un compte Serbi) avec cette adresse : {email}.",
+    "ignore": "Vous ne vous y attendiez pas ? Ignorez simplement cet e-mail — rien ne se passe sans vous.",
+    "why": "Vous recevez cet e-mail car {cafe} a invité {email} dans son équipe sur Serbi.",
+    "tagline": "Serbi — menus et commandes pour cafés",
+    "signOff": "À très vite,"
   }
 }
