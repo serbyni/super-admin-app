@@ -1427,5 +1427,276 @@
       "manager": "Manager",
       "waiter": "Waiter"
     }
+  },
+  "landing": {
+    "meta": {
+      "title": "Serbi — Digital menu, orders and team for cafés",
+      "description": "Create your café's digital menu in minutes: a QR code per table, live orders, a menu in 3 languages, a website and team management. Free during launch."
+    },
+    "nav": {
+      "features": "Features",
+      "how": "How it works",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "signIn": "Sign in",
+      "start": "Create my café",
+      "dashboard": "My dashboard",
+      "menu": "Menu",
+      "skip": "Skip to content"
+    },
+    "hero": {
+      "badge": "Free during launch",
+      "title": "Your menu, your orders and your team —",
+      "titleAccent": "in one QR code.",
+      "subtitle": "Serbi gives your café a beautiful digital menu in French, Arabic and English, live table orders and a clear dashboard for the whole team.",
+      "ctaStart": "Create my café",
+      "ctaDemo": "See the demo",
+      "trustFree": "No credit card",
+      "trustTime": "Ready in 10 minutes",
+      "trustLanguages": "FR · AR · EN",
+      "phoneAlt": "A café's digital menu on a phone",
+      "boardAlt": "The live orders board"
+    },
+    "problem": {
+      "eyebrow": "The problem",
+      "title": "Paper menus cost more than you think",
+      "items": {
+        "reprint": {
+          "title": "Reprinting at every change",
+          "body": "A price changes, a dish sells out: redo everything, or cross it out with a pen."
+        },
+        "language": {
+          "title": "Guests who can't read the menu",
+          "body": "Tourists, students, families: not everyone reads the same language."
+        },
+        "rush": {
+          "title": "Orders lost at rush hour",
+          "body": "Waiters run, the queue grows, and tables wait without being served."
+        }
+      },
+      "cta": "There's a simpler way"
+    },
+    "solution": {
+      "eyebrow": "The solution",
+      "title": "Everything your café needs, in one place",
+      "intro": "One tool for the menu, tables, orders, website and team — built for cafés and small restaurants.",
+      "features": {
+        "menu": {
+          "title": "Digital menu in 3 languages",
+          "body": "French, Arabic and English, with photos, options and tags. Updated in one click."
+        },
+        "book": {
+          "title": "3D book menu",
+          "body": "For cafés that only want to show their menu: a real book guests can leaf through."
+        },
+        "qr": {
+          "title": "A QR code per table",
+          "body": "Print your table codes: guests scan, and the café knows where to serve."
+        },
+        "orders": {
+          "title": "Live orders",
+          "body": "Sound, notifications and a real-time board. GPS check for table orders."
+        },
+        "website": {
+          "title": "Café website",
+          "body": "A polished home page with your hours, specialities and contact details."
+        },
+        "staff": {
+          "title": "Team, roles and shifts",
+          "body": "Invite your waiters and give them just the access they need, during their shifts."
+        },
+        "stats": {
+          "title": "Statistics",
+          "body": "Revenue, items sold, peak hours and your best team members."
+        },
+        "hours": {
+          "title": "Hours and menu-only mode",
+          "body": "Orders open and close with your hours — or turn them off."
+        }
+      },
+      "spotlight": {
+        "menu": {
+          "title": "A menu that makes guests hungry",
+          "body": "Guests see your dishes in photos, in their language, with options and allergens.",
+          "points": [
+            "FR · AR · EN translations, Arabic right-to-left",
+            "Hide sold-out items in one tap",
+            "Categories, tags and icons that look like you"
+          ],
+          "alt": "A café's menu on a phone"
+        },
+        "orders": {
+          "title": "Orders that come to you",
+          "body": "Every order arrives with its table number. The team accepts, prepares and serves from one screen.",
+          "points": [
+            "Sound and notification as soon as an order arrives",
+            "Move tables, take payment, track timings",
+            "Receipt e-mailed to the guest"
+          ],
+          "alt": "The orders board"
+        },
+        "team": {
+          "title": "An organised team",
+          "body": "Each member sees only what they need, only during their shifts.",
+          "points": [
+            "Custom roles: manager, waiter, barista…",
+            "Work shifts, pause access in one click",
+            "Who accepted and served what, member by member"
+          ],
+          "alt": "The Team page"
+        }
+      },
+      "flipHint": "Hover or tap a card to see the screen."
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Online in three steps",
+      "steps": {
+        "create": {
+          "title": "Create your café",
+          "body": "Name, address, colour: your space is ready in two minutes."
+        },
+        "menu": {
+          "title": "Add your menu",
+          "body": "Start from our template or your own menu, with photos and translations."
+        },
+        "qr": {
+          "title": "Print your QR codes",
+          "body": "Put them on the tables: the first orders come in."
+        }
+      },
+      "cta": "Get started now",
+      "note": "Nothing to install: a browser is enough."
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Free during launch",
+      "intro": "Enjoy every feature at no cost during the launch period.",
+      "plan": {
+        "name": "Launch",
+        "price": "0",
+        "period": "during launch",
+        "badge": "Everything included",
+        "includes": {
+          "menu": "Digital menu in 3 languages and book menu",
+          "qr": "Unlimited QR codes per table",
+          "orders": "Live orders and notifications",
+          "website": "Café website",
+          "staff": "Team, roles and shifts",
+          "stats": "Detailed statistics"
+        }
+      },
+      "ctaStart": "Create my café",
+      "ctaContact": "Contact us",
+      "later": "Prices will be announced before the end of the launch. You'll be told in advance, with no commitment."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "You may be wondering…",
+      "items": {
+        "hardware": {
+          "q": "Do I need special hardware?",
+          "a": "No. A phone, tablet or computer with a browser is enough to run the café. Guests scan the QR code with their phone."
+        },
+        "languages": {
+          "q": "Which languages is the menu in?",
+          "a": "French, Arabic and English. Write your menu in your language and add translations whenever you like; Arabic is shown right-to-left."
+        },
+        "payment": {
+          "q": "Do guests pay online?",
+          "a": "Not yet: payment happens at the counter or at the table, and the team marks the order as paid."
+        },
+        "orders": {
+          "q": "Can I only show my menu, without orders?",
+          "a": "Yes. Menu-only mode shows your menu (as a list or a book) without ordering."
+        },
+        "staff": {
+          "q": "How does the team work?",
+          "a": "Invite each member by e-mail, choose their role and shifts. You can pause or remove access at any time."
+        },
+        "data": {
+          "q": "Where is my data?",
+          "a": "Your data is hosted securely and never sold. See our privacy policy and data processing agreement."
+        },
+        "cost": {
+          "q": "How much will it cost after launch?",
+          "a": "Prices will be announced before the end of the launch, with notice. You're free to leave whenever you want."
+        }
+      },
+      "dataLinks": "Privacy · Data processing"
+    },
+    "final": {
+      "title": "Ready to modernise your café?",
+      "body": "Create your digital menu today. It's free during launch.",
+      "cta": "Create my café",
+      "demo": "See the demo"
+    },
+    "footer": {
+      "tagline": "The digital menu, orders and team for cafés.",
+      "product": "Product",
+      "company": "Serbi",
+      "legal": "Legal",
+      "about": "About",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "dpa": "Data processing",
+      "rights": "© {year} Serbi. All rights reserved.",
+      "demo": "Demo café"
+    },
+    "scene": {
+      "alt": "A phone shows a café menu next to a QR code and a cup of coffee; orders come in.",
+      "cafe": "Café Serbi",
+      "categories": ["Coffee", "Tea", "Pastries"],
+      "items": [
+        {
+          "name": "Cappuccino",
+          "price": "4.500 TND"
+        },
+        {
+          "name": "Pine nut tea",
+          "price": "5.000 TND"
+        },
+        {
+          "name": "Espresso",
+          "price": "2.500 TND"
+        },
+        {
+          "name": "Makroudh",
+          "price": "1.500 TND"
+        },
+        {
+          "name": "Lemonade",
+          "price": "4.000 TND"
+        }
+      ],
+      "qr": "Scan me",
+      "orderTitle": "New order",
+      "orders": ["Table 4 · 2 × Cappuccino", "Table 7 · Pine nut tea", "Takeaway · Espresso"]
+    },
+    "numbers": {
+      "languages": {
+        "value": "3",
+        "label": "languages: French, Arabic, English"
+      },
+      "minutes": {
+        "value": "10",
+        "label": "minutes to go live"
+      },
+      "price": {
+        "value": "0",
+        "label": "dinars during launch"
+      },
+      "install": {
+        "value": "0",
+        "label": "apps to install"
+      }
+    },
+    "photos": {
+      "reprint": "A paper menu clipped to a board",
+      "language": "A guest reading a paper menu at the table",
+      "rush": "A waiter crossing the room with a tray",
+      "latte": "A cappuccino with a heart drawn in the foam"
+    }
   }
 }

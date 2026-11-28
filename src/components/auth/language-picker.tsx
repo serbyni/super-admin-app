@@ -16,8 +16,8 @@ export function LanguagePicker() {
   const [pending, start] = useTransition();
   return (
     <details ref={ref} className="relative">
+      {/* Accessible name = visible code + "Language" (voice control can say "FR"). */}
       <summary
-        aria-label={t("language")}
         title={t("language")}
         className="no-marker flex cursor-pointer list-none items-center gap-xs rounded-full px-sm py-xs font-label-sm text-label-sm tracking-wider text-on-surface-variant uppercase hover:bg-surface-container"
       >
@@ -26,6 +26,7 @@ export function LanguagePicker() {
           className={`text-icon-sm ${pending ? "animate-spin" : ""}`}
         />
         {current}
+        <span className="sr-only"> — {t("language")}</span>
       </summary>
       <ul className="absolute end-0 z-50 mt-xs w-40 overflow-hidden rounded-xl border border-surface-container-high bg-surface-container-lowest py-xs shadow-card-warm">
         {UI_LOCALES.map((l) => (

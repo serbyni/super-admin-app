@@ -1427,5 +1427,276 @@
       "manager": "Gérant",
       "waiter": "Serveur"
     }
+  },
+  "landing": {
+    "meta": {
+      "title": "Serbi — Menu digital, commandes et équipe pour cafés",
+      "description": "Créez le menu digital de votre café en quelques minutes : QR code par table, commandes en direct, menu en 3 langues, site web et gestion d'équipe. Gratuit pendant le lancement."
+    },
+    "nav": {
+      "features": "Fonctionnalités",
+      "how": "Comment ça marche",
+      "pricing": "Tarifs",
+      "faq": "FAQ",
+      "signIn": "Se connecter",
+      "start": "Créer mon café",
+      "dashboard": "Mon tableau de bord",
+      "menu": "Menu",
+      "skip": "Aller au contenu"
+    },
+    "hero": {
+      "badge": "Gratuit pendant le lancement",
+      "title": "Votre menu, vos commandes et votre équipe —",
+      "titleAccent": "en un QR code.",
+      "subtitle": "Serbi donne à votre café un menu digital élégant en français, arabe et anglais, des commandes à table en direct et un tableau de bord clair pour toute l'équipe.",
+      "ctaStart": "Créer mon café",
+      "ctaDemo": "Voir la démo",
+      "trustFree": "Sans carte bancaire",
+      "trustTime": "Prêt en 10 minutes",
+      "trustLanguages": "FR · AR · EN",
+      "phoneAlt": "Le menu digital d'un café sur un téléphone",
+      "boardAlt": "Le tableau des commandes en direct"
+    },
+    "problem": {
+      "eyebrow": "Le constat",
+      "title": "Le menu papier coûte plus cher qu'on ne le pense",
+      "items": {
+        "reprint": {
+          "title": "Réimprimer à chaque changement",
+          "body": "Un prix qui bouge, un plat épuisé : il faut tout refaire, ou barrer au stylo."
+        },
+        "language": {
+          "title": "Des clients qui ne lisent pas le menu",
+          "body": "Touristes, étudiants, familles : tout le monde ne lit pas la même langue."
+        },
+        "rush": {
+          "title": "Des commandes perdues au coup de feu",
+          "body": "Les serveurs courent, la file s'allonge, des tables attendent sans être servies."
+        }
+      },
+      "cta": "Il y a plus simple"
+    },
+    "solution": {
+      "eyebrow": "La solution",
+      "title": "Tout ce dont votre café a besoin, au même endroit",
+      "intro": "Un seul outil pour le menu, les tables, les commandes, le site et l'équipe — pensé pour les cafés et petits restaurants.",
+      "features": {
+        "menu": {
+          "title": "Menu digital en 3 langues",
+          "body": "Français, arabe et anglais, avec photos, options et étiquettes. Mis à jour en un clic."
+        },
+        "book": {
+          "title": "Menu livre en 3D",
+          "body": "Pour les cafés qui veulent seulement montrer leur carte : un vrai livre qu'on feuillette."
+        },
+        "qr": {
+          "title": "Un QR code par table",
+          "body": "Imprimez les codes de vos tables : le client scanne, le café sait où servir."
+        },
+        "orders": {
+          "title": "Commandes en direct",
+          "body": "Son, notifications et tableau en temps réel. Vérification GPS pour les commandes à table."
+        },
+        "website": {
+          "title": "Site web du café",
+          "body": "Une page d'accueil soignée avec vos horaires, vos spécialités et vos contacts."
+        },
+        "staff": {
+          "title": "Équipe, rôles et créneaux",
+          "body": "Invitez vos serveurs, donnez-leur juste les accès utiles, pendant leurs créneaux."
+        },
+        "stats": {
+          "title": "Statistiques",
+          "body": "Chiffre d'affaires, articles vendus, heures de pointe et meilleurs membres de l'équipe."
+        },
+        "hours": {
+          "title": "Horaires et mode menu seul",
+          "body": "Les commandes s'ouvrent et se ferment avec vos horaires, ou désactivez-les."
+        }
+      },
+      "spotlight": {
+        "menu": {
+          "title": "Un menu qui donne envie",
+          "body": "Vos clients voient vos plats en photo, dans leur langue, avec les options et les allergènes.",
+          "points": [
+            "Traductions FR · AR · EN, arabe de droite à gauche",
+            "Articles épuisés masqués en un geste",
+            "Catégories, étiquettes et icônes à votre image"
+          ],
+          "alt": "Le menu d'un café sur téléphone"
+        },
+        "orders": {
+          "title": "Des commandes qui arrivent toutes seules",
+          "body": "Chaque commande arrive avec le numéro de table. L'équipe accepte, prépare et sert depuis un seul écran.",
+          "points": [
+            "Son et notification dès qu'une commande arrive",
+            "Changer de table, encaisser, suivre les délais",
+            "Ticket envoyé au client par e-mail"
+          ],
+          "alt": "Le tableau des commandes"
+        },
+        "team": {
+          "title": "Une équipe organisée",
+          "body": "Chaque membre voit seulement ce dont il a besoin, uniquement pendant ses créneaux.",
+          "points": [
+            "Rôles sur mesure : gérant, serveur, barista…",
+            "Créneaux de travail, accès suspendu en un clic",
+            "Qui a accepté et servi quoi, membre par membre"
+          ],
+          "alt": "La page Équipe"
+        }
+      },
+      "flipHint": "Survolez ou touchez une carte pour voir l'écran."
+    },
+    "how": {
+      "eyebrow": "Comment ça marche",
+      "title": "En ligne en trois étapes",
+      "steps": {
+        "create": {
+          "title": "Créez votre café",
+          "body": "Nom, adresse, couleur : votre espace est prêt en deux minutes."
+        },
+        "menu": {
+          "title": "Ajoutez votre menu",
+          "body": "Partez de notre modèle ou de votre carte, avec photos et traductions."
+        },
+        "qr": {
+          "title": "Imprimez vos QR codes",
+          "body": "Posez-les sur les tables : les premières commandes arrivent."
+        }
+      },
+      "cta": "Commencer maintenant",
+      "note": "Aucune installation : un navigateur suffit."
+    },
+    "pricing": {
+      "eyebrow": "Tarifs",
+      "title": "Gratuit pendant le lancement",
+      "intro": "Profitez de toutes les fonctionnalités sans payer pendant la période de lancement.",
+      "plan": {
+        "name": "Lancement",
+        "price": "0",
+        "period": "pendant le lancement",
+        "badge": "Tout inclus",
+        "includes": {
+          "menu": "Menu digital en 3 langues et menu livre",
+          "qr": "QR codes illimités par table",
+          "orders": "Commandes en direct et notifications",
+          "website": "Site web du café",
+          "staff": "Équipe, rôles et créneaux",
+          "stats": "Statistiques détaillées"
+        }
+      },
+      "ctaStart": "Créer mon café",
+      "ctaContact": "Nous contacter",
+      "later": "Les tarifs seront annoncés avant la fin du lancement. Vous serez prévenu à l'avance, sans engagement."
+    },
+    "faq": {
+      "eyebrow": "Questions fréquentes",
+      "title": "Vous vous demandez peut-être…",
+      "items": {
+        "hardware": {
+          "q": "Ai-je besoin d'un matériel particulier ?",
+          "a": "Non. Un téléphone, une tablette ou un ordinateur avec un navigateur suffit pour gérer le café. Vos clients scannent le QR code avec leur téléphone."
+        },
+        "languages": {
+          "q": "Dans quelles langues est le menu ?",
+          "a": "Français, arabe et anglais. Vous écrivez votre menu dans votre langue et ajoutez les traductions quand vous voulez ; l'arabe s'affiche de droite à gauche."
+        },
+        "payment": {
+          "q": "Les clients paient-ils en ligne ?",
+          "a": "Pas pour l'instant : le paiement se fait au comptoir ou à table, et l'équipe marque la commande comme payée."
+        },
+        "orders": {
+          "q": "Puis-je seulement afficher mon menu, sans commandes ?",
+          "a": "Oui. Le mode « menu seul » affiche votre carte (en liste ou en livre) sans permettre de commander."
+        },
+        "staff": {
+          "q": "Comment fonctionne l'équipe ?",
+          "a": "Invitez chaque membre par e-mail, choisissez son rôle et ses créneaux. Vous pouvez suspendre ou retirer un accès à tout moment."
+        },
+        "data": {
+          "q": "Où sont mes données ?",
+          "a": "Vos données sont hébergées de façon sécurisée et ne sont jamais revendues. Consultez notre politique de confidentialité et notre accord de traitement des données."
+        },
+        "cost": {
+          "q": "Combien ça coûte après le lancement ?",
+          "a": "Les tarifs seront annoncés avant la fin du lancement, avec un préavis. Vous restez libre de partir quand vous voulez."
+        }
+      },
+      "dataLinks": "Confidentialité · Traitement des données"
+    },
+    "final": {
+      "title": "Prêt à moderniser votre café ?",
+      "body": "Créez votre menu digital aujourd'hui. C'est gratuit pendant le lancement.",
+      "cta": "Créer mon café",
+      "demo": "Voir la démo"
+    },
+    "footer": {
+      "tagline": "Le menu digital, les commandes et l'équipe des cafés.",
+      "product": "Produit",
+      "company": "Serbi",
+      "legal": "Légal",
+      "about": "À propos",
+      "contact": "Contact",
+      "privacy": "Confidentialité",
+      "terms": "Conditions",
+      "dpa": "Traitement des données",
+      "rights": "© {year} Serbi. Tous droits réservés.",
+      "demo": "Café de démo"
+    },
+    "scene": {
+      "alt": "Un téléphone affiche le menu d'un café, à côté d'un QR code et d'une tasse de café ; des commandes arrivent.",
+      "cafe": "Café Serbi",
+      "categories": ["Cafés", "Thés", "Douceurs"],
+      "items": [
+        {
+          "name": "Cappuccino",
+          "price": "4,500 DT"
+        },
+        {
+          "name": "Thé aux pignons",
+          "price": "5,000 DT"
+        },
+        {
+          "name": "Espresso",
+          "price": "2,500 DT"
+        },
+        {
+          "name": "Makroudh",
+          "price": "1,500 DT"
+        },
+        {
+          "name": "Citronnade",
+          "price": "4,000 DT"
+        }
+      ],
+      "qr": "Scannez-moi",
+      "orderTitle": "Nouvelle commande",
+      "orders": ["Table 4 · 2 × Cappuccino", "Table 7 · Thé aux pignons", "À emporter · Espresso"]
+    },
+    "numbers": {
+      "languages": {
+        "value": "3",
+        "label": "langues : français, arabe, anglais"
+      },
+      "minutes": {
+        "value": "10",
+        "label": "minutes pour être en ligne"
+      },
+      "price": {
+        "value": "0",
+        "label": "dinar pendant le lancement"
+      },
+      "install": {
+        "value": "0",
+        "label": "application à installer"
+      }
+    },
+    "photos": {
+      "reprint": "Un menu papier pincé sur une planche",
+      "language": "Une cliente lit un menu papier à table",
+      "rush": "Un serveur traverse la salle avec un plateau",
+      "latte": "Un cappuccino avec un cœur dessiné dans la mousse"
+    }
   }
 }
