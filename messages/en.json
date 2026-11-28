@@ -1647,11 +1647,7 @@
     "scene": {
       "alt": "A phone shows a café menu next to a QR code and a cup of coffee; orders come in.",
       "cafe": "Café Serbi",
-      "categories": [
-        "Coffee",
-        "Tea",
-        "Pastries"
-      ],
+      "categories": ["Coffee", "Tea", "Pastries"],
       "items": [
         {
           "name": "Cappuccino",
@@ -1676,11 +1672,7 @@
       ],
       "qr": "Scan me",
       "orderTitle": "New order",
-      "orders": [
-        "Table 4 · 2 × Cappuccino",
-        "Table 7 · Pine nut tea",
-        "Takeaway · Espresso"
-      ]
+      "orders": ["Table 4 · 2 × Cappuccino", "Table 7 · Pine nut tea", "Takeaway · Espresso"]
     },
     "numbers": {
       "languages": {

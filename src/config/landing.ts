@@ -26,19 +26,19 @@ export const PROBLEMS = [
  * back shows a branded panel.
  */
 export const FEATURES = [
-  { key: "menu", icon: "restaurant_menu", shot: "/landing/features/menu.webp", ready: false },
-  { key: "book", icon: "auto_stories", shot: "/landing/features/book.webp", ready: false },
-  { key: "qr", icon: "qr_code_2", shot: "/landing/features/qr.webp", ready: false },
+  { key: "menu", icon: "restaurant_menu", shot: "/landing/features/menu.webp", ready: true },
+  { key: "book", icon: "auto_stories", shot: "/landing/features/book.webp", ready: true },
+  { key: "qr", icon: "qr_code_2", shot: "/landing/features/qr.webp", ready: true },
   {
     key: "orders",
     icon: "notifications_active",
     shot: "/landing/features/orders.webp",
-    ready: false,
+    ready: true,
   },
-  { key: "website", icon: "language", shot: "/landing/features/website.webp", ready: false },
-  { key: "staff", icon: "groups", shot: "/landing/features/staff.webp", ready: false },
-  { key: "stats", icon: "monitoring", shot: "/landing/features/stats.webp", ready: false },
-  { key: "hours", icon: "schedule", shot: "/landing/features/hours.webp", ready: false },
+  { key: "website", icon: "language", shot: "/landing/features/website.webp", ready: true },
+  { key: "staff", icon: "groups", shot: "/landing/features/staff.webp", ready: true },
+  { key: "stats", icon: "monitoring", shot: "/landing/features/stats.webp", ready: true },
+  { key: "hours", icon: "schedule", shot: "/landing/features/hours.webp", ready: true },
 ] as const;
 
 /** Size of the feature captures (4:3, cropped to the card). */
@@ -55,7 +55,7 @@ export const SPOTLIGHTS = [
     width: 780,
     height: 1688,
     phone: true,
-    ready: false,
+    ready: true,
     icon: "restaurant_menu",
     extras: ["translate", "auto_stories", "sell"],
   },
@@ -65,7 +65,7 @@ export const SPOTLIGHTS = [
     width: 1600,
     height: 1000,
     phone: false,
-    ready: false,
+    ready: true,
     icon: "notifications_active",
     extras: ["table_restaurant", "payments", "receipt_long"],
   },
@@ -75,7 +75,7 @@ export const SPOTLIGHTS = [
     width: 1600,
     height: 1000,
     phone: false,
-    ready: false,
+    ready: true,
     icon: "groups",
     extras: ["badge", "schedule", "monitoring"],
   },
