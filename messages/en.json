@@ -1642,6 +1642,62 @@
       "dpa": "Data processing",
       "rights": "© {year} Serbi. All rights reserved.",
       "demo": "Demo café"
+    },
+    "scene": {
+      "alt": "A phone shows a café menu next to a QR code and a cup of coffee; orders come in.",
+      "cafe": "Café Serbi",
+      "categories": [
+        "Coffee",
+        "Tea",
+        "Pastries"
+      ],
+      "items": [
+        {
+          "name": "Cappuccino",
+          "price": "4.500 TND"
+        },
+        {
+          "name": "Pine nut tea",
+          "price": "5.000 TND"
+        },
+        {
+          "name": "Espresso",
+          "price": "2.500 TND"
+        },
+        {
+          "name": "Makroudh",
+          "price": "1.500 TND"
+        },
+        {
+          "name": "Lemonade",
+          "price": "4.000 TND"
+        }
+      ],
+      "qr": "Scan me",
+      "orderTitle": "New order",
+      "orders": [
+        "Table 4 · 2 × Cappuccino",
+        "Table 7 · Pine nut tea",
+        "Takeaway · Espresso"
+      ]
+    },
+    "numbers": {
+      "languages": {
+        "value": "3",
+        "label": "languages: French, Arabic, English"
+      },
+      "minutes": {
+        "value": "10",
+        "label": "minutes to go live"
+      },
+      "price": {
+        "value": "0",
+        "label": "dinars during launch"
+      },
+      "install": {
+        "value": "0",
+        "label": "apps to install"
+      }
     }
   }
 }

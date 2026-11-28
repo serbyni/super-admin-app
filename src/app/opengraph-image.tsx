@@ -11,6 +11,8 @@ import { emailTheme } from "@/emails/theme";
 
 const c = emailTheme.color;
 const hero = fr.landing.hero;
+const f = fr.landing.solution.features;
+const features = [f.menu.title, f.qr.title, f.orders.title].join(" · ");
 
 export const alt = fr.landing.meta.title;
 export const size = { width: 1200, height: 630 };
@@ -48,10 +50,7 @@ export default async function Image() {
         >
           {hero.title} <span style={{ color: c.primary, marginLeft: 16 }}>{hero.titleAccent}</span>
         </div>
-        <div style={{ fontSize: 30, color: c.textMuted }}>
-          {fr.landing.solution.features.menu.title} · {fr.landing.solution.features.qr.title} ·{" "}
-          {fr.landing.solution.features.orders.title}
-        </div>
+        <div style={{ display: "flex", fontSize: 30, color: c.textMuted }}>{features}</div>
       </div>
       <div
         style={{

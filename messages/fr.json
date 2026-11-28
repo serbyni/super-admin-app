@@ -1642,6 +1642,62 @@
       "dpa": "Traitement des données",
       "rights": "© {year} Serbi. Tous droits réservés.",
       "demo": "Café de démo"
+    },
+    "scene": {
+      "alt": "Un téléphone affiche le menu d'un café, à côté d'un QR code et d'une tasse de café ; des commandes arrivent.",
+      "cafe": "Café Serbi",
+      "categories": [
+        "Cafés",
+        "Thés",
+        "Douceurs"
+      ],
+      "items": [
+        {
+          "name": "Cappuccino",
+          "price": "4,500 DT"
+        },
+        {
+          "name": "Thé aux pignons",
+          "price": "5,000 DT"
+        },
+        {
+          "name": "Espresso",
+          "price": "2,500 DT"
+        },
+        {
+          "name": "Makroudh",
+          "price": "1,500 DT"
+        },
+        {
+          "name": "Citronnade",
+          "price": "4,000 DT"
+        }
+      ],
+      "qr": "Scannez-moi",
+      "orderTitle": "Nouvelle commande",
+      "orders": [
+        "Table 4 · 2 × Cappuccino",
+        "Table 7 · Thé aux pignons",
+        "À emporter · Espresso"
+      ]
+    },
+    "numbers": {
+      "languages": {
+        "value": "3",
+        "label": "langues : français, arabe, anglais"
+      },
+      "minutes": {
+        "value": "10",
+        "label": "minutes pour être en ligne"
+      },
+      "price": {
+        "value": "0",
+        "label": "dinar pendant le lancement"
+      },
+      "install": {
+        "value": "0",
+        "label": "application à installer"
+      }
     }
   }
 }

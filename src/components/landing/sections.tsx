@@ -1,8 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
+import { isRtl } from "@/i18n/config";
+import { publicEnv } from "@/lib/env";
+import { CountUp } from "./count-up";
+import type { HeroSceneLabels } from "./hero-scene";
+import { HeroVisual } from "./hero-visual";
 import {
   FAQ,
   FEATURES,
@@ -41,7 +46,7 @@ function Heading({
 }) {
   return (
     <div
-      className={`mb-xl flex max-w-card-md flex-col gap-sm ${center ? "mx-auto text-center" : ""}`}
+      className={`mb-xl flex max-w-card-md reveal flex-col gap-sm ${center ? "mx-auto text-center" : ""}`}
     >
       <p className="font-label-sm text-label-sm tracking-wider text-tertiary uppercase">
         {eyebrow}
@@ -114,28 +119,57 @@ function Frame({
 }
 
 export async function Hero({ demo }: { demo: string | null }) {
-  const t = await getTranslations("landing.hero");
+  const [t, ts, locale] = await Promise.all([
+    getTranslations("landing.hero"),
+    getTranslations("landing.scene"),
+    getLocale(),
+  ]);
+  const scene: HeroSceneLabels = {
+    cafe: ts("cafe"),
+    categories: ts.raw("categories") as string[],
+    items: ts.raw("items") as HeroSceneLabels["items"],
+    qr: ts("qr"),
+    orderTitle: ts("orderTitle"),
+    orders: ts.raw("orders") as string[],
+  };
+  const rise = (i: number) => ({ animationDelay: `${i * 90}ms` });
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -left-20 -z-10 h-96 w-96 rounded-full bg-secondary-fixed/40 blur-3xl"
+        className="pointer-events-none absolute -top-32 -left-20 -z-10 h-96 w-96 rounded-full bg-secondary-fixed/40 blur-3xl motion-safe:animate-drift"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-40 -right-16 -z-10 h-96 w-96 rounded-full bg-tertiary-fixed/40 blur-3xl"
+        className="pointer-events-none absolute top-40 -right-16 -z-10 h-96 w-96 rounded-full bg-tertiary-fixed/40 blur-3xl motion-safe:animate-drift"
+        style={{ animationDelay: "-7s" }}
       />
       <div className={`${SECTION} grid items-center gap-xl lg:grid-cols-2`}>
         <div className="flex flex-col items-start gap-lg">
-          <p className="inline-flex items-center gap-xs rounded-full bg-secondary-container px-md py-xs text-body-sm font-semibold text-on-secondary-container">
+          <p
+            style={rise(0)}
+            className="inline-flex items-center gap-xs rounded-full bg-secondary-container px-md py-xs text-body-sm font-semibold text-on-secondary-container motion-safe:animate-rise"
+          >
             <Icon name="celebration" className="text-icon-md" />
             {t("badge")}
           </p>
-          <h1 id="hero-title" className="text-display-lg text-on-surface lg:text-hero">
+          <h1
+            id="hero-title"
+            style={rise(1)}
+            className="text-display-lg text-on-surface motion-safe:animate-rise lg:text-hero"
+          >
             {t("title")} <span className="text-primary">{t("titleAccent")}</span>
           </h1>
-          <p className="max-w-card-md text-body-lg text-on-surface-variant">{t("subtitle")}</p>
-          <div className="flex w-full flex-col gap-sm sm:w-auto sm:flex-row">
+          <p
+            style={rise(2)}
+            className="max-w-card-md text-body-lg text-on-surface-variant motion-safe:animate-rise"
+          >
+            {t("subtitle")}
+          </p>
+          <div
+            style={rise(3)}
+            className="flex w-full flex-col gap-sm motion-safe:animate-rise sm:w-auto sm:flex-row"
+          >
             <Link href="/register" className={BTN_PRIMARY_LG}>
               {t("ctaStart")}
               <Icon name="arrow_forward" className="text-icon-lg" flipRtl />
@@ -147,7 +181,10 @@ export async function Hero({ demo }: { demo: string | null }) {
               </a>
             ) : null}
           </div>
-          <ul className="flex flex-wrap gap-x-lg gap-y-xs text-body-sm text-on-surface-variant">
+          <ul
+            style={rise(4)}
+            className="flex flex-wrap gap-x-lg gap-y-xs text-body-sm text-on-surface-variant motion-safe:animate-rise"
+          >
             {(["trustFree", "trustTime", "trustLanguages"] as const).map((k) => (
               <li key={k} className="inline-flex items-center gap-xs">
                 <Icon name="check_circle" className="text-icon-md text-success" />
@@ -156,21 +193,30 @@ export async function Hero({ demo }: { demo: string | null }) {
             ))}
           </ul>
         </div>
-        <div className="relative pb-xl lg:ps-xl">
-          <Frame
-            {...HERO_IMAGES.board}
-            alt={t("boardAlt")}
-            phone={false}
-            preload
-            sizes="(min-width: 1024px) 560px, 90vw"
-          />
-          <Frame
-            {...HERO_IMAGES.phone}
-            alt={t("phoneAlt")}
-            phone
-            sizes="(min-width: 1024px) 200px, 40vw"
-            className="absolute start-0 -bottom-md w-2/5 max-w-52 lg:-start-md"
-          />
+        <div style={rise(2)} className="motion-safe:animate-rise">
+          <HeroVisual
+            labels={scene}
+            qrUrl={publicEnv().NEXT_PUBLIC_SITE_URL}
+            rtl={isRtl(locale)}
+            label={ts("alt")}
+          >
+            {/* No WebGL: the product screenshots instead. */}
+            <div className="relative pb-xl lg:ps-xl">
+              <Frame
+                {...HERO_IMAGES.board}
+                alt={t("boardAlt")}
+                phone={false}
+                sizes="(min-width: 1024px) 560px, 90vw"
+              />
+              <Frame
+                {...HERO_IMAGES.phone}
+                alt={t("phoneAlt")}
+                phone
+                sizes="(min-width: 1024px) 200px, 40vw"
+                className="absolute start-0 -bottom-md w-2/5 max-w-52 lg:-start-md"
+              />
+            </div>
+          </HeroVisual>
         </div>
       </div>
     </section>
@@ -187,7 +233,7 @@ export async function Problem() {
           {PROBLEMS.map((p) => (
             <li
               key={p.key}
-              className="flex flex-col gap-sm rounded-xl bg-surface-container-lowest p-lg shadow-sm"
+              className="flex reveal flex-col gap-sm rounded-xl bg-surface-container-lowest p-lg shadow-sm transition-transform duration-300 motion-safe:hover:-translate-y-1"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-error-container text-on-error-container">
                 <Icon name={p.icon} className="text-icon-xl" />
@@ -221,7 +267,7 @@ export async function Solution() {
           {FEATURES.map((f) => (
             <li
               key={f.key}
-              className="flex flex-col gap-sm rounded-xl border border-surface-container-high bg-surface-container-lowest p-lg transition-shadow duration-200 hover:shadow-card-warm"
+              className="flex reveal flex-col gap-sm rounded-xl border border-surface-container-high bg-surface-container-lowest p-lg transition duration-300 hover:shadow-card-warm motion-safe:hover:-translate-y-1"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary-container text-primary">
                 <Icon name={f.icon} className="text-icon-xl" />
@@ -239,7 +285,7 @@ export async function Solution() {
             const points = t.raw(`spotlight.${s.key}.points`) as string[];
             return (
               <div key={s.key} className="grid items-center gap-xl lg:grid-cols-2">
-                <div className={`flex flex-col gap-md ${i % 2 ? "lg:order-2" : ""}`}>
+                <div className={`flex reveal flex-col gap-md ${i % 2 ? "lg:order-2" : ""}`}>
                   <h3 className="text-display-lg text-on-surface">
                     {t(`spotlight.${s.key}.title`)}
                   </h3>
@@ -264,7 +310,7 @@ export async function Solution() {
                   sizes={
                     s.phone ? "(min-width: 1024px) 280px, 60vw" : "(min-width: 1024px) 560px, 90vw"
                   }
-                  className={s.phone ? "mx-auto w-3/5 max-w-72" : ""}
+                  className={`parallax ${s.phone ? "mx-auto w-3/5 max-w-72" : ""}`}
                 />
               </div>
             );
@@ -285,7 +331,7 @@ export async function HowItWorks() {
           {STEPS.map((s, i) => (
             <li
               key={s.key}
-              className="relative flex flex-col gap-sm rounded-xl bg-surface-container-lowest p-lg shadow-sm"
+              className="relative flex reveal flex-col gap-sm rounded-xl bg-surface-container-lowest p-lg shadow-sm transition-transform duration-300 motion-safe:hover:-translate-y-1"
             >
               <span className="flex items-center gap-sm">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-bold text-on-primary">
@@ -316,7 +362,7 @@ export async function Pricing() {
     <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-16">
       <div className={SECTION}>
         <Heading id="pricing-title" eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
-        <div className="mx-auto flex max-w-card-md flex-col gap-lg rounded-xl border-2 border-primary bg-surface-container-lowest p-lg shadow-card-warm sm:p-xl">
+        <div className="mx-auto flex max-w-card-md reveal flex-col gap-lg rounded-xl border-2 border-primary bg-surface-container-lowest p-lg shadow-card-warm sm:p-xl">
           <div className="flex flex-wrap items-center justify-between gap-sm">
             <h3 className="text-headline-md text-on-surface">{t("plan.name")}</h3>
             <span className="rounded-full bg-primary px-md py-xs text-body-sm font-semibold text-on-primary">
@@ -359,7 +405,10 @@ export async function Faq() {
         <Heading id="faq-title" eyebrow={t("eyebrow")} title={t("title")} />
         <div className="mx-auto flex max-w-card-md flex-col gap-sm">
           {FAQ.map((k) => (
-            <details key={k} className="group rounded-xl bg-surface-container-lowest shadow-sm">
+            <details
+              key={k}
+              className="group reveal rounded-xl bg-surface-container-lowest shadow-sm"
+            >
               <summary
                 className={`no-marker flex cursor-pointer items-center justify-between gap-md rounded-xl p-md font-semibold text-on-surface ${LINK_FOCUS}`}
               >
@@ -400,7 +449,7 @@ export async function FinalCta({ demo }: { demo: string | null }) {
   const t = await getTranslations("landing.final");
   return (
     <section aria-labelledby="final-title" className={SECTION}>
-      <div className="flex flex-col items-center gap-md rounded-xl bg-primary px-lg py-xl text-center text-on-primary shadow-card-warm sm:px-xl">
+      <div className="flex reveal flex-col items-center gap-md rounded-xl bg-primary px-lg py-xl text-center text-on-primary shadow-card-warm sm:px-xl">
         <h2 id="final-title" className="text-display-lg">
           {t("title")}
         </h2>
@@ -432,5 +481,26 @@ function InverseLink({ href, children }: { href: string; children: ReactNode }) 
       {children}
       <Icon name="arrow_forward" className="text-icon-lg" flipRtl />
     </Link>
+  );
+}
+
+const NUMBERS = ["languages", "minutes", "price", "install"] as const;
+
+/** Key figures under the hero, counting up when they come into view. */
+export async function Numbers() {
+  const t = await getTranslations("landing.numbers");
+  return (
+    <section aria-label={t("languages.label")} className="border-y border-surface-container-high">
+      <dl className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-lg px-gutter py-xl lg:grid-cols-4 lg:px-container-margin-desktop">
+        {NUMBERS.map((k) => (
+          <div key={k} className="flex reveal flex-col items-center gap-xs text-center">
+            <dt className="order-2 text-body-sm text-on-surface-variant">{t(`${k}.label`)}</dt>
+            <dd className="order-1 text-hero text-primary">
+              <CountUp value={Number(t(`${k}.value`))} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }

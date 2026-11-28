@@ -7,6 +7,7 @@ import {
   FinalCta,
   HowItWorks,
   Hero,
+  Numbers,
   Pricing,
   Problem,
   Solution,
@@ -80,6 +81,7 @@ async function Home() {
     <OwnerIntl>
       <MarketingShell>
         <Hero demo={demo} />
+        <Numbers />
         <Problem />
         <Solution />
         <HowItWorks />
