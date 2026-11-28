@@ -1545,7 +1545,8 @@
           ],
           "alt": "La page Équipe"
         }
-      }
+      },
+      "flipHint": "Survolez ou touchez une carte pour voir l'écran."
     },
     "how": {
       "eyebrow": "Comment ça marche",

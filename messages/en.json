@@ -1545,7 +1545,8 @@
           ],
           "alt": "The Team page"
         }
-      }
+      },
+      "flipHint": "Hover or tap a card to see the screen."
     },
     "how": {
       "eyebrow": "How it works",

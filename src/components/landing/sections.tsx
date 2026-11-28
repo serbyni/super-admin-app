@@ -11,6 +11,7 @@ import { HeroVisual } from "./hero-visual";
 import {
   FAQ,
   FEATURES,
+  FEATURE_SHOT,
   HERO_POSTER,
   PHOTOS,
   PLAN_INCLUDES,
@@ -251,19 +252,19 @@ export async function Solution() {
     <section id="features" aria-labelledby="features-title" className="scroll-mt-16">
       <div className={SECTION}>
         <Heading id="features-title" eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
+        <p className="mb-md flex items-center justify-center gap-xs text-body-sm text-on-surface-variant">
+          <Icon name="touch_app" className="text-icon-md" />
+          {t("flipHint")}
+        </p>
         <ul className="grid gap-md sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (
-            <li
-              key={f.key}
-              className="flex reveal flex-col gap-sm rounded-xl border border-surface-container-high bg-surface-container-lowest p-lg transition duration-300 hover:shadow-card-warm motion-safe:hover:-translate-y-1"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary-container text-primary">
-                <Icon name={f.icon} className="text-icon-xl" />
-              </span>
-              <h3 className="text-body-lg font-bold text-on-surface">
-                {t(`features.${f.key}.title`)}
-              </h3>
-              <p className="text-body-sm text-on-surface-variant">{t(`features.${f.key}.body`)}</p>
+            <li key={f.key} className="reveal">
+              <FlipCard
+                icon={f.icon}
+                title={t(`features.${f.key}.title`)}
+                body={t(`features.${f.key}.body`)}
+                shot={f.ready ? { src: f.shot, ...FEATURE_SHOT } : null}
+              />
             </li>
           ))}
         </ul>
@@ -540,6 +541,73 @@ function Illustration({ icon, extras }: { icon: string; extras: readonly string[
           <Icon name={e} className="text-icon-xl" />
         </span>
       ))}
+    </div>
+  );
+}
+
+/**
+ * Solution card that turns over (3D, CSS only) on hover, keyboard focus or tap, showing a capture
+ * of the feature. The front sets the card's height; the back covers it. Reduced motion: the back
+ * swaps in without the rotation.
+ */
+function FlipCard({
+  icon,
+  title,
+  body,
+  shot,
+}: {
+  icon: string;
+  title: string;
+  body: string;
+  shot: { src: string; width: number; height: number } | null;
+}) {
+  return (
+    <div
+      tabIndex={0}
+      className={`group block h-full cursor-pointer rounded-xl perspective-distant ${LINK_FOCUS}`}
+    >
+      <div className="relative h-full transition-transform duration-700 transform-3d group-hover:rotate-y-180 group-focus:rotate-y-180 motion-reduce:transition-none">
+        {/* Front */}
+        <div className="flex h-full flex-col gap-sm rounded-xl border border-surface-container-high bg-surface-container-lowest p-lg backface-hidden">
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary-container text-primary">
+            <Icon name={icon} className="text-icon-xl" />
+          </span>
+          <h3 className="text-body-lg font-bold text-on-surface">{title}</h3>
+          <p className="text-body-sm text-on-surface-variant">{body}</p>
+          <span
+            aria-hidden="true"
+            className="mt-auto inline-flex items-center gap-xs pt-xs text-caption font-semibold text-primary"
+          >
+            <Icon name="flip" className="text-icon-sm" />
+          </span>
+        </div>
+        {/* Back */}
+        <div className="absolute inset-0 rotate-y-180 overflow-hidden rounded-xl bg-primary text-on-primary shadow-card-warm backface-hidden">
+          {shot ? (
+            <>
+              <Image
+                src={shot.src}
+                width={shot.width}
+                height={shot.height}
+                alt={title}
+                sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                className="h-full w-full object-cover object-top"
+              />
+              <p className="absolute inset-x-0 bottom-0 bg-primary/90 px-md py-sm text-body-sm font-semibold">
+                {title}
+              </p>
+            </>
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center gap-sm p-lg text-center">
+              <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-on-primary/15">
+                <Icon name={icon} className="text-icon-2xl" />
+              </span>
+              <p className="text-body-lg font-bold">{title}</p>
+              <p className="text-body-sm opacity-90">{body}</p>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
