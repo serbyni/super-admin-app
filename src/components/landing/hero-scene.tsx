@@ -363,13 +363,13 @@ export default function HeroScene({
   labels,
   qrUrl,
   rtl,
-  label,
+  onReady,
 }: {
   labels: HeroSceneLabels;
   qrUrl: string;
   rtl: boolean;
-  /** Accessible description of the illustration. */
-  label: string;
+  /** Called once the first frames are on screen (the page then hides the picture). */
+  onReady?: () => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   // Client-only component (loaded without SSR): the theme is readable on first render.
@@ -385,12 +385,13 @@ export default function HeroScene({
 
   const animate = visible && !reduced;
   return (
-    <div ref={box} role="img" aria-label={label} className="h-full w-full">
+    <div ref={box} aria-hidden="true" className="h-full w-full">
       <Canvas
         dpr={[1, 1.75]}
         frameloop={animate ? "always" : "demand"}
         camera={{ position: [0, 0, 5.2], fov: 38 }}
         gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
+        onCreated={() => requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()))}
       >
         <ambientLight intensity={0.9} />
         <directionalLight position={[3, 4, 5]} intensity={1.4} />

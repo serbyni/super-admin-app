@@ -11,7 +11,7 @@ import { HeroVisual } from "./hero-visual";
 import {
   FAQ,
   FEATURES,
-  HERO_IMAGES,
+  HERO_POSTER,
   PHOTOS,
   PLAN_INCLUDES,
   PROBLEMS,
@@ -154,19 +154,11 @@ export async function Hero({ demo }: { demo: string | null }) {
             <Icon name="celebration" className="text-icon-md" />
             {t("badge")}
           </p>
-          <h1
-            id="hero-title"
-            style={rise(1)}
-            className="text-display-lg text-on-surface motion-safe:animate-rise lg:text-hero"
-          >
+          {/* No entrance on the headline and intro: they are the largest paint (LCP). */}
+          <h1 id="hero-title" className="text-display-lg text-on-surface lg:text-hero">
             {t("title")} <span className="text-primary">{t("titleAccent")}</span>
           </h1>
-          <p
-            style={rise(2)}
-            className="max-w-card-md text-body-lg text-on-surface-variant motion-safe:animate-rise"
-          >
-            {t("subtitle")}
-          </p>
+          <p className="max-w-card-md text-body-lg text-on-surface-variant">{t("subtitle")}</p>
           <div
             style={rise(3)}
             className="flex w-full flex-col gap-sm motion-safe:animate-rise sm:w-auto sm:flex-row"
@@ -194,30 +186,14 @@ export async function Hero({ demo }: { demo: string | null }) {
             ))}
           </ul>
         </div>
-        <div style={rise(2)} className="motion-safe:animate-rise">
+        <div>
           <HeroVisual
             labels={scene}
             qrUrl={publicEnv().NEXT_PUBLIC_SITE_URL}
             rtl={isRtl(locale)}
             label={ts("alt")}
-          >
-            {/* No WebGL: the product screenshots instead. */}
-            <div className="relative pb-xl lg:ps-xl">
-              <Frame
-                {...HERO_IMAGES.board}
-                alt={t("boardAlt")}
-                phone={false}
-                sizes="(min-width: 1024px) 560px, 90vw"
-              />
-              <Frame
-                {...HERO_IMAGES.phone}
-                alt={t("phoneAlt")}
-                phone
-                sizes="(min-width: 1024px) 200px, 40vw"
-                className="absolute start-0 -bottom-md w-2/5 max-w-52 lg:-start-md"
-              />
-            </div>
-          </HeroVisual>
+            poster={{ ...HERO_POSTER, src: HERO_POSTER.src(locale) }}
+          />
         </div>
       </div>
     </section>

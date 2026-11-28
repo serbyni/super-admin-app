@@ -168,6 +168,16 @@
   /* Marketing motion: entrance on load (animate-rise, delay via style) and a soft glow drift. */
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-drift: drift 14s ease-in-out infinite alternate;
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
   @keyframes rise {
     from {
       opacity: 0;

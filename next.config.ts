@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Metadata (title, description, Open Graph) in <head> for every visitor, not streamed after the
+  // page: our metadata is cheap (translations only) and SEO audits read the initial HTML.
+  htmlLimitedBots: /.*/,
   turbopack: {
     rules: {
       "*.css": {

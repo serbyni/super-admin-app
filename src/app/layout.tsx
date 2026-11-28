@@ -27,10 +27,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Icon font (Material Symbols). next/font does not support icon fonts. */}
         {/* display=block avoids showing icon names as text while the font loads. */}
+        {/* Only the variation we render (size 24, weight 400, grade 0, outlined or filled): about
+            450 KB instead of 3.9 MB for every axis. Keep in sync with Icon / .material-symbols-outlined. */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font, @next/next/google-font-display */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block"
         />
       </head>
       <body className="flex min-h-full flex-col">

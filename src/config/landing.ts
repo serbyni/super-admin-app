@@ -78,8 +78,10 @@ export const PLAN_INCLUDES = ["menu", "qr", "orders", "website", "staff", "stats
 
 export const FAQ = ["hardware", "languages", "payment", "orders", "staff", "data", "cost"] as const;
 
-/** Hero visual: phone (menu) over the orders board. */
-export const HERO_IMAGES = {
-  phone: { src: "/landing/hero-phone.webp", width: 780, height: 1688 },
-  board: { src: "/landing/hero-board.webp", width: 1600, height: 1000 },
+/** Hero: pre-rendered picture of the 3D scene, one per language (public/landing). */
+export const HERO_POSTER = {
+  src: (locale: string) =>
+    `/landing/hero-3d-${["fr", "ar", "en"].includes(locale) ? locale : "en"}.webp`,
+  width: 1104,
+  height: 1104,
 } as const;
