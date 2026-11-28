@@ -1698,6 +1698,12 @@
         "value": "0",
         "label": "apps to install"
       }
+    },
+    "photos": {
+      "reprint": "A paper menu clipped to a board",
+      "language": "A guest reading a paper menu at the table",
+      "rush": "A waiter crossing the room with a tray",
+      "latte": "A cappuccino with a heart drawn in the foam"
     }
   }
 }

@@ -1698,6 +1698,12 @@
         "value": "0",
         "label": "application à installer"
       }
+    },
+    "photos": {
+      "reprint": "Un menu papier pincé sur une planche",
+      "language": "Une cliente lit un menu papier à table",
+      "rush": "Un serveur traverse la salle avec un plateau",
+      "latte": "Un cappuccino avec un cœur dessiné dans la mousse"
     }
   }
 }

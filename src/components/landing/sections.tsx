@@ -12,6 +12,7 @@ import {
   FAQ,
   FEATURES,
   HERO_IMAGES,
+  PHOTOS,
   PLAN_INCLUDES,
   PROBLEMS,
   SPOTLIGHTS,
@@ -224,7 +225,10 @@ export async function Hero({ demo }: { demo: string | null }) {
 }
 
 export async function Problem() {
-  const t = await getTranslations("landing.problem");
+  const [t, tp] = await Promise.all([
+    getTranslations("landing.problem"),
+    getTranslations("landing.photos"),
+  ]);
   return (
     <section aria-labelledby="problem-title" className="bg-surface-container-low">
       <div className={SECTION}>
@@ -233,8 +237,16 @@ export async function Problem() {
           {PROBLEMS.map((p) => (
             <li
               key={p.key}
-              className="flex reveal flex-col gap-sm rounded-xl bg-surface-container-lowest p-lg shadow-sm transition-transform duration-300 motion-safe:hover:-translate-y-1"
+              className="group flex reveal flex-col gap-sm overflow-hidden rounded-xl bg-surface-container-lowest p-lg shadow-sm transition-transform duration-300 motion-safe:hover:-translate-y-1"
             >
+              <div className="relative -mx-lg -mt-lg mb-sm aspect-video overflow-hidden rounded-t-xl">
+                <Image
+                  {...PHOTOS[p.key]}
+                  alt={tp(p.key)}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+                />
+              </div>
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-error-container text-on-error-container">
                 <Icon name={p.icon} className="text-icon-xl" />
               </span>
@@ -301,17 +313,23 @@ export async function Solution() {
                     ))}
                   </ul>
                 </div>
-                <Frame
-                  src={s.image}
-                  width={s.width}
-                  height={s.height}
-                  phone={s.phone}
-                  alt={t(`spotlight.${s.key}.alt`)}
-                  sizes={
-                    s.phone ? "(min-width: 1024px) 280px, 60vw" : "(min-width: 1024px) 560px, 90vw"
-                  }
-                  className={`parallax ${s.phone ? "mx-auto w-3/5 max-w-72" : ""}`}
-                />
+                {s.ready ? (
+                  <Frame
+                    src={s.image}
+                    width={s.width}
+                    height={s.height}
+                    phone={s.phone}
+                    alt={t(`spotlight.${s.key}.alt`)}
+                    sizes={
+                      s.phone
+                        ? "(min-width: 1024px) 280px, 60vw"
+                        : "(min-width: 1024px) 560px, 90vw"
+                    }
+                    className={`parallax ${s.phone ? "mx-auto w-3/5 max-w-72" : ""}`}
+                  />
+                ) : (
+                  <Illustration icon={s.icon} extras={s.extras} />
+                )}
               </div>
             );
           })}
@@ -357,39 +375,52 @@ export async function HowItWorks() {
 }
 
 export async function Pricing() {
-  const t = await getTranslations("landing.pricing");
+  const [t, tp] = await Promise.all([
+    getTranslations("landing.pricing"),
+    getTranslations("landing.photos"),
+  ]);
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-16">
       <div className={SECTION}>
         <Heading id="pricing-title" eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
-        <div className="mx-auto flex max-w-card-md reveal flex-col gap-lg rounded-xl border-2 border-primary bg-surface-container-lowest p-lg shadow-card-warm sm:p-xl">
-          <div className="flex flex-wrap items-center justify-between gap-sm">
-            <h3 className="text-headline-md text-on-surface">{t("plan.name")}</h3>
-            <span className="rounded-full bg-primary px-md py-xs text-body-sm font-semibold text-on-primary">
-              {t("plan.badge")}
-            </span>
+        <div className="mx-auto grid max-w-5xl items-center justify-items-center gap-xl lg:grid-cols-2">
+          <div className="flex w-full max-w-card-md reveal flex-col gap-lg rounded-xl border-2 border-primary bg-surface-container-lowest p-lg shadow-card-warm sm:p-xl">
+            <div className="flex flex-wrap items-center justify-between gap-sm">
+              <h3 className="text-headline-md text-on-surface">{t("plan.name")}</h3>
+              <span className="rounded-full bg-primary px-md py-xs text-body-sm font-semibold text-on-primary">
+                {t("plan.badge")}
+              </span>
+            </div>
+            <p className="flex items-baseline gap-sm">
+              <span className="text-hero text-primary">{t("plan.price")}</span>
+              <span className="text-on-surface-variant">{t("plan.period")}</span>
+            </p>
+            <ul className="flex flex-col gap-sm">
+              {PLAN_INCLUDES.map((k) => (
+                <li key={k} className="flex items-start gap-sm">
+                  <Icon name="check" className="mt-xs text-icon-lg text-success" />
+                  <span className="text-on-surface">{t(`plan.includes.${k}`)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-col gap-sm sm:flex-row">
+              <Link href="/register" className={`${BTN_PRIMARY} flex-1`}>
+                {t("ctaStart")}
+              </Link>
+              <Link href="/contact" className={`${BTN_SECONDARY} flex-1`}>
+                {t("ctaContact")}
+              </Link>
+            </div>
+            <p className="text-body-sm text-on-surface-variant">{t("later")}</p>
           </div>
-          <p className="flex items-baseline gap-sm">
-            <span className="text-hero text-primary">{t("plan.price")}</span>
-            <span className="text-on-surface-variant">{t("plan.period")}</span>
-          </p>
-          <ul className="flex flex-col gap-sm">
-            {PLAN_INCLUDES.map((k) => (
-              <li key={k} className="flex items-start gap-sm">
-                <Icon name="check" className="mt-xs text-icon-lg text-success" />
-                <span className="text-on-surface">{t(`plan.includes.${k}`)}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-col gap-sm sm:flex-row">
-            <Link href="/register" className={`${BTN_PRIMARY} flex-1`}>
-              {t("ctaStart")}
-            </Link>
-            <Link href="/contact" className={`${BTN_SECONDARY} flex-1`}>
-              {t("ctaContact")}
-            </Link>
+          <div className="hidden w-full max-w-96 parallax overflow-hidden rounded-full shadow-card-warm lg:block">
+            <Image
+              {...PHOTOS.latte}
+              alt={tp("latte")}
+              sizes="384px"
+              className="aspect-square h-full w-full object-cover"
+            />
           </div>
-          <p className="text-body-sm text-on-surface-variant">{t("later")}</p>
         </div>
       </div>
     </section>
@@ -449,7 +480,14 @@ export async function FinalCta({ demo }: { demo: string | null }) {
   const t = await getTranslations("landing.final");
   return (
     <section aria-labelledby="final-title" className={SECTION}>
-      <div className="flex reveal flex-col items-center gap-md rounded-xl bg-primary px-lg py-xl text-center text-on-primary shadow-card-warm sm:px-xl">
+      <div className="relative isolate flex reveal flex-col items-center gap-md overflow-hidden rounded-xl bg-primary px-lg py-section text-center text-on-primary shadow-card-warm sm:px-xl">
+        <Image
+          {...PHOTOS.interior}
+          alt=""
+          sizes="(min-width: 1280px) 1152px, 100vw"
+          className="absolute inset-0 -z-20 h-full w-full parallax object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-primary/85" />
         <h2 id="final-title" className="text-display-lg">
           {t("title")}
         </h2>
@@ -502,5 +540,30 @@ export async function Numbers() {
         ))}
       </dl>
     </section>
+  );
+}
+
+/** Stand-in for a missing screenshot: big feature icon with three floating companions. */
+function Illustration({ icon, extras }: { icon: string; extras: readonly string[] }) {
+  const spots = ["-top-md start-lg", "top-1/3 -end-md", "-bottom-md start-1/3"];
+  return (
+    <div aria-hidden="true" className="relative mx-auto aspect-square w-4/5 max-w-96 parallax">
+      <div className="absolute inset-0 rounded-full bg-secondary-container/70 motion-safe:animate-drift" />
+      <div className="absolute inset-lg rounded-full bg-surface-container-lowest shadow-card-warm" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <span className="flex h-32 w-32 items-center justify-center rounded-3xl bg-primary text-on-primary shadow-button-warm">
+          <Icon name={icon} className="text-icon-3xl" />
+        </span>
+      </div>
+      {extras.map((e, i) => (
+        <span
+          key={e}
+          style={{ animationDelay: `${-i * 4}s` }}
+          className={`absolute ${spots[i]} flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-container-lowest text-primary shadow-card-warm motion-safe:animate-drift`}
+        >
+          <Icon name={e} className="text-icon-xl" />
+        </span>
+      ))}
+    </div>
   );
 }

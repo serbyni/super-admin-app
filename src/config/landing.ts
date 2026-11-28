@@ -5,6 +5,15 @@
 
 export const LANDING_SECTIONS = ["features", "how", "pricing", "faq"] as const;
 
+/** Photos: Unsplash License, sources in public/landing/photos/CREDITS.md. */
+export const PHOTOS = {
+  reprint: { src: "/landing/photos/paper-menu.webp", width: 960, height: 618 },
+  language: { src: "/landing/photos/reading-menu.webp", width: 960, height: 1440 },
+  rush: { src: "/landing/photos/rush-hour.webp", width: 960, height: 640 },
+  latte: { src: "/landing/photos/latte.webp", width: 900, height: 1350 },
+  interior: { src: "/landing/photos/cafe-interior.webp", width: 1600, height: 2400 },
+} as const;
+
 export const PROBLEMS = [
   { key: "reprint", icon: "print" },
   { key: "language", icon: "translate" },
@@ -22,11 +31,41 @@ export const FEATURES = [
   { key: "hours", icon: "schedule" },
 ] as const;
 
-/** Feature close-ups (screenshot + 3 points), alternating sides. */
+/**
+ * Feature close-ups (screenshot + 3 points), alternating sides. `ready`: the screenshot file is in
+ * public/landing (captured from the demo café); until then an icon illustration is shown.
+ */
 export const SPOTLIGHTS = [
-  { key: "menu", image: "/landing/menu-phone.webp", width: 780, height: 1688, phone: true },
-  { key: "orders", image: "/landing/orders-board.webp", width: 1600, height: 1000, phone: false },
-  { key: "team", image: "/landing/staff-page.webp", width: 1600, height: 1000, phone: false },
+  {
+    key: "menu",
+    image: "/landing/menu-phone.webp",
+    width: 780,
+    height: 1688,
+    phone: true,
+    ready: false,
+    icon: "restaurant_menu",
+    extras: ["translate", "auto_stories", "sell"],
+  },
+  {
+    key: "orders",
+    image: "/landing/orders-board.webp",
+    width: 1600,
+    height: 1000,
+    phone: false,
+    ready: false,
+    icon: "notifications_active",
+    extras: ["table_restaurant", "payments", "receipt_long"],
+  },
+  {
+    key: "team",
+    image: "/landing/staff-page.webp",
+    width: 1600,
+    height: 1000,
+    phone: false,
+    ready: false,
+    icon: "groups",
+    extras: ["badge", "schedule", "monitoring"],
+  },
 ] as const;
 
 export const STEPS = [
