@@ -12,6 +12,11 @@ const schema = z.object({
     .string()
     .regex(/^(?:[a-z0-9-]+\.)*(?:[a-z0-9-]+\.[a-z]{2,}|localhost)(?::\d{2,5})?$/)
     .optional(),
+  /** Slug of the public demo café linked from the home page (button hidden when unset). */
+  NEXT_PUBLIC_DEMO_CAFE_SLUG: z
+    .string()
+    .regex(/^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/)
+    .optional(),
 });
 
 export type PublicEnv = z.infer<typeof schema>;
@@ -29,6 +34,7 @@ export function publicEnv(): PublicEnv {
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NEXT_PUBLIC_CAFE_ROOT_DOMAIN: process.env.NEXT_PUBLIC_CAFE_ROOT_DOMAIN || undefined,
+    NEXT_PUBLIC_DEMO_CAFE_SLUG: process.env.NEXT_PUBLIC_DEMO_CAFE_SLUG || undefined,
   });
   if (!parsed.success) {
     throw new Error(
@@ -57,4 +63,10 @@ export function cafeRootDomain(): string {
 export function cafeUrl(slug: string): string {
   const { protocol } = new URL(publicEnv().NEXT_PUBLIC_SITE_URL);
   return `${protocol}//${slug}.${cafeRootDomain()}`;
+}
+
+/** Public URL of the demo café, or null when NEXT_PUBLIC_DEMO_CAFE_SLUG is not set. */
+export function demoCafeUrl(): string | null {
+  const slug = publicEnv().NEXT_PUBLIC_DEMO_CAFE_SLUG;
+  return slug ? cafeUrl(slug) : null;
 }

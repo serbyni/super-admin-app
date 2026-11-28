@@ -1,29 +1,101 @@
-import Link from "next/link";
-import { PlaceholderPage } from "@/components/placeholder-page";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+import { MarketingShell } from "@/components/landing/marketing-shell";
+import {
+  Faq,
+  FinalCta,
+  HowItWorks,
+  Hero,
+  Pricing,
+  Problem,
+  Solution,
+} from "@/components/landing/sections";
+import { FAQ } from "@/config/landing";
+import { OwnerIntl } from "@/i18n/owner-intl";
+import { applyOwnerLocale } from "@/i18n/owner-locale";
+import { demoCafeUrl, publicEnv } from "@/lib/env";
 
-const routes = [
-  { href: "/login", label: "Login" },
-  { href: "/register", label: "Register" },
-  { href: "/forgot-password", label: "Forgot password" },
-  { href: "/reset-password/success", label: "Password updated (success)" },
-  { href: "/about", label: "About us" },
-  { href: "/contact", label: "Contact" },
-  { href: "/admin", label: "Super admin" },
-  { href: "/demo-cafe/admin", label: "Tenant admin (example: demo-cafe)" },
-] as const;
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await applyOwnerLocale();
+  const t = await getTranslations("landing.meta");
+  const site = publicEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  return {
+    title: { absolute: t("title") },
+    description: t("description"),
+    alternates: { canonical: `${site}/` },
+    openGraph: {
+      type: "website",
+      url: `${site}/`,
+      siteName: "Serbi",
+      title: t("title"),
+      description: t("description"),
+      locale: locale === "ar" ? "ar_TN" : locale === "fr" ? "fr_FR" : "en_US",
+    },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("description") },
+  };
+}
 
-export default function Home() {
+/** schema.org data: the product (free offer) and the FAQ, in the visitor's language. */
+async function StructuredData() {
+  const [t, tf] = await Promise.all([
+    getTranslations("landing.meta"),
+    getTranslations("landing.faq"),
+  ]);
+  const site = publicEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  const data = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "Serbi",
+      url: `${site}/`,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      description: t("description"),
+      offers: { "@type": "Offer", price: "0", priceCurrency: "TND" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQ.map((k) => ({
+        "@type": "Question",
+        name: tf(`items.${k}.q`),
+        acceptedAnswer: { "@type": "Answer", text: tf(`items.${k}.a`) },
+      })),
+    },
+  ];
   return (
-    <PlaceholderPage title="Serbi" route="/" description="Platform home. Route map (temporary).">
-      <ul className="list-disc ps-6">
-        {routes.map((r) => (
-          <li key={r.href}>
-            <Link className="underline" href={r.href}>
-              {r.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </PlaceholderPage>
+    <script
+      type="application/ld+json"
+      // JSON of our own texts; "<" escaped so a message can never close the script tag.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
+/** Serbi home: marketing landing for café owners (FR / AR / EN). */
+async function Home() {
+  const demo = demoCafeUrl();
+  return (
+    <OwnerIntl>
+      <MarketingShell>
+        <Hero demo={demo} />
+        <Problem />
+        <Solution />
+        <HowItWorks />
+        <Pricing />
+        <Faq />
+        <FinalCta demo={demo} />
+      </MarketingShell>
+      <StructuredData />
+    </OwnerIntl>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <Home />
+    </Suspense>
   );
 }

@@ -1,0 +1,436 @@
+import Image from "next/image";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
+import { Icon } from "@/components/ui/icon";
+import {
+  FAQ,
+  FEATURES,
+  HERO_IMAGES,
+  PLAN_INCLUDES,
+  PROBLEMS,
+  SPOTLIGHTS,
+  STEPS,
+} from "@/config/landing";
+import {
+  BTN_PRIMARY,
+  BTN_PRIMARY_LG,
+  BTN_SECONDARY,
+  BTN_SECONDARY_LG,
+  LINK_FOCUS,
+  SECTION,
+} from "./styles";
+
+/*
+ * Home page sections, in funnel order (ui-ux-pro-max "3-step conversion"): hero → problem →
+ * solution (features + close-ups) → how it works → pricing → FAQ → final call to action.
+ */
+
+function Heading({
+  id,
+  eyebrow,
+  title,
+  intro,
+  center = true,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  center?: boolean;
+}) {
+  return (
+    <div
+      className={`mb-xl flex max-w-card-md flex-col gap-sm ${center ? "mx-auto text-center" : ""}`}
+    >
+      <p className="font-label-sm text-label-sm tracking-wider text-tertiary uppercase">
+        {eyebrow}
+      </p>
+      <h2 id={id} className="text-display-lg text-on-surface">
+        {title}
+      </h2>
+      {intro ? <p className="text-body-lg text-on-surface-variant">{intro}</p> : null}
+    </div>
+  );
+}
+
+/** Rounded device frame around a screenshot (phone or browser window). */
+function Frame({
+  src,
+  alt,
+  width,
+  height,
+  phone,
+  preload = false,
+  className = "",
+  sizes,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  phone: boolean;
+  preload?: boolean;
+  className?: string;
+  sizes: string;
+}) {
+  return phone ? (
+    <div
+      className={`overflow-hidden rounded-3xl border-8 border-inverse-surface bg-inverse-surface shadow-card-warm ${className}`}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        preload={preload}
+        sizes={sizes}
+        className="h-auto w-full"
+      />
+    </div>
+  ) : (
+    <div
+      className={`overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-card-warm ${className}`}
+    >
+      <div
+        aria-hidden="true"
+        className="flex items-center gap-xs border-b border-surface-container-high bg-surface-container-low px-sm py-xs"
+      >
+        <span className="h-2 w-2 rounded-full bg-outline-variant" />
+        <span className="h-2 w-2 rounded-full bg-outline-variant" />
+        <span className="h-2 w-2 rounded-full bg-outline-variant" />
+      </div>
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        preload={preload}
+        sizes={sizes}
+        className="h-auto w-full"
+      />
+    </div>
+  );
+}
+
+export async function Hero({ demo }: { demo: string | null }) {
+  const t = await getTranslations("landing.hero");
+  return (
+    <section aria-labelledby="hero-title" className="relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 -left-20 -z-10 h-96 w-96 rounded-full bg-secondary-fixed/40 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-40 -right-16 -z-10 h-96 w-96 rounded-full bg-tertiary-fixed/40 blur-3xl"
+      />
+      <div className={`${SECTION} grid items-center gap-xl lg:grid-cols-2`}>
+        <div className="flex flex-col items-start gap-lg">
+          <p className="inline-flex items-center gap-xs rounded-full bg-secondary-container px-md py-xs text-body-sm font-semibold text-on-secondary-container">
+            <Icon name="celebration" className="text-icon-md" />
+            {t("badge")}
+          </p>
+          <h1 id="hero-title" className="text-display-lg text-on-surface lg:text-hero">
+            {t("title")} <span className="text-primary">{t("titleAccent")}</span>
+          </h1>
+          <p className="max-w-card-md text-body-lg text-on-surface-variant">{t("subtitle")}</p>
+          <div className="flex w-full flex-col gap-sm sm:w-auto sm:flex-row">
+            <Link href="/register" className={BTN_PRIMARY_LG}>
+              {t("ctaStart")}
+              <Icon name="arrow_forward" className="text-icon-lg" flipRtl />
+            </Link>
+            {demo ? (
+              <a href={demo} target="_blank" rel="noopener" className={BTN_SECONDARY_LG}>
+                <Icon name="play_circle" className="text-icon-lg" />
+                {t("ctaDemo")}
+              </a>
+            ) : null}
+          </div>
+          <ul className="flex flex-wrap gap-x-lg gap-y-xs text-body-sm text-on-surface-variant">
+            {(["trustFree", "trustTime", "trustLanguages"] as const).map((k) => (
+              <li key={k} className="inline-flex items-center gap-xs">
+                <Icon name="check_circle" className="text-icon-md text-success" />
+                {t(k)}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="relative pb-xl lg:ps-xl">
+          <Frame
+            {...HERO_IMAGES.board}
+            alt={t("boardAlt")}
+            phone={false}
+            preload
+            sizes="(min-width: 1024px) 560px, 90vw"
+          />
+          <Frame
+            {...HERO_IMAGES.phone}
+            alt={t("phoneAlt")}
+            phone
+            sizes="(min-width: 1024px) 200px, 40vw"
+            className="absolute start-0 -bottom-md w-2/5 max-w-52 lg:-start-md"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export async function Problem() {
+  const t = await getTranslations("landing.problem");
+  return (
+    <section aria-labelledby="problem-title" className="bg-surface-container-low">
+      <div className={SECTION}>
+        <Heading id="problem-title" eyebrow={t("eyebrow")} title={t("title")} />
+        <ul className="grid gap-md md:grid-cols-3">
+          {PROBLEMS.map((p) => (
+            <li
+              key={p.key}
+              className="flex flex-col gap-sm rounded-xl bg-surface-container-lowest p-lg shadow-sm"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-error-container text-on-error-container">
+                <Icon name={p.icon} className="text-icon-xl" />
+              </span>
+              <h3 className="text-headline-md text-on-surface">{t(`items.${p.key}.title`)}</h3>
+              <p className="text-on-surface-variant">{t(`items.${p.key}.body`)}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-lg text-center">
+          <a
+            href="#features"
+            className={`inline-flex items-center gap-xs rounded font-semibold text-primary hover:underline ${LINK_FOCUS}`}
+          >
+            {t("cta")}
+            <Icon name="arrow_downward" className="text-icon-md" />
+          </a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export async function Solution() {
+  const t = await getTranslations("landing.solution");
+  return (
+    <section id="features" aria-labelledby="features-title" className="scroll-mt-16">
+      <div className={SECTION}>
+        <Heading id="features-title" eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
+        <ul className="grid gap-md sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map((f) => (
+            <li
+              key={f.key}
+              className="flex flex-col gap-sm rounded-xl border border-surface-container-high bg-surface-container-lowest p-lg transition-shadow duration-200 hover:shadow-card-warm"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary-container text-primary">
+                <Icon name={f.icon} className="text-icon-xl" />
+              </span>
+              <h3 className="text-body-lg font-bold text-on-surface">
+                {t(`features.${f.key}.title`)}
+              </h3>
+              <p className="text-body-sm text-on-surface-variant">{t(`features.${f.key}.body`)}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-section flex flex-col gap-section">
+          {SPOTLIGHTS.map((s, i) => {
+            const points = t.raw(`spotlight.${s.key}.points`) as string[];
+            return (
+              <div key={s.key} className="grid items-center gap-xl lg:grid-cols-2">
+                <div className={`flex flex-col gap-md ${i % 2 ? "lg:order-2" : ""}`}>
+                  <h3 className="text-display-lg text-on-surface">
+                    {t(`spotlight.${s.key}.title`)}
+                  </h3>
+                  <p className="text-body-lg text-on-surface-variant">
+                    {t(`spotlight.${s.key}.body`)}
+                  </p>
+                  <ul className="flex flex-col gap-sm">
+                    {points.map((p) => (
+                      <li key={p} className="flex items-start gap-sm">
+                        <Icon name="check_circle" className="mt-xs text-icon-lg text-success" />
+                        <span className="text-on-surface">{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Frame
+                  src={s.image}
+                  width={s.width}
+                  height={s.height}
+                  phone={s.phone}
+                  alt={t(`spotlight.${s.key}.alt`)}
+                  sizes={
+                    s.phone ? "(min-width: 1024px) 280px, 60vw" : "(min-width: 1024px) 560px, 90vw"
+                  }
+                  className={s.phone ? "mx-auto w-3/5 max-w-72" : ""}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export async function HowItWorks() {
+  const t = await getTranslations("landing.how");
+  return (
+    <section id="how" aria-labelledby="how-title" className="scroll-mt-16 bg-surface-container-low">
+      <div className={SECTION}>
+        <Heading id="how-title" eyebrow={t("eyebrow")} title={t("title")} />
+        <ol className="grid gap-md md:grid-cols-3">
+          {STEPS.map((s, i) => (
+            <li
+              key={s.key}
+              className="relative flex flex-col gap-sm rounded-xl bg-surface-container-lowest p-lg shadow-sm"
+            >
+              <span className="flex items-center gap-sm">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-bold text-on-primary">
+                  {i + 1}
+                </span>
+                <Icon name={s.icon} className="text-icon-xl text-primary" />
+              </span>
+              <h3 className="text-headline-md text-on-surface">{t(`steps.${s.key}.title`)}</h3>
+              <p className="text-on-surface-variant">{t(`steps.${s.key}.body`)}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-xl flex flex-col items-center gap-sm text-center">
+          <Link href="/register" className={BTN_PRIMARY_LG}>
+            {t("cta")}
+            <Icon name="arrow_forward" className="text-icon-lg" flipRtl />
+          </Link>
+          <p className="text-body-sm text-on-surface-variant">{t("note")}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export async function Pricing() {
+  const t = await getTranslations("landing.pricing");
+  return (
+    <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-16">
+      <div className={SECTION}>
+        <Heading id="pricing-title" eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
+        <div className="mx-auto flex max-w-card-md flex-col gap-lg rounded-xl border-2 border-primary bg-surface-container-lowest p-lg shadow-card-warm sm:p-xl">
+          <div className="flex flex-wrap items-center justify-between gap-sm">
+            <h3 className="text-headline-md text-on-surface">{t("plan.name")}</h3>
+            <span className="rounded-full bg-primary px-md py-xs text-body-sm font-semibold text-on-primary">
+              {t("plan.badge")}
+            </span>
+          </div>
+          <p className="flex items-baseline gap-sm">
+            <span className="text-hero text-primary">{t("plan.price")}</span>
+            <span className="text-on-surface-variant">{t("plan.period")}</span>
+          </p>
+          <ul className="flex flex-col gap-sm">
+            {PLAN_INCLUDES.map((k) => (
+              <li key={k} className="flex items-start gap-sm">
+                <Icon name="check" className="mt-xs text-icon-lg text-success" />
+                <span className="text-on-surface">{t(`plan.includes.${k}`)}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-col gap-sm sm:flex-row">
+            <Link href="/register" className={`${BTN_PRIMARY} flex-1`}>
+              {t("ctaStart")}
+            </Link>
+            <Link href="/contact" className={`${BTN_SECONDARY} flex-1`}>
+              {t("ctaContact")}
+            </Link>
+          </div>
+          <p className="text-body-sm text-on-surface-variant">{t("later")}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export async function Faq() {
+  const t = await getTranslations("landing.faq");
+  const tf = await getTranslations("landing.footer");
+  return (
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 bg-surface-container-low">
+      <div className={SECTION}>
+        <Heading id="faq-title" eyebrow={t("eyebrow")} title={t("title")} />
+        <div className="mx-auto flex max-w-card-md flex-col gap-sm">
+          {FAQ.map((k) => (
+            <details key={k} className="group rounded-xl bg-surface-container-lowest shadow-sm">
+              <summary
+                className={`no-marker flex cursor-pointer items-center justify-between gap-md rounded-xl p-md font-semibold text-on-surface ${LINK_FOCUS}`}
+              >
+                {t(`items.${k}.q`)}
+                <Icon
+                  name="expand_more"
+                  className="text-icon-lg text-on-surface-variant transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                />
+              </summary>
+              <div className="px-md pb-md text-on-surface-variant">
+                <p>{t(`items.${k}.a`)}</p>
+                {k === "data" ? (
+                  <p className="mt-sm flex gap-md text-body-sm">
+                    <Link
+                      href="/privacy"
+                      className={`rounded font-semibold text-primary hover:underline ${LINK_FOCUS}`}
+                    >
+                      {tf("privacy")}
+                    </Link>
+                    <Link
+                      href="/dpa"
+                      className={`rounded font-semibold text-primary hover:underline ${LINK_FOCUS}`}
+                    >
+                      {tf("dpa")}
+                    </Link>
+                  </p>
+                ) : null}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export async function FinalCta({ demo }: { demo: string | null }) {
+  const t = await getTranslations("landing.final");
+  return (
+    <section aria-labelledby="final-title" className={SECTION}>
+      <div className="flex flex-col items-center gap-md rounded-xl bg-primary px-lg py-xl text-center text-on-primary shadow-card-warm sm:px-xl">
+        <h2 id="final-title" className="text-display-lg">
+          {t("title")}
+        </h2>
+        <p className="max-w-card-md text-body-lg opacity-90">{t("body")}</p>
+        <div className="flex w-full flex-col justify-center gap-sm sm:w-auto sm:flex-row">
+          <InverseLink href="/register">{t("cta")}</InverseLink>
+          {demo ? (
+            <a
+              href={demo}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center justify-center gap-xs rounded-full border border-on-primary px-xl py-md font-semibold text-on-primary transition-colors duration-200 hover:bg-on-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none"
+            >
+              {t("demo")}
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function InverseLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center justify-center gap-xs rounded-full bg-on-primary px-xl py-md font-semibold text-primary transition-colors duration-200 hover:bg-secondary-container focus-visible:ring-2 focus-visible:ring-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none"
+    >
+      {children}
+      <Icon name="arrow_forward" className="text-icon-lg" flipRtl />
+    </Link>
+  );
+}
