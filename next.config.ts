@@ -5,9 +5,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // Metadata (title, description, Open Graph) in <head> for every visitor, not streamed after the
-  // page: our metadata is cheap (translations only) and SEO audits read the initial HTML.
-  htmlLimitedBots: /.*/,
+  // Keep Next's default metadata streaming. Do NOT set htmlLimitedBots: /.*/ — with Cache
+  // Components, blocking metadata that reads the language cookie (generateMetadata) breaks the
+  // static shell of "/" ("did not produce a static shell" invariant). Crawlers in Next's list
+  // (Google, Bing, Facebook, WhatsApp, X…) still get metadata in <head>.
   turbopack: {
     rules: {
       "*.css": {
