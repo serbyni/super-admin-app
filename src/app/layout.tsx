@@ -12,7 +12,14 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+/** Site URL when known at build time (Vercel); CI builds without env leave it unset. */
+const SITE = URL.canParse(process.env.NEXT_PUBLIC_SITE_URL ?? "")
+  ? new URL(process.env.NEXT_PUBLIC_SITE_URL as string)
+  : undefined;
+
 export const metadata: Metadata = {
+  // Absolute base for social images (Open Graph / Twitter) on every page.
+  metadataBase: SITE,
   title: { default: "Serbi", template: "%s · Serbi" },
   description: "Serbi — QR menus and ordering for cafés.",
   // Icons come from src/app/icon.png + apple-icon.png (Next.js file conventions).

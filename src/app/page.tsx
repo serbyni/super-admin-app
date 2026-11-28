@@ -15,13 +15,15 @@ import {
 import { FAQ } from "@/config/landing";
 import { OwnerIntl } from "@/i18n/owner-intl";
 import { applyOwnerLocale } from "@/i18n/owner-locale";
-import { demoCafeUrl, publicEnv } from "@/lib/env";
+import { publicEnv } from "@/lib/env";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await applyOwnerLocale();
   const t = await getTranslations("landing.meta");
   const site = publicEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
   return {
+    // Absolute base for the generated social image (/opengraph-image).
+    metadataBase: new URL(`${site}/`),
     title: { absolute: t("title") },
     description: t("description"),
     alternates: { canonical: `${site}/` },
@@ -74,20 +76,23 @@ async function StructuredData() {
   );
 }
 
-/** Serbi home: marketing landing for café owners (FR / AR / EN). */
+/**
+ * Serbi home: marketing landing for café owners (FR / AR / EN). Nothing here may read the
+ * environment before OwnerIntl reads the language cookie: CI builds without env vars, and code
+ * that runs during prerendering would fail there.
+ */
 async function Home() {
-  const demo = demoCafeUrl();
   return (
     <OwnerIntl>
       <MarketingShell>
-        <Hero demo={demo} />
+        <Hero />
         <Numbers />
         <Problem />
         <Solution />
         <HowItWorks />
         <Pricing />
         <Faq />
-        <FinalCta demo={demo} />
+        <FinalCta />
       </MarketingShell>
       <StructuredData />
     </OwnerIntl>

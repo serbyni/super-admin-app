@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { isRtl } from "@/i18n/config";
-import { publicEnv } from "@/lib/env";
+import { demoCafeUrl, publicEnv } from "@/lib/env";
 import { CountUp } from "./count-up";
 import type { HeroSceneLabels } from "./hero-scene";
 import { HeroVisual } from "./hero-visual";
@@ -120,7 +120,8 @@ function Frame({
   );
 }
 
-export async function Hero({ demo }: { demo: string | null }) {
+export async function Hero() {
+  const demo = demoCafeUrl();
   const [t, ts, locale] = await Promise.all([
     getTranslations("landing.hero"),
     getTranslations("landing.scene"),
@@ -453,7 +454,8 @@ export async function Faq() {
   );
 }
 
-export async function FinalCta({ demo }: { demo: string | null }) {
+export async function FinalCta() {
+  const demo = demoCafeUrl();
   const t = await getTranslations("landing.final");
   return (
     <section aria-labelledby="final-title" className={SECTION}>
