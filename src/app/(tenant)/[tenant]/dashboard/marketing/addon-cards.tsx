@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId, useState, useTransition } from "react";
 import { TextAreaField } from "@/components/auth/fields";
@@ -22,11 +23,14 @@ export function AddonCards({
   slug,
   addons,
   canRequest,
+  setUp,
   locale,
 }: {
   slug: string;
   addons: CafeAddon[];
   canRequest: boolean;
+  /** Settings page of each add-on that has one already. */
+  setUp: Partial<Record<AddonKey, string>>;
   locale: string;
 }) {
   const t = useTranslations("marketing");
@@ -121,7 +125,14 @@ export function AddonCards({
                 </div>
               ) : null}
 
-              {state === "active" ? (
+              {state === "active" && setUp[a.key] ? (
+                <Link
+                  href={setUp[a.key] as string}
+                  className="inline-flex items-center justify-center gap-xs rounded-xl bg-primary px-md py-sm font-semibold text-on-primary hover:bg-primary-container"
+                >
+                  <Icon name="tune" className="text-icon-md" /> {t("setUp")}
+                </Link>
+              ) : state === "active" ? (
                 <button
                   type="button"
                   disabled

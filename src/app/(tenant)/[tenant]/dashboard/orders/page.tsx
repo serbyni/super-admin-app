@@ -15,7 +15,7 @@ import { requireTenantAccess } from "@/lib/access/server";
 import { tenantDashboard, tenantSettings } from "@/lib/auth/routes";
 import { serverApi } from "@/lib/data/server-api";
 import { formatPrice } from "@/lib/menu/schema";
-import type { Order } from "@/lib/orders/schema";
+import { orderTotal, type Order } from "@/lib/orders/schema";
 import { OrdersBoard } from "./board";
 import { PushCard } from "./push-card";
 
@@ -292,7 +292,7 @@ async function History({
                       : ""}
                   </td>
                   <td className="px-md py-sm font-semibold tabular-nums" dir="ltr">
-                    {formatPrice(o.subtotal, currency)}
+                    {formatPrice(orderTotal(o), currency)}
                   </td>
                 </tr>
               ))}

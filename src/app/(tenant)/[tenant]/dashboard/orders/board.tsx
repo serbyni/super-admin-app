@@ -21,6 +21,7 @@ import {
   type Opening,
   type Order,
   type OrderStatus,
+  orderTotal,
 } from "@/lib/orders/schema";
 import { KpiTile, StatStrip } from "@/components/stats/charts";
 import { liveFigures, type LiveFigures } from "@/lib/orders/live";
@@ -480,9 +481,22 @@ function OrderCard({
           {t("orderNote", { note: o.note })}
         </p>
       ) : null}
+      {o.discount > 0 ? (
+        <p className="flex items-center justify-between gap-xs text-caption text-on-surface-variant">
+          <span className="flex min-w-0 items-center gap-xs">
+            <Icon name="confirmation_number" className="text-icon-sm" />
+            <span className="truncate" dir="auto">
+              {t("promoLine", { code: o.promoCode ?? "" })}
+            </span>
+          </span>
+          <span className="shrink-0 tabular-nums" dir="ltr">
+            −{formatPrice(o.discount, currency)}
+          </span>
+        </p>
+      ) : null}
       <div className="flex items-center justify-between border-t border-surface-container-high pt-xs">
         <span className="text-body-sm font-bold text-on-surface tabular-nums" dir="ltr">
-          {formatPrice(o.subtotal, currency)}
+          {formatPrice(orderTotal(o), currency)}
         </span>
         <button
           type="button"
