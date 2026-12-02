@@ -1,5 +1,5 @@
 import en from "../../../messages/en.json";
-import { tenantSettings } from "@/lib/auth/routes";
+import { tenantDashboard, tenantSettings } from "@/lib/auth/routes";
 import type { AppNotification } from "@/lib/data/services/notification-types";
 import { languageLabel } from "@/lib/i18n/languages";
 
@@ -10,6 +10,11 @@ export type NotificationT = (key: Key, values?: Record<string, string>) => strin
 /** English (admin console, and anywhere no translator is given). */
 const enT: NotificationT = (key, values) =>
   en.notifications[key].replace(/\{(\w+)\}/g, (_, k: string) => values?.[k] ?? `{${k}}`);
+
+const ADDON_NAME = { loyalty: "addonLoyalty", wheel: "addonWheel", promo: "addonPromo" } as const;
+function addonName(key: string | undefined, t: NotificationT): string {
+  return key && key in ADDON_NAME ? t(ADDON_NAME[key as keyof typeof ADDON_NAME]) : t("anAddon");
+}
 
 /**
  * Text, icon and link of each notification type, in the reader's language (`t` + `locale`;
@@ -68,6 +73,35 @@ export function describeNotification(
             ? t("languageDeclinedBodyNote", { note: n.data.note })
             : t("languageDeclinedBody"),
         href: n.data.cafeSlug ? `${tenantSettings(n.data.cafeSlug)}?tab=languages` : "/auth/home",
+      };
+    }
+    case "addon_requested": {
+      const cafe = n.data.cafeName ?? t("aCafe");
+      const addon = addonName(n.data.addon, t);
+      return {
+        icon: "campaign",
+        title: t("addonRequestTitle"),
+        body: n.data.note
+          ? t("addonRequestBodyNote", { cafe, addon, note: n.data.note })
+          : t("addonRequestBody", { cafe, addon }),
+        href: "/admin/addons",
+      };
+    }
+    case "addon_decided": {
+      const addon = addonName(n.data.addon, t);
+      const [title, body] =
+        n.data.status === "active"
+          ? [t("addonActiveTitle", { addon }), t("addonActiveBody")]
+          : n.data.status === "ended"
+            ? [t("addonEndedTitle", { addon }), t("addonEndedBody")]
+            : [t("addonDeclinedTitle", { addon }), t("addonDeclinedBody")];
+      return {
+        icon: n.data.status === "active" ? "campaign" : "do_not_disturb_on",
+        title,
+        body: n.data.note ? t("noteSuffix", { body, note: n.data.note }) : body,
+        href: n.data.cafeSlug
+          ? `${tenantDashboard(n.data.cafeSlug).replace(/\/$/, "")}/marketing`
+          : "/auth/home",
       };
     }
     default:

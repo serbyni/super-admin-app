@@ -914,6 +914,55 @@ export type Database = {
         Args: { p_full_name: string; p_phone: string };
         Returns: undefined;
       };
+      admin_get_cafe_addons: { Args: { p_slug: string }; Returns: Json };
+      admin_list_addon_requests: {
+        Args: { p_status?: string };
+        Returns: {
+          activated_at: string;
+          addon: string;
+          cafe_name: string;
+          cafe_slug: string;
+          created_at: string;
+          decided_at: string;
+          decision_note: string;
+          ends_at: string;
+          id: string;
+          note: string;
+          owner_email: string;
+          requested_at: string;
+          status: string;
+        }[];
+      };
+      admin_list_addons: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_set_addon: {
+        Args: {
+          p_available: boolean;
+          p_currency: string;
+          p_key: string;
+          p_price: number;
+        };
+        Returns: undefined;
+      };
+      admin_set_cafe_addon: {
+        Args: {
+          p_action: string;
+          p_addon: string;
+          p_ends_at?: string;
+          p_note?: string;
+          p_slug: string;
+        };
+        Returns: undefined;
+      };
+      cancel_my_addon_request: {
+        Args: { p_addon: string; p_slug: string };
+        Returns: undefined;
+      };
+      get_addon_prices: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_addons: { Args: { p_slug: string }; Returns: Json };
+      request_my_addon: {
+        Args: { p_addon: string; p_note: string; p_slug: string };
+        Returns: string;
+      };
     };
     Enums: {
       [_ in never]: never;

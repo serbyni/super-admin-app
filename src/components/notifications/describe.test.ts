@@ -28,3 +28,29 @@ describe("language notifications", () => {
     expect(no.body).toContain("Not yet");
   });
 });
+
+describe("add-on notifications", () => {
+  it("tells admins about a request and links to Add-ons", () => {
+    const d = n("addon_requested", {
+      cafe_name: "Lune Bleue",
+      addon: "wheel",
+      note: "For Ramadan",
+    });
+    expect(d.body).toBe("Lune Bleue would like Lucky wheel: “For Ramadan”");
+    expect(d.href).toBe("/admin/addons");
+  });
+
+  it("tells the owner the decision and links to Marketing", () => {
+    const on = n("addon_decided", { cafe_slug: "lune", addon: "loyalty", status: "active" });
+    expect(on.title).toBe("Loyalty points is active");
+    expect(on.href).toBe("/lune/dashboard/marketing");
+    const no = n("addon_decided", {
+      cafe_slug: "lune",
+      addon: "promo",
+      status: "declined",
+      note: "Later",
+    });
+    expect(no.title).toBe("Promo codes was not activated");
+    expect(no.body).toContain("Later");
+  });
+});

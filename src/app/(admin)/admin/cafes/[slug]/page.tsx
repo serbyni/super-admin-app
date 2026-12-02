@@ -13,6 +13,7 @@ import { socialHandle } from "@/lib/cafes/contact";
 import { CafePageLink } from "@/components/cafe/cafe-page-link";
 import { cafeHost, isValidSlugFormat } from "@/lib/cafes/slug";
 import { serverApi } from "@/lib/data/server-api";
+import { CafeAddonsCard } from "./addons-card";
 import { CafeLanguagesCard } from "./languages-card";
 import { cafeRootDomain } from "@/lib/env";
 
@@ -25,9 +26,10 @@ async function Cafe({ params }: { params: PageProps<"/admin/cafes/[slug]">["para
   await requireAdmin();
   const { slug } = await params;
   if (!isValidSlugFormat(slug)) notFound();
-  const [c, languages] = await Promise.all([
+  const [c, languages, addons] = await Promise.all([
     serverApi().cafes.adminGet(slug),
     serverApi().languages.adminCafe(slug),
+    serverApi().marketing.adminCafe(slug),
   ]);
   if (!c) notFound();
   const hasPin = c.latitude !== null && c.longitude !== null;
@@ -149,6 +151,7 @@ async function Cafe({ params }: { params: PageProps<"/admin/cafes/[slug]">["para
           <Row label="Accepted">{formatDateTime(c.agreedAt)}</Row>
         </Card>
         {languages ? <CafeLanguagesCard slug={c.slug} languages={languages} /> : null}
+        {addons ? <CafeAddonsCard slug={c.slug} cafeName={c.name} addons={addons} /> : null}
       </div>
       <p className="mt-lg flex items-start gap-xs text-caption text-on-surface-variant">
         <Icon name="lock" className="text-icon-sm" />

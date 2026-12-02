@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { can, defineAbility } from "./ability";
@@ -16,11 +16,20 @@ import { daysLabel, shiftFormSchema } from "./schema";
 
 describe("permission catalogue", () => {
   it("is the same list as platform.permission_keys() in SQL", () => {
-    const sql = readFileSync(
-      join(process.cwd(), "supabase/migrations/20261122183728_access_control.sql"),
-      "utf8",
-    );
-    const body = sql.slice(sql.indexOf("platform.permission_keys()"), sql.indexOf("$$;"));
+    // The newest migration that (re)defines platform.permission_keys().
+    const dir = join(process.cwd(), "supabase/migrations");
+    const file = readdirSync(dir)
+      .filter((f) => f.endsWith(".sql"))
+      .sort()
+      .reverse()
+      .find((f) =>
+        readFileSync(join(dir, f), "utf8").includes(
+          "create or replace function platform.permission_keys()",
+        ),
+      );
+    const sql = readFileSync(join(dir, file!), "utf8");
+    const start = sql.indexOf("create or replace function platform.permission_keys()");
+    const body = sql.slice(start, sql.indexOf("$$;", start));
     const keys = [...body.matchAll(/'([a-z]+\.[a-z]+)'/g)].map((m) => m[1]);
     expect(keys).toEqual([...PERMISSIONS]);
   });
@@ -91,6 +100,7 @@ describe("sections", () => {
       "menu",
       "tables",
       "orders",
+      "marketing",
       "staff",
       "settings",
     ]);
