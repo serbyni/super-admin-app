@@ -6,6 +6,7 @@ import { PageHeader, TenantShell } from "@/components/tenant/tenant-shell";
 import { applyOwnerLocale } from "@/i18n/owner-locale";
 import { can } from "@/lib/access/ability";
 import { requireTenantAccess } from "@/lib/access/server";
+import { tenantDashboard } from "@/lib/auth/routes";
 import { serverApi } from "@/lib/data/server-api";
 import { AddonCards } from "./addon-cards";
 
@@ -34,6 +35,7 @@ async function Marketing({
         addons={addons}
         // Add-ons are paid services: only the owner may ask for one.
         canRequest={can(ability, "staff.manage")}
+        setUp={{ promo: `${tenantDashboard(cafe.slug).replace(/\/$/, "")}/marketing/promo` }}
         locale={locale}
       />
     </TenantShell>

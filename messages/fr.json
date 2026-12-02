@@ -1096,7 +1096,8 @@
     "radiusOption": "{metres} m",
     "menuOnlyTitle": "Mode menu seulement",
     "menuOnlyBody": "Les clients ne peuvent pas commander sur votre site. Les commandes passées restent ci-dessous.",
-    "menuOnlyLink": "Changer dans Paramètres → Affichage du menu"
+    "menuOnlyLink": "Changer dans Paramètres → Affichage du menu",
+    "promoLine": "Promo {code}"
   },
   "push": {
     "newOrderTitle": "Nouvelle commande n°{number}",
@@ -1139,7 +1140,8 @@
     "follow": "Suivre votre commande",
     "signOff": "À bientôt,",
     "why": "Vous recevez cet e-mail car vous avez saisi votre adresse en commandant chez {cafe}. Elle n'est utilisée que pour cette commande.",
-    "tagline": "Commandé avec Serbi · Menus QR et commande pour cafés"
+    "tagline": "Commandé avec Serbi · Menus QR et commande pour cafés",
+    "discount": "Code promo {code}"
   },
   "stats": {
     "title": "Statistiques",
@@ -1795,5 +1797,96 @@
     "noteLabel": "Message pour Serbi (facultatif)",
     "send": "Envoyer la demande",
     "cancel": "Annuler"
+  },
+  "customerCode": {
+    "subject": "{code} est votre code pour {cafe}",
+    "preview": "Votre code de connexion pour {cafe} : {code}",
+    "badge": "Connexion",
+    "heroLabel": "Code de connexion",
+    "title": "Votre code",
+    "intro": "Saisissez ce code sur la page de {cafe} pour vous connecter. Il est valable 10 minutes.",
+    "ignore": "Vous n'avez rien demandé ? Ignorez simplement cet e-mail.",
+    "tagline": "Envoyé par Serbi pour {cafe}.",
+    "why": "Vous recevez cet e-mail car cette adresse a été saisie sur la page de {cafe}."
+  },
+  "promo": {
+    "metaTitle": "Codes promo",
+    "title": "Codes promo",
+    "description": "Des codes que vos clients saisissent en commandant : un pourcentage, un montant ou un article offert. Réglé au comptoir comme chaque commande.",
+    "back": "Marketing",
+    "new": "Nouveau code",
+    "empty": "Aucun code promo pour l'instant. Créez-en un pour un événement, vos réseaux sociaux ou un partenaire.",
+    "inactive": "L'option Codes promo n'est pas active pour votre café. Vos codes sont conservés mais vos clients ne peuvent pas les utiliser.",
+    "state": {
+      "active": "Actif",
+      "paused": "En pause",
+      "scheduled": "Programmé",
+      "expired": "Expiré",
+      "used_up": "Épuisé"
+    },
+    "offer": {
+      "percent": "−{value} %",
+      "percentMax": "−{value} % (max {max})",
+      "fixed": "−{amount}",
+      "free_item": "{item} offert",
+      "free_itemNone": "Article offert (retiré du menu)"
+    },
+    "limits": {
+      "min": "Dès {amount}",
+      "from": "À partir du {date}",
+      "until": "Jusqu'au {date}",
+      "uses": "{uses, plural, one {# utilisation} other {# utilisations}} / {max}",
+      "usesNoMax": "{uses, plural, one {# utilisation} other {# utilisations}}",
+      "perCustomer": "{n} par client · membres uniquement"
+    },
+    "results": "{orders, plural, one {# commande} other {# commandes}} · {discount} de remise",
+    "edit": "Modifier",
+    "pause": "Mettre en pause",
+    "resume": "Réactiver",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer {code} ?",
+    "deleteBody": "Vos clients ne pourront plus l'utiliser. Les commandes passées gardent leur remise.",
+    "editTitle": "Modifier {code}",
+    "newTitle": "Nouveau code promo",
+    "form": {
+      "code": "Code",
+      "generate": "Générer",
+      "codeHint": "Lettres, chiffres et -, de 3 à 20 caractères.",
+      "kind": "Offre",
+      "kinds": {
+        "percent": "Pourcentage",
+        "fixed": "Montant",
+        "free_item": "Article offert"
+      },
+      "percent": "Pourcentage (%)",
+      "amount": "Montant ({currency})",
+      "maxDiscount": "Remise maximum ({currency}, facultatif)",
+      "item": "Article offert",
+      "itemPick": "Choisir un article",
+      "itemHint": "Une unité de cet article est offerte s'il est dans la commande (options non comprises).",
+      "noItems": "Ajoutez d'abord des articles avec un prix à votre menu.",
+      "minSubtotal": "Commande minimum ({currency}, facultatif)",
+      "startsOn": "Début (facultatif)",
+      "endsOn": "Fin (facultatif, incluse)",
+      "maxUses": "Utilisations au total (facultatif)",
+      "maxPerCustomer": "Utilisations par client (facultatif)",
+      "perCustomerHint": "Vos clients se connectent avec leur e-mail pour l'utiliser.",
+      "note": "Note privée (facultatif)",
+      "active": "Utilisable par les clients",
+      "save": "Enregistrer",
+      "cancel": "Annuler"
+    },
+    "saved": "Code promo enregistré",
+    "deleted": "Code promo supprimé",
+    "errors": {
+      "code": "Utilisez 3 à 20 lettres, chiffres ou -.",
+      "value": "Saisissez une valeur valide.",
+      "itemId": "Choisissez un article.",
+      "maxDiscount": "Saisissez un maximum valide.",
+      "endsOn": "La date de fin doit être après la date de début.",
+      "taken": "Ce code existe déjà dans votre café.",
+      "inactive": "Activez d'abord l'option Codes promo.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
+    }
   }
 }

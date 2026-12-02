@@ -1096,7 +1096,8 @@
     "radiusOption": "{metres} m",
     "menuOnlyTitle": "Menu-only mode",
     "menuOnlyBody": "Customers can't order on your site. Past orders stay below.",
-    "menuOnlyLink": "Change it in Settings → Menu display"
+    "menuOnlyLink": "Change it in Settings → Menu display",
+    "promoLine": "Promo {code}"
   },
   "push": {
     "newOrderTitle": "New order #{number}",
@@ -1139,7 +1140,8 @@
     "follow": "Follow your order",
     "signOff": "See you soon,",
     "why": "You receive this email because you entered your address when ordering at {cafe}. It is used only for this order.",
-    "tagline": "Ordered with Serbi · QR menus and ordering for cafés"
+    "tagline": "Ordered with Serbi · QR menus and ordering for cafés",
+    "discount": "Promo code {code}"
   },
   "stats": {
     "title": "Statistics",
@@ -1795,5 +1797,96 @@
     "noteLabel": "Message for Serbi (optional)",
     "send": "Send request",
     "cancel": "Cancel"
+  },
+  "customerCode": {
+    "subject": "{code} is your code for {cafe}",
+    "preview": "Your sign-in code for {cafe}: {code}",
+    "badge": "Sign in",
+    "heroLabel": "Sign-in code",
+    "title": "Your code",
+    "intro": "Enter this code on {cafe}'s page to sign in. It works for 10 minutes.",
+    "ignore": "Didn't ask for it? You can ignore this e-mail.",
+    "tagline": "Sent by Serbi for {cafe}.",
+    "why": "You get this e-mail because someone entered this address on {cafe}'s page."
+  },
+  "promo": {
+    "metaTitle": "Promo codes",
+    "title": "Promo codes",
+    "description": "Codes your customers type when they order: a percentage, an amount or a free item. Paid at the counter like every order.",
+    "back": "Marketing",
+    "new": "New code",
+    "empty": "No promo codes yet. Create one for an event, your social media or a partner.",
+    "inactive": "The Promo codes add-on is not active for your café. Your codes are kept but customers can't use them.",
+    "state": {
+      "active": "Active",
+      "paused": "Paused",
+      "scheduled": "Scheduled",
+      "expired": "Expired",
+      "used_up": "Used up"
+    },
+    "offer": {
+      "percent": "{value}% off",
+      "percentMax": "{value}% off (max {max})",
+      "fixed": "{amount} off",
+      "free_item": "Free {item}",
+      "free_itemNone": "Free item (removed from the menu)"
+    },
+    "limits": {
+      "min": "From {amount}",
+      "from": "From {date}",
+      "until": "Until {date}",
+      "uses": "{uses, plural, one {# use} other {# uses}} / {max}",
+      "usesNoMax": "{uses, plural, one {# use} other {# uses}}",
+      "perCustomer": "{n} per customer · members only"
+    },
+    "results": "{orders, plural, one {# order} other {# orders}} · {discount} discount",
+    "edit": "Edit",
+    "pause": "Pause",
+    "resume": "Resume",
+    "delete": "Delete",
+    "deleteTitle": "Delete {code}?",
+    "deleteBody": "Customers can no longer use it. Past orders keep their discount.",
+    "editTitle": "Edit {code}",
+    "newTitle": "New promo code",
+    "form": {
+      "code": "Code",
+      "generate": "Generate",
+      "codeHint": "Letters, numbers and -, 3 to 20 characters.",
+      "kind": "Offer",
+      "kinds": {
+        "percent": "Percentage",
+        "fixed": "Amount",
+        "free_item": "Free item"
+      },
+      "percent": "Percentage (%)",
+      "amount": "Amount ({currency})",
+      "maxDiscount": "Maximum discount ({currency}, optional)",
+      "item": "Free item",
+      "itemPick": "Choose an item",
+      "itemHint": "One unit of this item is free when it's in the order (options not included).",
+      "noItems": "Add priced items to your menu first.",
+      "minSubtotal": "Minimum order ({currency}, optional)",
+      "startsOn": "Starts on (optional)",
+      "endsOn": "Ends on (optional, included)",
+      "maxUses": "Total uses (optional)",
+      "maxPerCustomer": "Uses per customer (optional)",
+      "perCustomerHint": "Customers sign in with their e-mail to use it.",
+      "note": "Private note (optional)",
+      "active": "Customers can use it",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "saved": "Promo code saved",
+    "deleted": "Promo code deleted",
+    "errors": {
+      "code": "Use 3 to 20 letters, numbers or -.",
+      "value": "Enter a valid value.",
+      "itemId": "Choose an item.",
+      "maxDiscount": "Enter a valid maximum.",
+      "endsOn": "The end date must be after the start date.",
+      "taken": "This code already exists in your café.",
+      "inactive": "Activate the Promo codes add-on first.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

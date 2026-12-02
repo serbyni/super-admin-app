@@ -15,6 +15,9 @@ export type ReceiptData = {
   tableLabel: string | null;
   customerName: string;
   subtotal: number;
+  /** Promo code discount (0 = none) and its code. */
+  discount?: number;
+  promoCode?: string | null;
   currency: string;
   isPaid: boolean;
   locale: string;
@@ -99,6 +102,20 @@ function Receipt({ d }: { d: ReceiptData }) {
             </Column>
           </Row>
         ))}
+        {d.discount ? (
+          <Row>
+            <Column>
+              <Text style={{ margin: 0, fontSize: "14px", color: t.color.textMuted }}>
+                {fill(r.discount, { code: d.promoCode ?? "" })}
+              </Text>
+            </Column>
+            <Column align={lang === "ar" ? "left" : "right"} style={{ width: "120px" }}>
+              <Text style={{ margin: 0, fontSize: "14px", color: t.color.textMuted }}>
+                −{formatPrice(d.discount, d.currency)}
+              </Text>
+            </Column>
+          </Row>
+        ) : null}
         <Row style={{ borderTop: `1px solid ${t.color.surfaceHigh}`, paddingTop: "8px" }}>
           <Column>
             <Text style={{ margin: 0, fontSize: "15px", fontWeight: 700, color: t.color.text }}>
@@ -107,7 +124,7 @@ function Receipt({ d }: { d: ReceiptData }) {
           </Column>
           <Column align={lang === "ar" ? "left" : "right"} style={{ width: "120px" }}>
             <Text style={{ margin: 0, fontSize: "15px", fontWeight: 700, color: t.color.text }}>
-              {formatPrice(d.subtotal, d.currency)}
+              {formatPrice(d.subtotal - (d.discount ?? 0), d.currency)}
             </Text>
           </Column>
         </Row>

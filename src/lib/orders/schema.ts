@@ -28,6 +28,10 @@ export const orderSchema = z.object({
   status: z.enum(ORDER_STATUSES),
   declineReason: z.string(),
   subtotal: num,
+  /** Promo code discount (0 = none); total = what the customer pays. */
+  discount: num.default(0),
+  total: num.optional(),
+  promoCode: z.string().nullable().optional(),
   currency: z.string(),
   isPaid: z.boolean(),
   locale: z.string(),
@@ -49,6 +53,10 @@ export const orderSchema = z.object({
   ),
 });
 export type Order = z.infer<typeof orderSchema>;
+
+/** What the customer pays (orders before discounts existed have no total). */
+export const orderTotal = (o: { subtotal: number; discount?: number; total?: number }) =>
+  o.total ?? o.subtotal - (o.discount ?? 0);
 
 export const openingSchema = z.object({
   openNow: z.boolean(),
@@ -98,7 +106,7 @@ export function dayTotals(orders: Order[]) {
   const counted = orders.filter((o) => o.status !== "declined" && o.status !== "cancelled");
   return {
     count: counted.length,
-    revenue: Math.round(counted.reduce((n, o) => n + o.subtotal, 0) * 1000) / 1000,
+    revenue: Math.round(counted.reduce((n, o) => n + orderTotal(o), 0) * 1000) / 1000,
     unpaid: counted.filter((o) => !o.isPaid).length,
   };
 }

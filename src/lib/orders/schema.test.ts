@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { columnOf, dayTotals, nextStatus, type Order } from "./schema";
+import { columnOf, dayTotals, nextStatus, orderTotal, type Order } from "./schema";
 
 const order = (status: Order["status"], subtotal: number, isPaid = false): Order => ({
   id: "x",
@@ -11,6 +11,7 @@ const order = (status: Order["status"], subtotal: number, isPaid = false): Order
   status,
   declineReason: "",
   subtotal,
+  discount: 0,
   currency: "TND",
   isPaid,
   locale: "fr",
@@ -44,5 +45,14 @@ describe("order flow", () => {
       order("cancelled", 3),
     ]);
     expect(t).toEqual({ count: 2, revenue: 16.5, unpaid: 1 });
+  });
+});
+
+describe("discounts", () => {
+  it("counts what the customer pays (subtotal − promo discount)", () => {
+    const o = { ...order("served", 10), discount: 2.5, total: 7.5 };
+    expect(orderTotal(o)).toBe(7.5);
+    expect(orderTotal({ subtotal: 10, discount: 1 })).toBe(9);
+    expect(dayTotals([o, order("served", 4)]).revenue).toBe(11.5);
   });
 });

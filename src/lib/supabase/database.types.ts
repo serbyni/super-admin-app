@@ -792,6 +792,8 @@ export type Database = {
           p_lat?: number | null;
           p_lng?: number | null;
           p_accuracy?: number | null;
+          p_promo_code?: string | null;
+          p_customer_token?: string | null;
         };
         Returns: Json;
       };
@@ -962,6 +964,34 @@ export type Database = {
       request_my_addon: {
         Args: { p_addon: string; p_note: string; p_slug: string };
         Returns: string;
+      };
+      get_my_promo_codes: { Args: { p_slug: string }; Returns: Json };
+      save_my_promo_code: {
+        Args: {
+          p_code: string;
+          p_ends_at: string;
+          p_id: string;
+          p_is_active: boolean;
+          p_item_id: string;
+          p_kind: string;
+          p_max_discount: number;
+          p_max_per_customer: number;
+          p_max_uses: number;
+          p_min_subtotal: number;
+          p_note: string;
+          p_slug: string;
+          p_starts_at: string;
+          p_value: number;
+        };
+        Returns: string;
+      };
+      delete_my_promo_code: {
+        Args: { p_id: string; p_slug: string };
+        Returns: undefined;
+      };
+      issue_customer_code: {
+        Args: { p_email: string; p_locale: string; p_slug: string };
+        Returns: Json;
       };
     };
     Enums: {

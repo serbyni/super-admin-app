@@ -12,6 +12,7 @@ import {
   type AdminAddonRequest,
   type CafeAddon,
 } from "@/lib/marketing/addons";
+import { myPromoCodesSchema, type MyPromoCodes } from "@/lib/marketing/promo";
 import { createPublicClient } from "@/lib/supabase/public";
 import { unwrap } from "../errors";
 import type { LazyDb } from "../types";
@@ -67,6 +68,67 @@ export class MarketingService {
     unwrap(
       "cancel_my_addon_request",
       await (await this.db()).rpc("cancel_my_addon_request", { p_slug: slug, p_addon: addon }),
+    );
+  }
+
+  /* ── Promo codes (marketing.read / marketing.edit; saving needs the add-on) ── */
+
+  async promoCodes(slug: string): Promise<MyPromoCodes> {
+    const raw = unwrap(
+      "get_my_promo_codes",
+      await (await this.db()).rpc("get_my_promo_codes", { p_slug: slug }),
+    );
+    return myPromoCodesSchema.parse(raw);
+  }
+
+  /** Creates (id null) or updates; returns the id. Errors: addon_inactive | invalid_input | conflict. */
+  async savePromoCode(
+    slug: string,
+    id: string | null,
+    v: {
+      code: string;
+      kind: string;
+      value: number | null;
+      maxDiscount: number | null;
+      itemId: string | null;
+      minSubtotal: number | null;
+      startsAt: string | null;
+      endsAt: string | null;
+      maxUses: number | null;
+      maxPerCustomer: number | null;
+      isActive: boolean;
+      note: string;
+    },
+  ): Promise<string> {
+    // The SQL function accepts nulls; the generated argument types cannot express that.
+    const n = <T>(x: T | null) => x as T;
+    return unwrap(
+      "save_my_promo_code",
+      await (
+        await this.db()
+      ).rpc("save_my_promo_code", {
+        p_slug: slug,
+        p_id: n(id),
+        p_code: v.code,
+        p_kind: v.kind,
+        p_value: n(v.value),
+        p_max_discount: n(v.maxDiscount),
+        p_item_id: n(v.itemId),
+        p_min_subtotal: n(v.minSubtotal),
+        p_starts_at: n(v.startsAt),
+        p_ends_at: n(v.endsAt),
+        p_max_uses: n(v.maxUses),
+        p_max_per_customer: n(v.maxPerCustomer),
+        p_is_active: v.isActive,
+        p_note: v.note,
+      }),
+    );
+  }
+
+  async deletePromoCode(slug: string, id: string): Promise<void> {
+    unwrap(
+      "delete_my_promo_code",
+      await (await this.db()).rpc("delete_my_promo_code", { p_slug: slug, p_id: id }),
     );
   }
 
