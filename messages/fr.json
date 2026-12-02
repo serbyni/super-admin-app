@@ -181,7 +181,11 @@
     "shiftSaved": "Créneau enregistré.",
     "shiftDeleted": "Créneau supprimé.",
     "nameTakenRole": "Un rôle porte déjà ce nom.",
-    "nameTakenShift": "Un créneau porte déjà ce nom."
+    "nameTakenShift": "Un créneau porte déjà ce nom.",
+    "addonRequested": "Demande envoyée — nous revenons vers vous rapidement",
+    "addonCancelled": "Demande annulée",
+    "addonAlreadyRequested": "Cette option est déjà demandée ou active.",
+    "addonNothingPending": "Aucune demande en attente."
   },
   "common": {
     "save": "Enregistrer",
@@ -212,7 +216,8 @@
     "orders": "Commandes",
     "staff": "Équipe",
     "settings": "Paramètres",
-    "off": "Désactivé"
+    "off": "Désactivé",
+    "marketing": "Marketing"
   },
   "dashboard": {
     "metaTitle": "Tableau de bord du café",
@@ -727,7 +732,21 @@
     "languageDeclinedBody": "Serbi a refusé votre demande.",
     "languageDeclinedBodyNote": "Serbi a refusé votre demande : « {note} »",
     "update": "Mise à jour",
-    "open": "Ouvrir"
+    "open": "Ouvrir",
+    "addonRequestTitle": "Demande d'option",
+    "addonRequestBody": "{cafe} souhaite {addon}.",
+    "addonRequestBodyNote": "{cafe} souhaite {addon} : « {note} »",
+    "addonActiveTitle": "{addon} est activé",
+    "addonActiveBody": "Vous pouvez maintenant le configurer dans Marketing.",
+    "addonDeclinedTitle": "{addon} n'a pas été activé",
+    "addonDeclinedBody": "Contactez-nous si vous avez des questions.",
+    "addonEndedTitle": "{addon} est terminé",
+    "addonEndedBody": "Vous pouvez le redemander depuis Marketing quand vous voulez.",
+    "noteSuffix": "{body} Note : « {note} »",
+    "anAddon": "Une option",
+    "addonLoyalty": "Points de fidélité",
+    "addonWheel": "Roue de la chance",
+    "addonPromo": "Codes promo"
   },
   "authShell": {
     "publicSite": "Site public",
@@ -1420,6 +1439,16 @@
           "label": "Équipe",
           "help": "Membres, rôles et créneaux (propriétaire uniquement)."
         }
+      },
+      "marketing": {
+        "read": {
+          "label": "Voir le marketing",
+          "help": "Options, fidélité, roue et codes promo (lecture seule)."
+        },
+        "edit": {
+          "label": "Gérer le marketing",
+          "help": "Configurer la fidélité, la roue de la chance et les codes promo."
+        }
       }
     },
     "builtin": {
@@ -1588,7 +1617,14 @@
       },
       "ctaStart": "Créer mon café",
       "ctaContact": "Nous contacter",
-      "later": "Les tarifs seront annoncés avant la fin du lancement. Vous serez prévenu à l'avance, sans engagement."
+      "later": "Les tarifs seront annoncés avant la fin du lancement. Vous serez prévenu à l'avance, sans engagement.",
+      "addons": {
+        "title": "Options marketing",
+        "intro": "Ajoutez ce dont vous avez besoin, café par café. Activées par notre équipe — sans engagement.",
+        "perMonth": "/ mois",
+        "onRequest": "Sur demande",
+        "cta": "Se renseigner sur les options"
+      }
     },
     "faq": {
       "eyebrow": "Questions fréquentes",
@@ -1621,6 +1657,10 @@
         "cost": {
           "q": "Combien ça coûte après le lancement ?",
           "a": "Les tarifs seront annoncés avant la fin du lancement, avec un préavis. Vous restez libre de partir quand vous voulez."
+        },
+        "addons": {
+          "q": "Puis-je ajouter des points de fidélité, une roue de la chance ou des codes promo ?",
+          "a": "Oui. Ce sont des options marketing facultatives, activées café par café. Demandez-les depuis Marketing dans votre tableau de bord : notre équipe les active une fois le prix confirmé."
         }
       },
       "dataLinks": "Confidentialité · Traitement des données"
@@ -1698,5 +1738,62 @@
       "rush": "Un serveur traverse la salle avec un plateau",
       "latte": "Un cappuccino avec un cœur dessiné dans la mousse"
     }
+  },
+  "marketing": {
+    "metaTitle": "Marketing",
+    "title": "Marketing",
+    "description": "Faites revenir vos clients avec des points de fidélité, une roue de la chance et des codes promo. Chaque option s'active séparément pour votre café.",
+    "addons": {
+      "loyalty": {
+        "name": "Points de fidélité",
+        "pitch": "Vos clients gagnent des points à chaque commande et les échangent contre des récompenses.",
+        "points": {
+          "earn": "Des points à chaque commande servie",
+          "rewards": "Des récompenses au choix : remises ou article offert",
+          "members": "Repérez vos clients fidèles"
+        }
+      },
+      "wheel": {
+        "name": "Roue de la chance",
+        "pitch": "Un tour de roue après une commande, chaque jour ou contre des points — avec des lots que vous maîtrisez.",
+        "points": {
+          "spins": "Après une commande, chaque jour ou contre des points",
+          "prizes": "Remises, articles offerts, points bonus",
+          "odds": "Vous fixez la chance de chaque lot"
+        }
+      },
+      "promo": {
+        "name": "Codes promo",
+        "pitch": "Des codes pour vos événements, réseaux sociaux ou partenaires, appliqués à la commande.",
+        "points": {
+          "codes": "Pourcentage, montant ou article offert",
+          "limits": "Dates, commande minimum et limites d'utilisation",
+          "stats": "Suivez l'utilisation de chaque code"
+        }
+      }
+    },
+    "price": "{price} / mois",
+    "priceOnRequest": "Prix sur demande",
+    "status": {
+      "active": "Actif",
+      "requested": "Demandé",
+      "off": "Inactif"
+    },
+    "activeUntil": "Actif jusqu'au {date}",
+    "requestedOn": "Demandé le {date} — nous revenons vers vous rapidement.",
+    "declined": "Non activé le {date}.",
+    "ended": "Terminé le {date}.",
+    "decisionNote": "Note de Serbi : « {note} »",
+    "request": "Demander l'activation",
+    "requestAgain": "Redemander",
+    "cancelRequest": "Annuler la demande",
+    "setUp": "Configurer",
+    "soon": "La configuration arrive bientôt",
+    "ownerOnly": "Seul le propriétaire du café peut demander une option.",
+    "requestTitle": "Activer {addon} ?",
+    "requestBody": "Nous vous contacterons pour confirmer le prix et le paiement, puis nous l'activerons pour votre café. Vous recevrez une notification.",
+    "noteLabel": "Message pour Serbi (facultatif)",
+    "send": "Envoyer la demande",
+    "cancel": "Annuler"
   }
 }

@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { isRtl } from "@/i18n/config";
 import { demoCafeUrl, publicEnv } from "@/lib/env";
+import { AddonPricing } from "./addon-pricing";
 import { CountUp } from "./count-up";
 import type { HeroSceneLabels } from "./hero-scene";
 import { HeroVisual } from "./hero-visual";
@@ -400,6 +401,7 @@ export async function Pricing() {
             />
           </div>
         </div>
+        <AddonPricing />
       </div>
     </section>
   );

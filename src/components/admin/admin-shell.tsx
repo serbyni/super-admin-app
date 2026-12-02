@@ -6,14 +6,16 @@ import { serverApi } from "@/lib/data/server-api";
 export { PageHeader };
 
 /** Count bubble next to a menu item (streams in; hidden when zero or on error). */
-async function NavBadge({ kind }: { kind: "pending" | "unread" | "languages" }) {
+async function NavBadge({ kind }: { kind: "pending" | "unread" | "languages" | "addons" }) {
   const api = serverApi();
   const count = await (
     kind === "pending"
       ? api.users.stats().then((s) => s.pending)
       : kind === "languages"
         ? api.languages.adminRequests("pending").then((r) => r.length)
-        : api.notifications.unreadCount()
+        : kind === "addons"
+          ? api.marketing.adminRequests("requested").then((r) => r.length)
+          : api.notifications.unreadCount()
   ).catch(() => 0);
   if (!count) return null;
   return (
@@ -26,7 +28,7 @@ async function NavBadge({ kind }: { kind: "pending" | "unread" | "languages" }) 
   );
 }
 
-const badge = (kind: "pending" | "unread" | "languages") => (
+const badge = (kind: "pending" | "unread" | "languages" | "addons") => (
   <Suspense fallback={null}>
     <NavBadge kind={kind} />
   </Suspense>
@@ -37,6 +39,7 @@ const NAV: ShellNavItem[] = [
   { href: "/admin/users", icon: "group", label: "Users", badge: badge("pending") },
   { href: "/admin/cafes", icon: "storefront", label: "Cafés" },
   { href: "/admin/languages", icon: "translate", label: "Languages", badge: badge("languages") },
+  { href: "/admin/addons", icon: "campaign", label: "Add-ons", badge: badge("addons") },
   {
     href: "/admin/notifications",
     icon: "notifications",

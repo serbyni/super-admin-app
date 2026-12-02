@@ -18,6 +18,8 @@ export const PERMISSIONS = [
   "website.read",
   "website.edit",
   "website.publish",
+  "marketing.read",
+  "marketing.edit",
   "settings.cafe",
   "settings.hours",
   "settings.display",
@@ -26,7 +28,8 @@ export const PERMISSIONS = [
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
-export type Section = "dashboard" | "orders" | "menu" | "tables" | "website" | "settings" | "staff";
+export type Section =
+  "dashboard" | "orders" | "menu" | "tables" | "website" | "marketing" | "settings" | "staff";
 export const sectionOf = (p: Permission) => p.split(".")[0] as Section;
 export const actionOf = (p: Permission) => p.split(".")[1];
 
@@ -34,7 +37,7 @@ export const actionOf = (p: Permission) => p.split(".")[1];
 export const PERMISSION_GROUPS: {
   section: Exclude<Section, "staff">;
   permissions: Permission[];
-}[] = (["orders", "menu", "tables", "website", "settings", "dashboard"] as const).map(
+}[] = (["orders", "menu", "tables", "website", "marketing", "settings", "dashboard"] as const).map(
   (section) => ({
     section,
     permissions: PERMISSIONS.filter((p) => sectionOf(p) === section),
@@ -97,6 +100,7 @@ export function visibleSections(perms: readonly string[]): Section[] {
   if (has("menu.read")) out.push("menu");
   if (has("tables.read")) out.push("tables");
   if (has("orders.read")) out.push("orders");
+  if (has("marketing.read")) out.push("marketing");
   if (has("staff.manage")) out.push("staff");
   out.push("settings");
   return out;

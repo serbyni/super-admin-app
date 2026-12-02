@@ -89,7 +89,16 @@ export const STEPS = [
 
 export const PLAN_INCLUDES = ["menu", "qr", "orders", "website", "staff", "stats"] as const;
 
-export const FAQ = ["hardware", "languages", "payment", "orders", "staff", "data", "cost"] as const;
+export const FAQ = [
+  "hardware",
+  "languages",
+  "payment",
+  "orders",
+  "staff",
+  "addons",
+  "data",
+  "cost",
+] as const;
 
 /** Hero: pre-rendered picture of the 3D scene, one per language (public/landing). */
 export const HERO_POSTER = {

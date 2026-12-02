@@ -61,12 +61,14 @@ function cafeNav(
         </Suspense>
       ),
     },
+    { section: "marketing", href: `${base}/marketing`, icon: "campaign", label: t("marketing") },
     { section: "staff", href: `${base}/staff`, icon: "group", label: t("staff"), soon: true },
     { section: "settings", href: `${base}/settings`, icon: "settings", label: t("settings") },
   ];
   return all.filter((n) => sections.includes(n.section));
 }
-type NavKey = "dashboard" | "website" | "menu" | "tables" | "orders" | "staff" | "settings";
+type NavKey =
+  "dashboard" | "website" | "menu" | "tables" | "orders" | "marketing" | "staff" | "settings";
 
 /**
  * Café owner frame: same layout as the admin area, branded with the café (name, initial,

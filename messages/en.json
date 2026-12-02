@@ -181,7 +181,11 @@
     "shiftSaved": "Shift saved.",
     "shiftDeleted": "Shift deleted.",
     "nameTakenRole": "A role with this name already exists.",
-    "nameTakenShift": "A shift with this name already exists."
+    "nameTakenShift": "A shift with this name already exists.",
+    "addonRequested": "Request sent — we'll get back to you soon",
+    "addonCancelled": "Request cancelled",
+    "addonAlreadyRequested": "This add-on is already requested or active.",
+    "addonNothingPending": "There is no pending request."
   },
   "common": {
     "save": "Save",
@@ -212,7 +216,8 @@
     "orders": "Orders",
     "staff": "Staff",
     "settings": "Settings",
-    "off": "Off"
+    "off": "Off",
+    "marketing": "Marketing"
   },
   "dashboard": {
     "metaTitle": "Café dashboard",
@@ -727,7 +732,21 @@
     "languageDeclinedBody": "Serbi declined your request.",
     "languageDeclinedBodyNote": "Serbi declined your request: “{note}”",
     "update": "Update",
-    "open": "Open"
+    "open": "Open",
+    "addonRequestTitle": "Add-on request",
+    "addonRequestBody": "{cafe} would like {addon}.",
+    "addonRequestBodyNote": "{cafe} would like {addon}: “{note}”",
+    "addonActiveTitle": "{addon} is active",
+    "addonActiveBody": "You can now set it up in Marketing.",
+    "addonDeclinedTitle": "{addon} was not activated",
+    "addonDeclinedBody": "Contact us if you have questions.",
+    "addonEndedTitle": "{addon} has ended",
+    "addonEndedBody": "Ask again from Marketing whenever you like.",
+    "noteSuffix": "{body} Note: “{note}”",
+    "anAddon": "An add-on",
+    "addonLoyalty": "Loyalty points",
+    "addonWheel": "Lucky wheel",
+    "addonPromo": "Promo codes"
   },
   "authShell": {
     "publicSite": "Public site",
@@ -1420,6 +1439,16 @@
           "label": "Team",
           "help": "Members, roles and shifts (owner only)."
         }
+      },
+      "marketing": {
+        "read": {
+          "label": "See marketing",
+          "help": "Add-ons, loyalty, wheel and promo codes (read only)."
+        },
+        "edit": {
+          "label": "Manage marketing",
+          "help": "Set up loyalty, the lucky wheel and promo codes."
+        }
       }
     },
     "builtin": {
@@ -1588,7 +1617,14 @@
       },
       "ctaStart": "Create my café",
       "ctaContact": "Contact us",
-      "later": "Prices will be announced before the end of the launch. You'll be told in advance, with no commitment."
+      "later": "Prices will be announced before the end of the launch. You'll be told in advance, with no commitment.",
+      "addons": {
+        "title": "Marketing add-ons",
+        "intro": "Add what you need, café by café. Activated by our team — no commitment.",
+        "perMonth": "/ month",
+        "onRequest": "On request",
+        "cta": "Ask about add-ons"
+      }
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -1621,6 +1657,10 @@
         "cost": {
           "q": "How much will it cost after launch?",
           "a": "Prices will be announced before the end of the launch, with notice. You're free to leave whenever you want."
+        },
+        "addons": {
+          "q": "Can I add loyalty points, a lucky wheel or promo codes?",
+          "a": "Yes. They are optional marketing add-ons, activated per café. Request one from Marketing in your dashboard and our team switches it on once the price is confirmed."
         }
       },
       "dataLinks": "Privacy · Data processing"
@@ -1698,5 +1738,62 @@
       "rush": "A waiter crossing the room with a tray",
       "latte": "A cappuccino with a heart drawn in the foam"
     }
+  },
+  "marketing": {
+    "metaTitle": "Marketing",
+    "title": "Marketing",
+    "description": "Bring customers back with loyalty points, a lucky wheel and promo codes. Each add-on is activated separately for your café.",
+    "addons": {
+      "loyalty": {
+        "name": "Loyalty points",
+        "pitch": "Customers earn points on every order and swap them for rewards.",
+        "points": {
+          "earn": "Points on every served order",
+          "rewards": "Rewards you choose: discounts or a free item",
+          "members": "See your regular customers"
+        }
+      },
+      "wheel": {
+        "name": "Lucky wheel",
+        "pitch": "A fun spin after an order, every day or for points — with prizes you control.",
+        "points": {
+          "spins": "After an order, daily, or for points",
+          "prizes": "Discounts, free items, bonus points",
+          "odds": "You set the chance of each prize"
+        }
+      },
+      "promo": {
+        "name": "Promo codes",
+        "pitch": "Codes for events, social media or partners, applied at checkout.",
+        "points": {
+          "codes": "Percentage, amount or free item",
+          "limits": "Dates, minimum order and usage limits",
+          "stats": "See how often each code is used"
+        }
+      }
+    },
+    "price": "{price} / month",
+    "priceOnRequest": "Price on request",
+    "status": {
+      "active": "Active",
+      "requested": "Requested",
+      "off": "Not active"
+    },
+    "activeUntil": "Active until {date}",
+    "requestedOn": "Requested on {date} — we'll get back to you soon.",
+    "declined": "Not activated on {date}.",
+    "ended": "Ended on {date}.",
+    "decisionNote": "Note from Serbi: “{note}”",
+    "request": "Request activation",
+    "requestAgain": "Request again",
+    "cancelRequest": "Cancel request",
+    "setUp": "Set up",
+    "soon": "Setup is coming soon",
+    "ownerOnly": "Only the café owner can request an add-on.",
+    "requestTitle": "Activate {addon}?",
+    "requestBody": "We'll contact you to confirm the price and payment, then switch it on for your café. You'll get a notification.",
+    "noteLabel": "Message for Serbi (optional)",
+    "send": "Send request",
+    "cancel": "Cancel"
   }
 }

@@ -4,7 +4,9 @@ export type NotificationType =
   | "admin_declined_user"
   | "cafe_created"
   | "language_requested"
-  | "language_request_decided";
+  | "language_request_decided"
+  | "addon_requested"
+  | "addon_decided";
 
 export type AppNotification = {
   id: string;
@@ -18,6 +20,9 @@ export type AppNotification = {
     locale?: string;
     approved?: boolean;
     note?: string;
+    /** Marketing add-ons: which add-on and the decision (active / declined / ended). */
+    addon?: string;
+    status?: string;
   };
   createdAt: string;
   readAt: string | null;
@@ -43,6 +48,8 @@ export function toAppNotification(r: {
       locale: typeof d.locale === "string" ? d.locale : undefined,
       approved: typeof d.approved === "boolean" ? d.approved : undefined,
       note: typeof d.note === "string" && d.note ? d.note : undefined,
+      addon: typeof d.addon === "string" ? d.addon : undefined,
+      status: typeof d.status === "string" ? d.status : undefined,
     },
     createdAt: r.created_at,
     readAt: r.read_at ?? null,
