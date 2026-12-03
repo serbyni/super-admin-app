@@ -18,6 +18,8 @@ export type ReceiptData = {
   /** Promo code discount (0 = none) and its code. */
   discount?: number;
   promoCode?: string | null;
+  /** Promo code or reward name (newer orders). */
+  discountLabel?: string | null;
   currency: string;
   isPaid: boolean;
   locale: string;
@@ -106,7 +108,7 @@ function Receipt({ d }: { d: ReceiptData }) {
           <Row>
             <Column>
               <Text style={{ margin: 0, fontSize: "14px", color: t.color.textMuted }}>
-                {fill(r.discount, { code: d.promoCode ?? "" })}
+                {fill(r.discount, { code: d.discountLabel ?? d.promoCode ?? "" })}
               </Text>
             </Column>
             <Column align={lang === "ar" ? "left" : "right"} style={{ width: "120px" }}>

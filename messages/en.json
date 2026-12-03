@@ -1097,7 +1097,7 @@
     "menuOnlyTitle": "Menu-only mode",
     "menuOnlyBody": "Customers can't order on your site. Past orders stay below.",
     "menuOnlyLink": "Change it in Settings → Menu display",
-    "promoLine": "Promo {code}"
+    "promoLine": "Discount · {code}"
   },
   "push": {
     "newOrderTitle": "New order #{number}",
@@ -1141,7 +1141,7 @@
     "signOff": "See you soon,",
     "why": "You receive this email because you entered your address when ordering at {cafe}. It is used only for this order.",
     "tagline": "Ordered with Serbi · QR menus and ordering for cafés",
-    "discount": "Promo code {code}"
+    "discount": "Discount ({code})"
   },
   "stats": {
     "title": "Statistics",
@@ -1886,6 +1886,82 @@
       "endsOn": "The end date must be after the start date.",
       "taken": "This code already exists in your café.",
       "inactive": "Activate the Promo codes add-on first.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "loyalty": {
+    "metaTitle": "Loyalty",
+    "title": "Loyalty points",
+    "description": "Customers sign in with their e-mail, earn points when their order is served and swap them for rewards.",
+    "back": "Marketing",
+    "inactive": "The Loyalty points add-on is not active for your café. Your settings are kept but customers don't earn or use points.",
+    "stats": {
+      "members": "Members",
+      "earned": "Points earned",
+      "redeemed": "Points used",
+      "outstanding": "Points to spend",
+      "vouchersUsed": "Rewards used"
+    },
+    "program": {
+      "title": "Program",
+      "enabled": "Program on (customers earn and use points)",
+      "pointsPerUnit": "Points per {currency} paid",
+      "pointsPerUnitHint": "E.g. 1 → an order of 12.500 {currency} earns 12 points.",
+      "welcomePoints": "Welcome points",
+      "welcomeHint": "Given once, when a customer joins.",
+      "save": "Save",
+      "saved": "Program saved",
+      "example": "An order of {amount} earns {points} points."
+    },
+    "rewards": {
+      "title": "Rewards",
+      "new": "New reward",
+      "empty": "No rewards yet. Add one so customers have something to save for.",
+      "cost": "{points} points",
+      "redeemed": "{n, plural, one {# taken} other {# taken}} · {used} used",
+      "off": "Hidden",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteTitle": "Delete {name}?",
+      "deleteBody": "Customers can no longer take it. Rewards already taken stay valid.",
+      "editTitle": "Edit {name}",
+      "newTitle": "New reward",
+      "name": "Name (shown to customers)",
+      "translations": "Names in other languages (optional)",
+      "nameEn": "English",
+      "nameFr": "French",
+      "nameAr": "Arabic",
+      "costPoints": "Cost in points",
+      "saved": "Reward saved",
+      "deleted": "Reward deleted",
+      "active": "Customers can take it"
+    },
+    "members": {
+      "title": "Members",
+      "search": "Search by e-mail",
+      "empty": "No members yet. Customers join when they sign in on your café's page.",
+      "points": "Points",
+      "lifetime": "Earned in total",
+      "orders": "Orders",
+      "spent": "Spent",
+      "lastSeen": "Last visit",
+      "adjust": "Adjust points",
+      "adjustTitle": "Adjust the points of {email}",
+      "delta": "Points to add (use - to remove)",
+      "note": "Reason (optional)",
+      "adjusted": "Points updated"
+    },
+    "errors": {
+      "name": "Enter a name (60 characters max).",
+      "costPoints": "Enter a number of points.",
+      "value": "Enter a valid value.",
+      "itemId": "Choose an item.",
+      "maxDiscount": "Enter a valid maximum.",
+      "pointsPerUnit": "Enter a number greater than 0.",
+      "welcomePoints": "Enter a whole number.",
+      "delta": "Enter a whole number (not 0).",
+      "points": "The customer doesn't have that many points.",
+      "inactive": "Activate the Loyalty points add-on first.",
       "generic": "Something went wrong. Please try again."
     }
   }

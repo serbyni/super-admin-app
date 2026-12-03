@@ -35,7 +35,10 @@ async function Marketing({
         addons={addons}
         // Add-ons are paid services: only the owner may ask for one.
         canRequest={can(ability, "staff.manage")}
-        setUp={{ promo: `${tenantDashboard(cafe.slug).replace(/\/$/, "")}/marketing/promo` }}
+        setUp={{
+          promo: `${tenantDashboard(cafe.slug).replace(/\/$/, "")}/marketing/promo`,
+          loyalty: `${tenantDashboard(cafe.slug).replace(/\/$/, "")}/marketing/loyalty`,
+        }}
         locale={locale}
       />
     </TenantShell>

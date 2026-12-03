@@ -40,7 +40,7 @@ describe("order receipt e-mail", () => {
 
   it("shows the promo code discount and the amount to pay", async () => {
     const r = await renderReceipt({ ...data, discount: 1.5, promoCode: "SUMMER" });
-    expect(r.text).toContain("Code promo SUMMER");
+    expect(r.text).toContain("Remise (SUMMER)");
     expect(r.text).toContain("−1.500 TND");
     expect(r.text).toContain("13.000 TND");
   });
