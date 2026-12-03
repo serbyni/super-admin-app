@@ -360,6 +360,7 @@ export function WebsiteEditor({
                     label={t("headline")}
                     required
                     maxLength={80}
+                    hint={t("headlineHint")}
                     value={doc.hero.title}
                     error={err("hero.title")}
                     onChange={(e) => {
@@ -403,6 +404,7 @@ export function WebsiteEditor({
                   <ImageField
                     cafeId={cafeId}
                     label={t("coverPhoto")}
+                    hint={t("coverPhotoHint")}
                     value={doc.hero.image}
                     error={err("hero.image.path")}
                     onChange={(img) =>
@@ -785,7 +787,10 @@ export function WebsiteEditor({
                 days,
                 closed: t("closed"),
                 hours: t("hoursTitle"),
+                today: t("previewToday"),
+                popular: t("previewPopular"),
               }}
+              locale={lang}
             />
           </div>
         </aside>

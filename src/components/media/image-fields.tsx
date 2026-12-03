@@ -81,18 +81,22 @@ export function ImageField({
   value,
   onChange,
   error,
+  hint,
 }: {
   cafeId: string;
   label: string;
   value: MediaImage | null;
   onChange: (v: MediaImage | null) => void;
   error?: string;
+  /** Where the photo is shown, under the label. */
+  hint?: string;
 }) {
   const t = useTranslations("media");
   const { busy, upload } = useMediaUpload(cafeId);
   return (
     <div className="flex flex-col gap-sm">
       <p className="text-body-sm font-semibold text-on-surface">{label}</p>
+      {hint ? <p className="text-caption text-on-surface-variant">{hint}</p> : null}
       {value ? (
         <>
           <div className="max-w-card-sm">

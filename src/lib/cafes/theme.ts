@@ -19,12 +19,18 @@ export type CafePalette = {
   onSurface: string;
   variant: string;
   onVariant: string;
+  /** Very dark shade of the brand colour (dark bands and blocks) and its text colours. */
+  deep: string;
+  onDeep: string;
+  /** Light brand tone that reads on `deep` (accent words, numbers). */
+  deepAccent: string;
 };
 
 /** Material 3 light scheme generated from one brand colour (same as the onboarding preview). */
 export function cafePalette(seed: string): CafePalette {
-  const s = themeFromSourceColor(argbFromHex(HEX.test(seed) ? seed : DEFAULT_BRAND_SEED)).schemes
-    .light;
+  const theme = themeFromSourceColor(argbFromHex(HEX.test(seed) ? seed : DEFAULT_BRAND_SEED));
+  const s = theme.schemes.light;
+  const p = theme.palettes.primary;
   return {
     primary: hexFromArgb(s.primary),
     onPrimary: hexFromArgb(s.onPrimary),
@@ -34,5 +40,8 @@ export function cafePalette(seed: string): CafePalette {
     onSurface: hexFromArgb(s.onSurface),
     variant: hexFromArgb(s.surfaceVariant),
     onVariant: hexFromArgb(s.onSurfaceVariant),
+    deep: hexFromArgb(p.tone(15)),
+    onDeep: hexFromArgb(p.tone(95)),
+    deepAccent: hexFromArgb(p.tone(80)),
   };
 }
