@@ -794,6 +794,7 @@ export type Database = {
           p_accuracy?: number | null;
           p_promo_code?: string | null;
           p_customer_token?: string | null;
+          p_voucher_id?: string | null;
         };
         Returns: Json;
       };
@@ -992,6 +993,48 @@ export type Database = {
       issue_customer_code: {
         Args: { p_email: string; p_locale: string; p_slug: string };
         Returns: Json;
+      };
+      get_my_loyalty: { Args: { p_slug: string }; Returns: Json };
+      save_my_loyalty_program: {
+        Args: {
+          p_enabled: boolean;
+          p_points_per_unit: number;
+          p_slug: string;
+          p_welcome_points: number;
+        };
+        Returns: undefined;
+      };
+      save_my_loyalty_reward: {
+        Args: {
+          p_cost: number;
+          p_i18n: Json;
+          p_id: string;
+          p_is_active: boolean;
+          p_item_id: string;
+          p_kind: string;
+          p_max_discount: number;
+          p_name: string;
+          p_slug: string;
+          p_value: number;
+        };
+        Returns: string;
+      };
+      delete_my_loyalty_reward: {
+        Args: { p_id: string; p_slug: string };
+        Returns: undefined;
+      };
+      get_my_customers: {
+        Args: { p_limit?: number; p_search?: string; p_slug: string };
+        Returns: Json;
+      };
+      adjust_my_customer_points: {
+        Args: {
+          p_customer: string;
+          p_delta: number;
+          p_note: string;
+          p_slug: string;
+        };
+        Returns: undefined;
       };
     };
     Enums: {

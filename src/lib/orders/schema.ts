@@ -32,6 +32,10 @@ export const orderSchema = z.object({
   discount: num.default(0),
   total: num.optional(),
   promoCode: z.string().nullable().optional(),
+  /** What the discount is: the promo code or the reward's name. */
+  discountLabel: z.string().nullable().optional(),
+  /** Loyalty points this order earned (once served). */
+  pointsEarned: num.nullable().optional(),
   currency: z.string(),
   isPaid: z.boolean(),
   locale: z.string(),

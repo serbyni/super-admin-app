@@ -12,6 +12,13 @@ import {
   type AdminAddonRequest,
   type CafeAddon,
 } from "@/lib/marketing/addons";
+import {
+  memberSchema,
+  myLoyaltySchema,
+  type Member,
+  type MyLoyalty,
+  type RewardValues,
+} from "@/lib/marketing/loyalty";
 import { myPromoCodesSchema, type MyPromoCodes } from "@/lib/marketing/promo";
 import { createPublicClient } from "@/lib/supabase/public";
 import { unwrap } from "../errors";
@@ -129,6 +136,86 @@ export class MarketingService {
     unwrap(
       "delete_my_promo_code",
       await (await this.db()).rpc("delete_my_promo_code", { p_slug: slug, p_id: id }),
+    );
+  }
+
+  /* ── Loyalty (marketing.read / marketing.edit; saving needs the add-on) ── */
+
+  async loyalty(slug: string): Promise<MyLoyalty> {
+    const raw = unwrap(
+      "get_my_loyalty",
+      await (await this.db()).rpc("get_my_loyalty", { p_slug: slug }),
+    );
+    return myLoyaltySchema.parse(raw);
+  }
+
+  async saveLoyaltyProgram(
+    slug: string,
+    p: { enabled: boolean; pointsPerUnit: number; welcomePoints: number },
+  ): Promise<void> {
+    unwrap(
+      "save_my_loyalty_program",
+      await (
+        await this.db()
+      ).rpc("save_my_loyalty_program", {
+        p_slug: slug,
+        p_enabled: p.enabled,
+        p_points_per_unit: p.pointsPerUnit,
+        p_welcome_points: p.welcomePoints,
+      }),
+    );
+  }
+
+  async saveReward(slug: string, id: string | null, r: RewardValues): Promise<string> {
+    const n = <T>(x: T | null) => x as T;
+    return unwrap(
+      "save_my_loyalty_reward",
+      await (
+        await this.db()
+      ).rpc("save_my_loyalty_reward", {
+        p_slug: slug,
+        p_id: n(id),
+        p_name: r.name,
+        p_i18n: r.i18n,
+        p_cost: r.costPoints,
+        p_kind: r.kind,
+        p_value: r.value,
+        p_max_discount: n(r.maxDiscount),
+        p_item_id: n(r.itemId),
+        p_is_active: r.isActive,
+      }),
+    );
+  }
+
+  async deleteReward(slug: string, id: string): Promise<void> {
+    unwrap(
+      "delete_my_loyalty_reward",
+      await (await this.db()).rpc("delete_my_loyalty_reward", { p_slug: slug, p_id: id }),
+    );
+  }
+
+  /** Members, most recently seen first (optional e-mail search). */
+  async members(slug: string, search = ""): Promise<Member[]> {
+    const raw = unwrap(
+      "get_my_customers",
+      await (
+        await this.db()
+      ).rpc("get_my_customers", { p_slug: slug, p_search: search, p_limit: 200 }),
+    );
+    return z.array(memberSchema).parse(raw);
+  }
+
+  async adjustPoints(slug: string, customerId: string, delta: number, note: string): Promise<void> {
+    unwrap(
+      "adjust_my_customer_points",
+      await (
+        await this.db()
+      ).rpc("adjust_my_customer_points", {
+        p_slug: slug,
+        p_customer: customerId,
+        p_delta: delta,
+        p_note: note,
+      }),
     );
   }
 

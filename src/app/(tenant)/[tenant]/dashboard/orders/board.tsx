@@ -486,7 +486,7 @@ function OrderCard({
           <span className="flex min-w-0 items-center gap-xs">
             <Icon name="confirmation_number" className="text-icon-sm" />
             <span className="truncate" dir="auto">
-              {t("promoLine", { code: o.promoCode ?? "" })}
+              {t("promoLine", { code: o.discountLabel ?? o.promoCode ?? "" })}
             </span>
           </span>
           <span className="shrink-0 tabular-nums" dir="ltr">

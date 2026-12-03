@@ -1097,7 +1097,7 @@
     "menuOnlyTitle": "Mode menu seulement",
     "menuOnlyBody": "Les clients ne peuvent pas commander sur votre site. Les commandes passées restent ci-dessous.",
     "menuOnlyLink": "Changer dans Paramètres → Affichage du menu",
-    "promoLine": "Promo {code}"
+    "promoLine": "Remise · {code}"
   },
   "push": {
     "newOrderTitle": "Nouvelle commande n°{number}",
@@ -1141,7 +1141,7 @@
     "signOff": "À bientôt,",
     "why": "Vous recevez cet e-mail car vous avez saisi votre adresse en commandant chez {cafe}. Elle n'est utilisée que pour cette commande.",
     "tagline": "Commandé avec Serbi · Menus QR et commande pour cafés",
-    "discount": "Code promo {code}"
+    "discount": "Remise ({code})"
   },
   "stats": {
     "title": "Statistiques",
@@ -1886,6 +1886,82 @@
       "endsOn": "La date de fin doit être après la date de début.",
       "taken": "Ce code existe déjà dans votre café.",
       "inactive": "Activez d'abord l'option Codes promo.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
+    }
+  },
+  "loyalty": {
+    "metaTitle": "Fidélité",
+    "title": "Points de fidélité",
+    "description": "Vos clients se connectent avec leur e-mail, gagnent des points quand leur commande est servie et les échangent contre des récompenses.",
+    "back": "Marketing",
+    "inactive": "L'option Points de fidélité n'est pas active pour votre café. Vos réglages sont conservés mais vos clients ne gagnent ni n'utilisent de points.",
+    "stats": {
+      "members": "Membres",
+      "earned": "Points gagnés",
+      "redeemed": "Points utilisés",
+      "outstanding": "Points à dépenser",
+      "vouchersUsed": "Récompenses utilisées"
+    },
+    "program": {
+      "title": "Programme",
+      "enabled": "Programme actif (les clients gagnent et utilisent des points)",
+      "pointsPerUnit": "Points par {currency} payé",
+      "pointsPerUnitHint": "Ex. 1 → une commande de 12.500 {currency} rapporte 12 points.",
+      "welcomePoints": "Points de bienvenue",
+      "welcomeHint": "Offerts une fois, quand un client rejoint le programme.",
+      "save": "Enregistrer",
+      "saved": "Programme enregistré",
+      "example": "Une commande de {amount} rapporte {points} points."
+    },
+    "rewards": {
+      "title": "Récompenses",
+      "new": "Nouvelle récompense",
+      "empty": "Aucune récompense pour l'instant. Ajoutez-en une pour donner à vos clients une raison de cumuler.",
+      "cost": "{points} points",
+      "redeemed": "{n, plural, one {# obtenue} other {# obtenues}} · {used} utilisées",
+      "off": "Masquée",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer {name} ?",
+      "deleteBody": "Vos clients ne pourront plus l'obtenir. Les récompenses déjà obtenues restent valables.",
+      "editTitle": "Modifier {name}",
+      "newTitle": "Nouvelle récompense",
+      "name": "Nom (affiché aux clients)",
+      "translations": "Noms dans d'autres langues (facultatif)",
+      "nameEn": "Anglais",
+      "nameFr": "Français",
+      "nameAr": "Arabe",
+      "costPoints": "Coût en points",
+      "saved": "Récompense enregistrée",
+      "deleted": "Récompense supprimée",
+      "active": "Les clients peuvent l'obtenir"
+    },
+    "members": {
+      "title": "Membres",
+      "search": "Rechercher par e-mail",
+      "empty": "Aucun membre pour l'instant. Vos clients rejoignent le programme en se connectant sur la page de votre café.",
+      "points": "Points",
+      "lifetime": "Gagnés au total",
+      "orders": "Commandes",
+      "spent": "Dépensé",
+      "lastSeen": "Dernière visite",
+      "adjust": "Ajuster les points",
+      "adjustTitle": "Ajuster les points de {email}",
+      "delta": "Points à ajouter (avec - pour retirer)",
+      "note": "Raison (facultatif)",
+      "adjusted": "Points mis à jour"
+    },
+    "errors": {
+      "name": "Saisissez un nom (60 caractères max).",
+      "costPoints": "Saisissez un nombre de points.",
+      "value": "Saisissez une valeur valide.",
+      "itemId": "Choisissez un article.",
+      "maxDiscount": "Saisissez un maximum valide.",
+      "pointsPerUnit": "Saisissez un nombre supérieur à 0.",
+      "welcomePoints": "Saisissez un nombre entier.",
+      "delta": "Saisissez un nombre entier (pas 0).",
+      "points": "Le client n'a pas autant de points.",
+      "inactive": "Activez d'abord l'option Points de fidélité.",
       "generic": "Une erreur est survenue. Veuillez réessayer."
     }
   }
