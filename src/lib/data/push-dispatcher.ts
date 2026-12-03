@@ -10,6 +10,7 @@ import {
   orderMovedPush,
   orderUpdatePush,
   tableMovedPush,
+  waiterCallPush,
   type PushPayload,
 } from "@/lib/push/texts";
 import { createServiceClient } from "@/lib/supabase/service";
@@ -178,4 +179,27 @@ export async function requestReceipt(slug: string, token: string): Promise<void>
   } catch {
     /* no receipt this time; the next accept/retry can send it */
   }
+}
+
+const waiterSchema = z.object({
+  call: z.object({
+    number: num,
+    tableLabel: z.string().nullable(),
+    reason: z.string(),
+    note: z.string(),
+  }),
+  cafe,
+  subscriptions: z.array(target),
+});
+
+/** A customer calls a waiter → devices of the members who handle orders now. Once per call. */
+export async function notifyWaiterCall(slug: string, token: string): Promise<void> {
+  const db = createServiceClient();
+  if (!db || !pushConfig()) return;
+  const { data } = await db.rpc("push_waiter_call_targets", { p_slug: slug, p_token: token });
+  const parsed = waiterSchema.safeParse(data);
+  if (!parsed.success) return;
+  const { call, cafe: c, subscriptions } = parsed.data;
+  const url = siteUrl(`${tenantDashboard(c.slug).replace(/\/$/, "")}/orders`);
+  await sendPush(db, subscriptions, (t) => waiterCallPush(call, c, t.locale, url));
 }

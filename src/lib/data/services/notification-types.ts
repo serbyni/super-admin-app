@@ -7,7 +7,8 @@ export type NotificationType =
   | "language_request_decided"
   | "addon_requested"
   | "addon_decided"
-  | "occasion_available";
+  | "occasion_available"
+  | "waiter_called";
 
 export type AppNotification = {
   id: string;
@@ -30,6 +31,11 @@ export type AppNotification = {
     startsOn?: string;
     endsOn?: string;
     windowId?: string;
+    /** Waiter calls: the table, the order number, why and the call id. */
+    tableLabel?: string;
+    orderNumber?: number;
+    reason?: string;
+    callId?: string;
   };
   createdAt: string;
   readAt: string | null;
@@ -65,6 +71,10 @@ export function toAppNotification(r: {
       startsOn: typeof d.starts_on === "string" ? d.starts_on : undefined,
       endsOn: typeof d.ends_on === "string" ? d.ends_on : undefined,
       windowId: typeof d.window_id === "string" ? d.window_id : undefined,
+      tableLabel: typeof d.table_label === "string" ? d.table_label : undefined,
+      orderNumber: typeof d.order_number === "number" ? d.order_number : undefined,
+      reason: typeof d.reason === "string" ? d.reason : undefined,
+      callId: typeof d.call_id === "string" ? d.call_id : undefined,
     },
     createdAt: r.created_at,
     readAt: r.read_at ?? null,

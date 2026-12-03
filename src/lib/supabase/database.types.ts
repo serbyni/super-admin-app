@@ -815,6 +815,18 @@ export type Database = {
         Returns: undefined;
       };
       set_my_order_radius: { Args: { p_metres: number; p_slug: string }; Returns: undefined };
+      call_waiter: {
+        Args: { p_note?: string; p_reason: string; p_slug: string; p_token: string };
+        Returns: Json;
+      };
+      get_public_waiter_call: { Args: { p_slug: string; p_token: string }; Returns: Json };
+      get_my_waiter_calls: { Args: { p_slug: string }; Returns: Json };
+      get_my_table_status: { Args: { p_slug: string }; Returns: Json };
+      answer_waiter_call: {
+        Args: { p_id: string; p_slug: string; p_status: string };
+        Returns: undefined;
+      };
+      push_waiter_call_targets: { Args: { p_slug: string; p_token: string }; Returns: Json };
       push_table_moved_targets: { Args: { p_slug: string; p_token: string }; Returns: Json };
       save_my_push_subscription: {
         Args: { p_auth: string; p_endpoint: string; p_p256dh: string; p_slug: string };

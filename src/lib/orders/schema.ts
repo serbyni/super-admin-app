@@ -115,5 +115,8 @@ export function dayTotals(orders: Order[]) {
   };
 }
 
-/** Distances the owner can choose for table orders (metres; the database allows 50–500). */
-export const ORDER_RADII = [50, 100, 150, 200, 300, 500] as const;
+/**
+ * Distances the owner can choose for table orders (metres; the database allows 50–500).
+ * 0 = any distance: no location check at all (for tests).
+ */
+export const ORDER_RADII = [50, 100, 150, 200, 300, 500, 0] as const;

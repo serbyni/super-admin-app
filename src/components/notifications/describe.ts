@@ -12,6 +12,12 @@ export type NotificationT = (key: Key, values?: Record<string, string>) => strin
 const enT: NotificationT = (key, values) =>
   en.notifications[key].replace(/\{(\w+)\}/g, (_, k: string) => values?.[k] ?? `{${k}}`);
 
+const WAITER_REASON = {
+  question: "reasonQuestion",
+  bill: "reasonBill",
+  help: "reasonHelp",
+  other: "reasonOther",
+} as const;
 const ADDON_NAME = { loyalty: "addonLoyalty", wheel: "addonWheel", promo: "addonPromo" } as const;
 function addonName(key: string | undefined, t: NotificationT): string {
   return key && key in ADDON_NAME ? t(ADDON_NAME[key as keyof typeof ADDON_NAME]) : t("anAddon");
@@ -121,6 +127,22 @@ export function describeNotification(
         body: t("occasionBody", { date }),
         href: n.data.cafeSlug
           ? `${tenantDashboard(n.data.cafeSlug).replace(/\/$/, "")}/website?mode=occasion${query}`
+          : "/auth/home",
+      };
+    }
+    case "waiter_called": {
+      const reason = t(WAITER_REASON[n.data.reason as keyof typeof WAITER_REASON] ?? "reasonOther");
+      const values = {
+        reason,
+        number: String(n.data.orderNumber ?? ""),
+        note: n.data.note ?? "",
+      };
+      return {
+        icon: "room_service",
+        title: t("waiterTitle", { table: n.data.tableLabel ?? t("aTable") }),
+        body: n.data.note ? t("waiterBodyNote", values) : t("waiterBody", values),
+        href: n.data.cafeSlug
+          ? `${tenantDashboard(n.data.cafeSlug).replace(/\/$/, "")}/orders`
           : "/auth/home",
       };
     }

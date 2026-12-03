@@ -25,7 +25,9 @@ import {
 } from "@/lib/orders/schema";
 import { KpiTile, StatStrip } from "@/components/stats/charts";
 import { liveFigures, type LiveFigures } from "@/lib/orders/live";
+import type { WaiterCall } from "@/lib/orders/waiter";
 import {
+  answerWaiterCallAction,
   moveOrderTableAction,
   setAcceptingOrdersAction,
   setOrderPaidAction,
@@ -65,6 +67,7 @@ export function OrdersBoard({
   board,
   today,
   tables,
+  calls = [],
   menuOnly = false,
 }: {
   slug: string;
@@ -75,6 +78,8 @@ export function OrdersBoard({
   today: Order[];
   /** Active tables of the café (move dialog). */
   tables: { id: string; label: string; area: string }[];
+  /** Customers' waiter calls still open or accepted. */
+  calls?: WaiterCall[];
   /** Menu-only café: no "Accepting orders" card (the page shows a notice instead). */
   menuOnly?: boolean;
 }) {
@@ -135,6 +140,8 @@ export function OrdersBoard({
   // Live updates + a slow refresh as a safety net.
   useEffect(() => {
     const off = browserApi().subscribeToOrders(cafeId, (e) => {
+      // A waiter call: the notification toast says it; the board rings like a new order.
+      if (e.call === "open" && soundRef.current && audio.current) ding(audio.current);
       if (e.isNew) {
         if (soundRef.current && audio.current) ding(audio.current);
         toast.show({
@@ -236,7 +243,7 @@ export function OrdersBoard({
               >
                 {ORDER_RADII.map((r) => (
                   <option key={r} value={r}>
-                    {t("radiusOption", { metres: r })}
+                    {r === 0 ? t("radiusAny") : t("radiusOption", { metres: r })}
                   </option>
                 ))}
               </select>
@@ -254,6 +261,85 @@ export function OrdersBoard({
           </button>
         </section>
       )}
+
+      {calls.length ? (
+        <section aria-labelledby="waiter-calls" className="flex flex-col gap-sm">
+          <h2
+            id="waiter-calls"
+            className="flex items-center gap-xs text-body-lg font-bold text-on-surface"
+          >
+            <Icon name="room_service" className="text-icon-lg text-primary" />
+            {t("callsTitle")}
+            <span className="rounded-full bg-error px-sm text-caption text-on-error">
+              {calls.filter((c) => c.status === "open").length || calls.length}
+            </span>
+          </h2>
+          <ul className="grid grid-cols-1 gap-sm md:grid-cols-2 xl:grid-cols-3">
+            {calls.map((c) => (
+              <li
+                key={c.id}
+                className={`flex flex-col gap-sm rounded-2xl p-md shadow-sm ${c.status === "open" ? "border-2 border-primary bg-secondary-container text-on-secondary-container" : "border-2 border-transparent bg-surface-container-lowest text-on-surface"}`}
+              >
+                <div className="flex items-start justify-between gap-sm">
+                  <div className="min-w-0">
+                    <p className="text-body-lg font-bold">
+                      {t("callTable", { label: c.tableLabel ?? "?" })}
+                    </p>
+                    <p className="text-body-sm">
+                      {t(`callReason.${c.reason}`)} · {t("callOrder", { number: c.orderNumber })}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-caption">{ago(c.createdAt)}</span>
+                </div>
+                {c.note ? (
+                  <p
+                    className="rounded-lg bg-surface-container-lowest p-sm text-body-sm text-on-surface"
+                    dir="auto"
+                  >
+                    “{c.note}”
+                  </p>
+                ) : null}
+                {c.status === "accepted" ? (
+                  <p className="flex items-center gap-xs text-body-sm font-semibold text-primary">
+                    <Icon name="directions_walk" className="text-icon-md" />
+                    {c.acceptedByMe
+                      ? t("callByMe")
+                      : c.acceptedBy
+                        ? t("callBy", { name: c.acceptedBy })
+                        : t("callBySomeone")}
+                  </p>
+                ) : null}
+                {handle ? (
+                  <div className="flex flex-wrap gap-xs">
+                    {c.status === "open" ? (
+                      <button
+                        type="button"
+                        disabled={pending}
+                        onClick={() => run(() => answerWaiterCallAction(slug, c.id, "accepted"))}
+                        className="inline-flex items-center gap-xs rounded-full bg-primary px-md py-sm text-body-sm font-semibold text-on-primary disabled:opacity-60"
+                      >
+                        <Icon name="directions_walk" className="text-icon-md" />
+                        {t("callAccept")}
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      disabled={pending}
+                      onClick={() => run(() => answerWaiterCallAction(slug, c.id, "done"))}
+                      className="inline-flex items-center gap-xs rounded-full border border-outline-variant px-md py-sm text-body-sm font-semibold disabled:opacity-60"
+                    >
+                      <Icon name="check" className="text-icon-md" />
+                      {t("callDone")}
+                    </button>
+                  </div>
+                ) : (
+                  <p className="text-caption">{c.status === "open" ? t("callWaiting") : null}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <LiveStrip figures={liveFigures(board.orders, today, now ?? 0)} ready={now !== null} t={ts} />
 

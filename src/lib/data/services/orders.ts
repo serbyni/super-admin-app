@@ -1,5 +1,6 @@
 import "server-only";
 import { boardSchema, type Board, type OrderStatus } from "@/lib/orders/schema";
+import { waiterCallsSchema, type WaiterCall } from "@/lib/orders/waiter";
 import { unwrap } from "../errors";
 import type { LazyDb } from "../types";
 
@@ -47,7 +48,26 @@ export class OrdersService {
     );
   }
 
-  /** How far from the café a table order may be placed (50–500 m). */
+  /** Customers' waiter calls still open or accepted (orders still open), oldest first. */
+  async calls(slug: string): Promise<WaiterCall[]> {
+    const raw = unwrap(
+      "get_my_waiter_calls",
+      await (await this.db()).rpc("get_my_waiter_calls", { p_slug: slug }),
+    );
+    return waiterCallsSchema.parse(raw);
+  }
+
+  /** "On my way" (accepted, only while open) or done. Errors: invalid_status (already answered). */
+  async answerCall(slug: string, id: string, status: "accepted" | "done"): Promise<void> {
+    unwrap(
+      "answer_waiter_call",
+      await (
+        await this.db()
+      ).rpc("answer_waiter_call", { p_slug: slug, p_id: id, p_status: status }),
+    );
+  }
+
+  /** How far from the café a table order may be placed (50–500 m, or 0 = any distance). */
   async setRadius(slug: string, metres: number): Promise<void> {
     unwrap(
       "set_my_order_radius",

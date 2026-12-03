@@ -1,6 +1,7 @@
 import "server-only";
 import type { Json } from "@/lib/supabase/database.types";
 import { floorSchema, type Floor, type TableShape } from "@/lib/tables/schema";
+import { tableStatusSchema, type TableStatusMap } from "@/lib/tables/status";
 import { unwrap } from "../errors";
 import type { LazyDb } from "../types";
 
@@ -23,6 +24,15 @@ export type QrTarget = { cafeSlug: string; tableCode: string | null };
  */
 export class TablesService {
   constructor(private readonly db: LazyDb) {}
+
+  /** Busy tables right now (open orders, waiter calls); needs orders.read. */
+  async status(slug: string): Promise<TableStatusMap> {
+    const raw = unwrap(
+      "get_my_table_status",
+      await (await this.db()).rpc("get_my_table_status", { p_slug: slug }),
+    );
+    return tableStatusSchema.parse(raw);
+  }
 
   async floor(slug: string): Promise<Floor> {
     const raw = unwrap(
