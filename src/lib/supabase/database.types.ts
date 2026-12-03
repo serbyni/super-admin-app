@@ -1049,6 +1049,51 @@ export type Database = {
         };
         Returns: undefined;
       };
+      get_public_occasion: { Args: { p_slug: string }; Returns: Json };
+      get_my_occasions: { Args: { p_slug: string }; Returns: Json };
+      save_my_occasion: {
+        Args: {
+          p_enabled: boolean;
+          p_greeting: Json;
+          p_parts: string[];
+          p_slug: string;
+          p_window: string;
+        };
+        Returns: undefined;
+      };
+      admin_list_occasions: { Args: never; Returns: Json };
+      admin_save_occasion: {
+        Args: {
+          p_greeting: Json;
+          p_is_active: boolean;
+          p_key: string;
+          p_name: Json;
+          p_notice_days: number;
+          p_priority: number;
+          p_rule: Json;
+        };
+        Returns: string;
+      };
+      sync_occasion_windows: { Args: { p_key: string; p_windows: Json }; Returns: number };
+      admin_set_occasion_window: {
+        Args: { p_ends_on: string; p_id: string | null; p_key: string; p_starts_on: string };
+        Returns: string;
+      };
+      admin_delete_occasion_window: { Args: { p_id: string }; Returns: undefined };
+      admin_save_occasion_asset: {
+        Args: {
+          p_alt: string;
+          p_key: string;
+          p_kind: string;
+          p_options: Json;
+          p_path: string;
+          p_slot: string;
+        };
+        Returns: undefined;
+      };
+      admin_delete_occasion_asset: { Args: { p_key: string; p_slot: string }; Returns: undefined };
+      occasion_rules: { Args: never; Returns: { key: string; rule: Json }[] };
+      announce_occasions: { Args: never; Returns: number };
     };
     Enums: {
       [_ in never]: never;
