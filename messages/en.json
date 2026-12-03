@@ -619,10 +619,10 @@
       "specialties": "Signature specialties"
     },
     "hints": {
-      "how_it_works": "Explains QR ordering in 3 steps. The steps are standard; you choose the title and intro.",
-      "story": "Who you are, a photo, up to 3 highlights and a quote.",
-      "gallery": "Up to {max} photos of your place and products.",
-      "specialties": "Up to {max} featured items from your menu, with photos and prices."
+      "how_it_works": "Three big numbered cards (Scan, Choose, Enjoy) that stack as customers scroll, with your photos. You choose the title and intro.",
+      "story": "Who you are, up to 3 highlights and a quote — shown in a dark block together with your gallery.",
+      "gallery": "Up to {max} photos, shown as a swipeable strip in the story block.",
+      "specialties": "Your menu in big type: a Popular tab with your featured items, then your categories, with prices."
     },
     "fieldLabels": {
       "badge": "Badge",
@@ -657,7 +657,7 @@
     "translationHint": "Visitors who choose {language} see these texts. Empty fields show the {main} text. Photos, hours and sections are shared.",
     "original": "Original: {text}",
     "heroTitle": "Top of the page",
-    "heroHint": "The first thing customers see. Always shown.",
+    "heroHint": "The first thing customers see, over the animated 3D cup. Always shown.",
     "headline": "Headline",
     "shortIntro": "Short introduction",
     "badgeLabel": "Small badge above the headline (optional)",
@@ -679,8 +679,8 @@
     "quoteAuthor": "Quote author (optional)",
     "introOptional": "Introduction (optional)",
     "shown": "Shown: {items}",
-    "featuredNote": "These are the items marked <b>Featured</b> in your menu.",
-    "noFeatured": "No featured items yet. The section stays hidden on your website until you mark items as <b>Featured</b> in your menu (they also need a price).",
+    "featuredNote": "These are the items marked <b>Featured</b> in your menu. They also appear as \"Today's pour\" in the hero.",
+    "noFeatured": "No featured items yet: the section shows your categories only. Mark items as <b>Featured</b> in your menu to fill the Popular tab and the hero (they need a price).",
     "openMenu": "Open the menu",
     "hiddenSection": "Hidden from your website. Switch it on to edit and show it.",
     "hoursTitle": "Opening hours",
@@ -711,7 +711,11 @@
       "schedule": "Open late"
     },
     "hoursMoved": "Opening hours are now in Settings → Opening hours. They appear on your website automatically.",
-    "hoursMovedLink": "Edit opening hours"
+    "hoursMovedLink": "Edit opening hours",
+    "headlineHint": "Put one word between *stars* to colour it, e.g. Coffee for *slow* mornings. Otherwise the last word is coloured.",
+    "coverPhotoHint": "Shown in the \"How ordering works\" cards, with your story and gallery photos.",
+    "previewToday": "Today's pour",
+    "previewPopular": "Popular"
   },
   "notifications": {
     "aCafe": "A café",

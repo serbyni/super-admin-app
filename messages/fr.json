@@ -619,10 +619,10 @@
       "specialties": "Nos spécialités"
     },
     "hints": {
-      "how_it_works": "Explique la commande par QR en 3 étapes. Les étapes sont standard ; vous choisissez le titre et l'introduction.",
-      "story": "Qui vous êtes, une photo, jusqu'à 3 points forts et une citation.",
-      "gallery": "Jusqu'à {max} photos de votre lieu et de vos produits.",
-      "specialties": "Jusqu'à {max} articles mis en avant de votre menu, avec photos et prix."
+      "how_it_works": "Trois grandes cartes numérotées (Scanner, Choisir, Savourer) qui s'empilent au défilement, avec vos photos. Vous choisissez le titre et l'introduction.",
+      "story": "Qui vous êtes, jusqu'à 3 points forts et une citation — dans un bloc sombre avec votre galerie.",
+      "gallery": "Jusqu'à {max} photos, en bandeau défilant dans le bloc de votre histoire.",
+      "specialties": "Votre menu en grand : un onglet Populaires avec vos articles mis en avant, puis vos catégories, avec les prix."
     },
     "fieldLabels": {
       "badge": "Badge",
@@ -657,7 +657,7 @@
     "translationHint": "Les visiteurs qui choisissent {language} voient ces textes. Les champs vides affichent le texte en {main}. Photos, horaires et sections sont communs.",
     "original": "Original : {text}",
     "heroTitle": "Haut de page",
-    "heroHint": "La première chose que voient vos clients. Toujours affiché.",
+    "heroHint": "La première chose que voient vos clients, au-dessus de la tasse animée en 3D. Toujours affiché.",
     "headline": "Titre principal",
     "shortIntro": "Courte introduction",
     "badgeLabel": "Petit badge au-dessus du titre (facultatif)",
@@ -679,8 +679,8 @@
     "quoteAuthor": "Auteur de la citation (facultatif)",
     "introOptional": "Introduction (facultatif)",
     "shown": "Affichés : {items}",
-    "featuredNote": "Ce sont les articles marqués <b>En avant</b> dans votre menu.",
-    "noFeatured": "Aucun article mis en avant pour l'instant. La section reste masquée sur votre site tant que vous ne marquez pas d'articles <b>En avant</b> dans votre menu (ils doivent aussi avoir un prix).",
+    "featuredNote": "Ce sont les articles marqués <b>En avant</b> dans votre menu. Ils apparaissent aussi en « Aujourd'hui » dans l'en-tête.",
+    "noFeatured": "Aucun article mis en avant pour l'instant : la section affiche seulement vos catégories. Marquez des articles <b>En avant</b> dans votre menu pour remplir l'onglet Populaires et l'en-tête (ils doivent avoir un prix).",
     "openMenu": "Ouvrir le menu",
     "hiddenSection": "Masquée sur votre site. Activez-la pour la modifier et l'afficher.",
     "hoursTitle": "Horaires d'ouverture",
@@ -711,7 +711,11 @@
       "schedule": "Ouvert tard"
     },
     "hoursMoved": "Les horaires d'ouverture sont maintenant dans Paramètres → Horaires. Ils s'affichent automatiquement sur votre site.",
-    "hoursMovedLink": "Modifier les horaires"
+    "hoursMovedLink": "Modifier les horaires",
+    "headlineHint": "Mettez un mot entre *étoiles* pour le colorer, ex. Le café *du coin*. Sinon, le dernier mot est coloré.",
+    "coverPhotoHint": "Affichée dans les cartes « Comment commander », avec les photos de votre histoire et de votre galerie.",
+    "previewToday": "Aujourd'hui",
+    "previewPopular": "Populaires"
   },
   "notifications": {
     "aCafe": "Un café",

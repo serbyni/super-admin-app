@@ -1,20 +1,29 @@
+import { Bagel_Fat_One, Lalezar } from "next/font/google";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/ui/icon";
 import type { CafePalette } from "@/lib/cafes/theme";
 import { mediaUrl } from "@/lib/media/config";
+import { accentWords } from "@/lib/website/accent";
 import {
   WEEKDAYS,
   groupHours,
   type OpeningDay,
   type Website,
   type WebsiteImage,
+  type WebsiteSection,
 } from "@/lib/website/schema";
 
 /*
- * Phone-sized preview of the café website in the café's colours. A close sketch of what cafe-app
- * renders (cafe-app has the real page); colours come from the palette as inline styles because
- * they are per-café runtime values, not design tokens.
+ * Phone-sized preview of the café home, in the café's colours: a close sketch of what cafe-app
+ * renders (Kiln-style): the hero over the cup with the chunky display font and the coloured word,
+ * "Today's pour", the dark highlights band, "How ordering works" as numbered photo cards, the
+ * story + gallery in a dark block, the menu in big type. Colours are per-café runtime values
+ * (inline styles), not design tokens.
  */
+
+// Same faces as the café site; loaded only where the preview is shown.
+const bagel = Bagel_Fat_One({ subsets: ["latin"], weight: "400", preload: false });
+const lalezar = Lalezar({ subsets: ["arabic", "latin"], weight: "400", preload: false });
 
 function Photo({ image, className }: { image: WebsiteImage; className: string }) {
   return (
@@ -35,6 +44,9 @@ export type PreviewLabels = {
   days: string[];
   closed: string;
   hours?: string;
+  /** "Today's pour" caption and the "Popular" menu tab. */
+  today?: string;
+  popular?: string;
 };
 const PREVIEW_EN: PreviewLabels = {
   headline: "Your headline",
@@ -42,7 +54,44 @@ const PREVIEW_EN: PreviewLabels = {
   steps: ["Scan the table QR code", "Choose from the menu", "We bring your order"],
   days: [...WEEKDAYS],
   closed: "Closed",
+  today: "Today's pour",
+  popular: "Popular",
 };
+
+type Section<T extends WebsiteSection["type"]> = Extract<WebsiteSection, { type: T }>;
+
+/** Headline with its coloured word. */
+function Accent({ text, color }: { text: string; color: string }) {
+  const words = accentWords(text);
+  return (
+    <>
+      {words.map((w, i) => (
+        <span key={i} style={w.accent ? { color } : undefined}>
+          {w.word}
+          {i < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** Still cup (the café site shows it live in 3D). */
+function Cup({ p }: { p: CafePalette }) {
+  return (
+    <svg viewBox="0 0 200 150" className="mx-auto h-28 w-auto" aria-hidden="true">
+      <ellipse cx="100" cy="128" rx="82" ry="18" fill="#e9dfd3" />
+      <path d="M48 40 L60 112 Q100 128 140 112 L152 40 Z" fill="#fbf6f0" />
+      <path d="M56 92 L60 112 Q100 128 140 112 L144 92 Q100 104 56 92 Z" fill={p.primary} />
+      <path d="M150 55 C 182 52, 182 96, 145 95" fill="none" stroke="#efe6dc" strokeWidth="9" />
+      <ellipse cx="100" cy="40" rx="52" ry="14" fill="#fffaf4" />
+      <ellipse cx="100" cy="41" rx="46" ry="11" fill="#b07a48" />
+      <path
+        d="M100 50 C 86 46 84 38 93 36 C 97 35 99 37 100 39 C 101 37 103 35 107 36 C 116 38 114 46 100 50 Z"
+        fill="#faf4ea"
+      />
+    </svg>
+  );
+}
 
 export function WebsitePreview({
   website,
@@ -51,6 +100,7 @@ export function WebsitePreview({
   contact,
   featured = [],
   labels = PREVIEW_EN,
+  locale = "en",
 }: {
   website: Website;
   palette: CafePalette;
@@ -60,160 +110,255 @@ export function WebsitePreview({
   featured?: FeaturedItem[];
   /** Fixed texts of the page (the editor passes them in the owner's language). */
   labels?: PreviewLabels;
+  /** Language of the previewed texts (Arabic uses the Arabic display face). */
+  locale?: string;
 }) {
-  const primary: CSSProperties = { color: palette.primary };
-  const soft: CSSProperties = { backgroundColor: palette.container, color: palette.onContainer };
+  const p = palette;
+  const display: CSSProperties = {
+    fontFamily: `${(locale === "ar" ? lalezar : bagel).style.fontFamily}, sans-serif`,
+  };
   const { hero } = website;
+  const enabled = website.sections.filter((s) => s.enabled);
+  const story = enabled.find((s): s is Section<"story"> => s.type === "story") ?? null;
+  const gallery = enabled.find((s): s is Section<"gallery"> => s.type === "gallery") ?? null;
+  const photos = [hero.image, story?.image ?? null, ...(gallery?.images ?? [])].filter(
+    (x): x is WebsiteImage => !!x,
+  );
+  // Story and gallery share one block, where the first of them sits.
+  const storyAt = enabled.findIndex((s) => s.type === "story" || s.type === "gallery");
+
   return (
     <div
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
       className="mx-auto w-full max-w-card-sm overflow-hidden rounded-2xl border border-surface-container-high shadow-card-warm"
-      style={{ backgroundColor: palette.surface, color: palette.onSurface }}
+      style={{ backgroundColor: p.surface, color: p.onSurface }}
     >
-      <div className="flex items-center gap-xs px-md py-sm text-body-md font-bold" style={primary}>
+      <div
+        className="flex items-center gap-xs px-md py-sm text-body-md font-bold"
+        style={{ color: p.primary }}
+      >
         <Icon name="local_cafe" className="text-icon-lg" />
         <span className="truncate">{cafeName}</span>
       </div>
 
-      <section className="flex flex-col gap-sm px-md pb-lg">
+      {/* Hero over the cup */}
+      <section
+        className="flex flex-col gap-sm px-md pt-sm pb-lg"
+        style={{
+          backgroundImage: `radial-gradient(ellipse at 60% 20%, ${p.container}, ${p.surface} 70%)`,
+        }}
+      >
+        <Cup p={p} />
         {hero.badge ? (
           <span
             className="w-fit rounded-full px-sm py-xs text-caption font-semibold uppercase"
-            style={soft}
+            style={{ backgroundColor: p.container, color: p.onContainer }}
           >
             {hero.badge}
           </span>
         ) : null}
-        <h1 className="text-headline-md font-bold" style={primary}>
-          {hero.title || labels.headline}
+        <h1 className="text-headline-md leading-tight" style={display} dir="auto">
+          <Accent text={hero.title || labels.headline} color={p.primary} />
         </h1>
-        {hero.subtitle ? <p className="text-body-sm opacity-80">{hero.subtitle}</p> : null}
+        {hero.subtitle ? (
+          <p className="text-body-sm opacity-80" dir="auto">
+            {hero.subtitle}
+          </p>
+        ) : null}
         <span
-          className="flex w-full items-center justify-center gap-xs rounded-full py-sm text-body-sm font-semibold"
-          style={{ backgroundColor: palette.primary, color: palette.onPrimary }}
+          className="flex w-fit items-center gap-xs rounded-xl px-md py-sm text-body-sm font-semibold"
+          style={{ backgroundColor: p.deep, color: p.onDeep }}
         >
           <Icon name="menu_book" className="text-icon-md" /> {labels.viewMenu}
         </span>
-        {hero.highlights.length ? (
-          <div className="flex flex-wrap gap-xs">
-            {hero.highlights.map((h, i) => (
-              <span
-                key={i}
-                className="inline-flex items-center gap-xs rounded-full px-sm py-xs text-caption"
-                style={{ backgroundColor: palette.variant, color: palette.onVariant }}
-              >
-                <span style={primary} className="flex">
-                  <Icon name={h.icon} className="text-icon-sm" />
-                </span>
-                {h.label || "…"}
-              </span>
-            ))}
+        {featured[0] ? (
+          <div
+            className="mt-sm flex flex-col gap-xs border-t pt-sm"
+            style={{ borderColor: p.variant }}
+          >
+            <span className="text-caption tracking-widest uppercase" style={{ color: p.primary }}>
+              {labels.today ?? PREVIEW_EN.today}
+            </span>
+            <span className="text-body-lg" style={display} dir="auto">
+              {featured[0].name}
+            </span>
+            <span
+              className="w-fit rounded-full px-sm text-caption font-bold"
+              style={{ backgroundColor: p.deep, color: p.onDeep }}
+              dir="ltr"
+            >
+              {featured[0].price}
+            </span>
           </div>
-        ) : null}
-        {hero.image ? (
-          <Photo image={hero.image} className="aspect-video w-full rounded-xl" />
         ) : null}
       </section>
 
-      {website.sections
-        // Specialties without featured items are not shown (same rule as the café site).
-        .filter((s) => s.enabled && (s.type !== "specialties" || featured.length > 0))
-        .map((s) => (
-          <section
-            key={s.type}
-            className="flex flex-col gap-sm border-t border-surface-container-high px-md py-lg"
-          >
-            <h2 className="text-body-lg font-bold" style={primary}>
-              {s.title}
-            </h2>
-            {s.type === "how_it_works" ? (
-              <>
-                {s.text ? <p className="text-body-sm opacity-80">{s.text}</p> : null}
-                <ol className="flex flex-col gap-xs">
-                  {[
-                    ["qr_code_scanner", labels.steps[0]],
-                    ["restaurant_menu", labels.steps[1]],
-                    ["notifications_active", labels.steps[2]],
-                  ].map(([icon, label]) => (
+      {/* Highlights band */}
+      {hero.highlights.length ? (
+        <div
+          className="flex gap-md overflow-hidden px-md py-sm whitespace-nowrap"
+          style={{ backgroundColor: p.deep, color: p.onDeep }}
+        >
+          {hero.highlights.map((h, i) => (
+            <span key={i} className="inline-flex items-center gap-xs text-body-sm" style={display}>
+              <Icon name={h.icon} className="text-icon-sm" />
+              {h.label || "…"}
+              <span
+                aria-hidden="true"
+                className="h-1 w-1 rounded-full"
+                style={{ backgroundColor: p.deepAccent }}
+              />
+            </span>
+          ))}
+        </div>
+      ) : null}
+
+      {enabled.map((s, i) => {
+        if (s.type === "how_it_works")
+          return (
+            <section key={s.type} className="flex flex-col gap-sm px-md py-lg">
+              <h2 className="text-body-lg" style={display} dir="auto">
+                <Accent text={s.title} color={p.primary} />
+              </h2>
+              {s.text ? <p className="text-caption opacity-80">{s.text}</p> : null}
+              <ol className="flex flex-col">
+                {labels.steps.slice(0, 3).map((label, n) => {
+                  const tone = [
+                    [p.container, p.onContainer, p.primary],
+                    [p.variant, p.onVariant, p.primary],
+                    [p.deep, p.onDeep, p.deepAccent],
+                  ][n];
+                  return (
                     <li
-                      key={icon}
-                      className="flex items-center gap-sm rounded-lg px-sm py-xs text-body-sm"
-                      style={soft}
+                      key={n}
+                      className={`flex items-center gap-sm overflow-hidden rounded-xl shadow-sm ${n ? "-mt-xs" : ""}`}
+                      style={{ backgroundColor: tone[0], color: tone[1] }}
                     >
-                      <Icon name={icon} className="text-icon-md" /> {label}
-                    </li>
-                  ))}
-                </ol>
-              </>
-            ) : null}
-            {s.type === "story" ? (
-              <>
-                {s.image ? (
-                  <Photo image={s.image} className="aspect-video w-full rounded-xl" />
-                ) : null}
-                {s.text ? (
-                  <p className="text-body-sm whitespace-pre-line opacity-80">{s.text}</p>
-                ) : null}
-                {s.points.map((p, i) => (
-                  <div key={i} className="rounded-lg px-sm py-xs" style={soft}>
-                    <p className="text-body-sm font-semibold">{p.title}</p>
-                    {p.text ? <p className="text-caption">{p.text}</p> : null}
-                  </div>
-                ))}
-                {s.quote ? (
-                  <blockquote
-                    className="border-s-4 ps-sm text-body-sm italic"
-                    style={{ borderColor: palette.primary }}
-                  >
-                    “{s.quote}”
-                    {s.quoteAuthor ? (
-                      <span className="mt-xs block font-semibold not-italic">{s.quoteAuthor}</span>
-                    ) : null}
-                  </blockquote>
-                ) : null}
-              </>
-            ) : null}
-            {s.type === "specialties" ? (
-              <>
-                {s.text ? <p className="text-body-sm opacity-80">{s.text}</p> : null}
-                <div className="flex flex-col gap-xs">
-                  {featured.map((f) => (
-                    <div
-                      key={f.id}
-                      className="flex items-center gap-sm rounded-lg bg-surface-container-lowest p-xs shadow-sm"
-                    >
-                      {f.image ? (
-                        <Photo image={f.image} className="h-12 w-12 shrink-0 rounded-md" />
+                      <span className="flex flex-1 items-center gap-xs p-sm">
+                        <span className="text-headline-md" style={{ ...display, color: tone[2] }}>
+                          {String(n + 1).padStart(2, "0")}
+                        </span>
+                        <span className="text-caption font-semibold">{label}</span>
+                      </span>
+                      {photos[n] ? (
+                        <Photo image={photos[n]} className="h-14 w-20 shrink-0" />
                       ) : (
-                        <span className="h-12 w-12 shrink-0 rounded-md" style={soft} />
+                        <span className="h-14 w-20 shrink-0" style={{ backgroundColor: tone[2] }} />
                       )}
-                      <span className="min-w-0 flex-1 truncate text-body-sm font-semibold">
-                        {f.name}
-                      </span>
-                      <span className="shrink-0 text-body-sm font-bold" style={primary}>
-                        {f.price}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : null}
-            {s.type === "gallery" ? (
-              <div className="grid grid-cols-2 gap-xs">
-                {s.images.map((img) => (
-                  <Photo key={img.path} image={img} className="aspect-square w-full rounded-lg" />
-                ))}
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          );
+        if (s.type === "story" || s.type === "gallery") {
+          if (i !== storyAt) return null;
+          return (
+            <section key="story" className="px-xs py-xs">
+              <div
+                className="flex flex-col gap-sm rounded-2xl p-md"
+                style={{ backgroundColor: p.deep, color: p.onDeep }}
+              >
+                {story ? (
+                  <>
+                    <h2 className="text-body-lg" style={display} dir="auto">
+                      <Accent text={story.title} color={p.deepAccent} />
+                    </h2>
+                    {story.text ? (
+                      <p
+                        className="line-clamp-4 text-caption whitespace-pre-line opacity-85"
+                        dir="auto"
+                      >
+                        {story.text}
+                      </p>
+                    ) : null}
+                    {story.points.length ? (
+                      <div className="flex flex-wrap gap-xs">
+                        {story.points.map((pt, i) => (
+                          <span
+                            key={i}
+                            className="rounded-lg border px-sm py-xs text-caption"
+                            style={{ borderColor: `${p.onDeep}33` }}
+                          >
+                            {pt.title}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </>
+                ) : null}
+                {[...(story?.image ? [story.image] : []), ...(gallery?.images ?? [])].length ? (
+                  <div className="flex gap-xs overflow-hidden">
+                    {[...(story?.image ? [story.image] : []), ...(gallery?.images ?? [])]
+                      .slice(0, 4)
+                      .map((img) => (
+                        <Photo
+                          key={img.path}
+                          image={img}
+                          className="aspect-portrait w-1/3 shrink-0 rounded-lg"
+                        />
+                      ))}
+                  </div>
+                ) : null}
+                {story?.quote ? (
+                  <p className="text-center text-body-sm" style={display} dir="auto">
+                    “{story.quote}”
+                  </p>
+                ) : null}
               </div>
+            </section>
+          );
+        }
+        return (
+          <section key={s.type} className="flex flex-col gap-sm px-md py-lg">
+            <h2 className="text-body-lg" style={display} dir="auto">
+              <Accent text={s.title} color={p.primary} />
+            </h2>
+            {featured.length ? (
+              <span
+                className="w-fit rounded-full px-sm py-xs text-caption font-semibold"
+                style={{ backgroundColor: p.primary, color: p.onPrimary }}
+              >
+                {labels.popular ?? PREVIEW_EN.popular}
+              </span>
             ) : null}
+            <ul className="flex flex-col">
+              {(featured.length
+                ? featured
+                : [
+                    { id: "a", name: "—", price: "" },
+                    { id: "b", name: "—", price: "" },
+                  ]
+              ).map((f) => (
+                <li
+                  key={f.id}
+                  className="flex items-baseline justify-between gap-sm border-b py-xs"
+                  style={{ borderColor: p.variant }}
+                >
+                  <span className="truncate text-body-md" style={display} dir="auto">
+                    {f.name}
+                  </span>
+                  <span className="shrink-0 text-body-sm" style={display} dir="ltr">
+                    {f.price}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </section>
-        ))}
+        );
+      })}
 
       <footer
         className="flex flex-col gap-xs px-md py-lg text-body-sm"
-        style={{ backgroundColor: palette.variant, color: palette.onVariant }}
+        style={{ backgroundColor: p.variant, color: p.onVariant }}
       >
         {contact.hours ? (
           <>
-            <p className="flex items-center gap-xs font-semibold uppercase" style={primary}>
+            <p
+              className="flex items-center gap-xs font-semibold uppercase"
+              style={{ color: p.primary }}
+            >
               <Icon name="schedule" className="text-icon-md" /> {labels.hours ?? "Opening hours"}
             </p>
             {groupHours(contact.hours, { days: labels.days, closed: labels.closed }).map((g) => (
