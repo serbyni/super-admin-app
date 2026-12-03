@@ -64,6 +64,32 @@ export function tableMovedPush(
   };
 }
 
+const REASON_KEY = {
+  question: "reasonQuestion",
+  bill: "reasonBill",
+  help: "reasonHelp",
+  other: "reasonOther",
+} as const;
+
+/** Staff: a customer calls a waiter to their table. */
+export function waiterCallPush(
+  w: { number: number; tableLabel: string | null; reason: string; note: string },
+  cafe: { name: string },
+  locale: string,
+  url: string,
+): PushPayload {
+  const t = texts(locale);
+  const reason = t[REASON_KEY[w.reason as keyof typeof REASON_KEY] ?? "reasonOther"];
+  const body = fill(t.waiterBody, { reason, number: w.number });
+  return {
+    title: fill(t.waiterTitle, { table: w.tableLabel ?? "", cafe: cafe.name }),
+    body: w.note ? `${body}\n“${w.note}”` : body,
+    url,
+    tag: `waiter-${w.number}`,
+    requireInteraction: true,
+  };
+}
+
 /** Customer: staff moved their order to another table. */
 export function orderMovedPush(
   o: { number: number; tableLabel: string | null },

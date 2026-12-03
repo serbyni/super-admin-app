@@ -185,7 +185,11 @@
     "addonRequested": "تم إرسال الطلب — سنتواصل معك قريبًا",
     "addonCancelled": "تم إلغاء الطلب",
     "addonAlreadyRequested": "هذه الإضافة مطلوبة أو مفعّلة بالفعل.",
-    "addonNothingPending": "لا يوجد طلب قيد الانتظار."
+    "addonNothingPending": "لا يوجد طلب قيد الانتظار.",
+    "orderRadiusAny": "أصبحت الطلبات على الطاولة متاحة من أي مسافة (وضع الاختبار).",
+    "waiterCallAccepted": "يرى الزبون أنك في الطريق.",
+    "waiterCallDone": "تم إغلاق النداء.",
+    "waiterCallTaken": "شخص آخر أجاب على هذا النداء بالفعل."
   },
   "common": {
     "save": "حفظ",
@@ -606,6 +610,13 @@
       "note": "لا تُطبع الطاولات المتوقفة. قصّ على طول الحواف.",
       "printCards": "طباعة البطاقات ({count})",
       "printStickers": "طباعة الملصقات ({count})"
+    },
+    "statusLegend": "حالة الطاولات مباشرة",
+    "status": {
+      "calling": "ينادي نادلًا",
+      "ordered": "طلب جديد",
+      "in_progress": "قيد التنفيذ",
+      "free": "متاحة"
     }
   },
   "website": {
@@ -753,7 +764,15 @@
     "addonPromo": "أكواد الخصم",
     "anOccasion": "مناسبة",
     "occasionTitle": "زينة {occasion} متاحة",
-    "occasionBody": "ابتداءً من {date}: عاينها وفعّلها من الموقع › المناسبة."
+    "occasionBody": "ابتداءً من {date}: عاينها وفعّلها من الموقع › المناسبة.",
+    "waiterTitle": "الطاولة {table} تنادي نادلًا",
+    "waiterBody": "{reason} · الطلب رقم {number}",
+    "waiterBodyNote": "{reason} · الطلب رقم {number} · «{note}»",
+    "aTable": "?",
+    "reasonQuestion": "لديه سؤال",
+    "reasonBill": "يطلب الحساب",
+    "reasonHelp": "يحتاج مساعدة",
+    "reasonOther": "ينادي نادلًا"
   },
   "authShell": {
     "publicSite": "الموقع العام",
@@ -1104,7 +1123,23 @@
     "menuOnlyTitle": "وضع القائمة فقط",
     "menuOnlyBody": "لا يمكن للزبائن الطلب من موقعك. تبقى الطلبات السابقة أدناه.",
     "menuOnlyLink": "غيّر ذلك من الإعدادات ← عرض القائمة",
-    "promoLine": "خصم · {code}"
+    "promoLine": "خصم · {code}",
+    "radiusAny": "أي مسافة (اختبار)",
+    "callsTitle": "نداءات النادل",
+    "callTable": "الطاولة {label}",
+    "callOrder": "الطلب رقم {number}",
+    "callAccept": "أنا قادم",
+    "callDone": "تم",
+    "callWaiting": "في الانتظار",
+    "callByMe": "أنت في الطريق",
+    "callBy": "{name} في الطريق",
+    "callBySomeone": "نادل في الطريق",
+    "callReason": {
+      "question": "لديه سؤال",
+      "bill": "يطلب الحساب",
+      "help": "يحتاج مساعدة",
+      "other": "أخرى"
+    }
   },
   "push": {
     "newOrderTitle": "طلب جديد رقم {number}",
@@ -1125,7 +1160,13 @@
     "reason": "السبب: {reason}",
     "movedTitle": "تم نقل الطلب رقم {number}",
     "movedBody": "الطاولة {from} ← الطاولة {to}",
-    "movedCustomer": "طلبك الآن على الطاولة {label}."
+    "movedCustomer": "طلبك الآن على الطاولة {label}.",
+    "waiterTitle": "الطاولة {table} تنادي نادلًا",
+    "waiterBody": "{reason} · الطلب رقم {number}",
+    "reasonQuestion": "لديه سؤال",
+    "reasonBill": "يطلب الحساب",
+    "reasonHelp": "يحتاج مساعدة",
+    "reasonOther": "ينادي نادلًا"
   },
   "receipt": {
     "subject": "إيصالك — {cafe} رقم {number}",

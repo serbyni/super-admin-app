@@ -185,7 +185,11 @@
     "addonRequested": "Request sent — we'll get back to you soon",
     "addonCancelled": "Request cancelled",
     "addonAlreadyRequested": "This add-on is already requested or active.",
-    "addonNothingPending": "There is no pending request."
+    "addonNothingPending": "There is no pending request.",
+    "orderRadiusAny": "Table orders now work from any distance (test mode).",
+    "waiterCallAccepted": "The customer sees that you're on your way.",
+    "waiterCallDone": "Call closed.",
+    "waiterCallTaken": "Someone already answered this call."
   },
   "common": {
     "save": "Save",
@@ -606,6 +610,13 @@
       "note": "Switched-off tables are not printed. Cut along the edges.",
       "printCards": "{count, plural, one {Print # card} other {Print # cards}}",
       "printStickers": "{count, plural, one {Print # sticker} other {Print # stickers}}"
+    },
+    "statusLegend": "Live table status",
+    "status": {
+      "calling": "Calling a waiter",
+      "ordered": "Order placed",
+      "in_progress": "In progress",
+      "free": "Free"
     }
   },
   "website": {
@@ -753,7 +764,15 @@
     "addonPromo": "Promo codes",
     "anOccasion": "An occasion",
     "occasionTitle": "{occasion} decorations are available",
-    "occasionBody": "From {date}: preview them and switch them on in Website › Occasion."
+    "occasionBody": "From {date}: preview them and switch them on in Website › Occasion.",
+    "waiterTitle": "Table {table} calls a waiter",
+    "waiterBody": "{reason} · order #{number}",
+    "waiterBodyNote": "{reason} · order #{number} · “{note}”",
+    "aTable": "?",
+    "reasonQuestion": "Has a question",
+    "reasonBill": "Wants the bill",
+    "reasonHelp": "Needs help",
+    "reasonOther": "Calls a waiter"
   },
   "authShell": {
     "publicSite": "Public site",
@@ -1104,7 +1123,23 @@
     "menuOnlyTitle": "Menu-only mode",
     "menuOnlyBody": "Customers can't order on your site. Past orders stay below.",
     "menuOnlyLink": "Change it in Settings → Menu display",
-    "promoLine": "Discount · {code}"
+    "promoLine": "Discount · {code}",
+    "radiusAny": "Any distance (test)",
+    "callsTitle": "Waiter calls",
+    "callTable": "Table {label}",
+    "callOrder": "Order #{number}",
+    "callAccept": "On my way",
+    "callDone": "Done",
+    "callWaiting": "Waiting",
+    "callByMe": "You're on the way",
+    "callBy": "{name} is on the way",
+    "callBySomeone": "A waiter is on the way",
+    "callReason": {
+      "question": "Has a question",
+      "bill": "Wants the bill",
+      "help": "Needs help",
+      "other": "Other"
+    }
   },
   "push": {
     "newOrderTitle": "New order #{number}",
@@ -1125,7 +1160,13 @@
     "reason": "Reason: {reason}",
     "movedTitle": "Order #{number} moved",
     "movedBody": "Table {from} → table {to}",
-    "movedCustomer": "Your order is now at table {label}."
+    "movedCustomer": "Your order is now at table {label}.",
+    "waiterTitle": "Table {table} calls a waiter",
+    "waiterBody": "{reason} · order #{number}",
+    "reasonQuestion": "Has a question",
+    "reasonBill": "Wants the bill",
+    "reasonHelp": "Needs help",
+    "reasonOther": "Calls a waiter"
   },
   "receipt": {
     "subject": "Your receipt — {cafe} #{number}",

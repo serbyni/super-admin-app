@@ -185,7 +185,11 @@
     "addonRequested": "Demande envoyée — nous revenons vers vous rapidement",
     "addonCancelled": "Demande annulée",
     "addonAlreadyRequested": "Cette option est déjà demandée ou active.",
-    "addonNothingPending": "Aucune demande en attente."
+    "addonNothingPending": "Aucune demande en attente.",
+    "orderRadiusAny": "Les commandes à table fonctionnent maintenant à n'importe quelle distance (mode test).",
+    "waiterCallAccepted": "Le client voit que vous arrivez.",
+    "waiterCallDone": "Appel terminé.",
+    "waiterCallTaken": "Quelqu'un a déjà répondu à cet appel."
   },
   "common": {
     "save": "Enregistrer",
@@ -606,6 +610,13 @@
       "note": "Les tables désactivées ne sont pas imprimées. Découpez le long des bords.",
       "printCards": "{count, plural, one {Imprimer # carte} other {Imprimer # cartes}}",
       "printStickers": "{count, plural, one {Imprimer # autocollant} other {Imprimer # autocollants}}"
+    },
+    "statusLegend": "État des tables en direct",
+    "status": {
+      "calling": "Appelle un serveur",
+      "ordered": "Commande passée",
+      "in_progress": "En cours",
+      "free": "Libre"
     }
   },
   "website": {
@@ -753,7 +764,15 @@
     "addonPromo": "Codes promo",
     "anOccasion": "Une occasion",
     "occasionTitle": "Décorations {occasion} disponibles",
-    "occasionBody": "À partir du {date} : prévisualisez-les et activez-les dans Site web › Occasion."
+    "occasionBody": "À partir du {date} : prévisualisez-les et activez-les dans Site web › Occasion.",
+    "waiterTitle": "La table {table} appelle un serveur",
+    "waiterBody": "{reason} · commande n° {number}",
+    "waiterBodyNote": "{reason} · commande n° {number} · « {note} »",
+    "aTable": "?",
+    "reasonQuestion": "A une question",
+    "reasonBill": "Demande l'addition",
+    "reasonHelp": "A besoin d'aide",
+    "reasonOther": "Appelle un serveur"
   },
   "authShell": {
     "publicSite": "Site public",
@@ -1104,7 +1123,23 @@
     "menuOnlyTitle": "Mode menu seulement",
     "menuOnlyBody": "Les clients ne peuvent pas commander sur votre site. Les commandes passées restent ci-dessous.",
     "menuOnlyLink": "Changer dans Paramètres → Affichage du menu",
-    "promoLine": "Remise · {code}"
+    "promoLine": "Remise · {code}",
+    "radiusAny": "N'importe quelle distance (test)",
+    "callsTitle": "Appels serveur",
+    "callTable": "Table {label}",
+    "callOrder": "Commande n° {number}",
+    "callAccept": "J'arrive",
+    "callDone": "Terminé",
+    "callWaiting": "En attente",
+    "callByMe": "Vous y allez",
+    "callBy": "{name} y va",
+    "callBySomeone": "Un serveur y va",
+    "callReason": {
+      "question": "A une question",
+      "bill": "Demande l'addition",
+      "help": "A besoin d'aide",
+      "other": "Autre"
+    }
   },
   "push": {
     "newOrderTitle": "Nouvelle commande n°{number}",
@@ -1125,7 +1160,13 @@
     "reason": "Motif : {reason}",
     "movedTitle": "Commande n°{number} déplacée",
     "movedBody": "Table {from} → table {to}",
-    "movedCustomer": "Votre commande est maintenant à la table {label}."
+    "movedCustomer": "Votre commande est maintenant à la table {label}.",
+    "waiterTitle": "La table {table} appelle un serveur",
+    "waiterBody": "{reason} · commande n° {number}",
+    "reasonQuestion": "A une question",
+    "reasonBill": "Demande l'addition",
+    "reasonHelp": "A besoin d'aide",
+    "reasonOther": "Appelle un serveur"
   },
   "receipt": {
     "subject": "Votre reçu — {cafe} n°{number}",

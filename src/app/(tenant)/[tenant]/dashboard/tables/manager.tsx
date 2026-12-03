@@ -2,7 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useMemo, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { TextField } from "@/components/auth/fields";
 import { FloorEditor } from "@/components/floor/floor-editor";
 import { useCan } from "@/components/access/access-provider";
@@ -14,6 +15,8 @@ import { Icon } from "@/components/ui/icon";
 import { useToast } from "@/components/ui/toast";
 import { useMsg } from "@/i18n/use-msg";
 import { formatPrice } from "@/lib/menu/schema";
+import { browserApi } from "@/lib/data/browser-api";
+import { STATUS_STYLE, TABLE_STATUSES, statusOf, type TableStatusMap } from "@/lib/tables/status";
 import type { TablesSales } from "@/lib/stats/page-schemas";
 import type { QrCardText } from "@/lib/qr/card-text";
 import {
@@ -70,6 +73,10 @@ type Props = {
   printHref: string;
   /** Statistics of the chosen period (strip above); without it the 30-day scan counts show. */
   stats?: { sales: TablesSales; currency: string };
+  /** For the live status refresh (orders channel). */
+  cafeId?: string;
+  /** Live status of busy tables; null when the member can't see orders (no status shown). */
+  status?: TableStatusMap | null;
 };
 
 type Confirm =
@@ -87,6 +94,8 @@ export function TablesManager({
   initialArea,
   printHref,
   stats,
+  cafeId,
+  status = null,
 }: Props) {
   const t = useTranslations("tables");
   const ts = useTranslations("stats.tables");
@@ -108,6 +117,19 @@ export function TablesManager({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [view, setView] = useState<"list" | "plan" | "3d">("list");
   const [picked, setPicked] = useState<string | null>(null);
+  const router = useRouter();
+  const live = status !== null;
+
+  // Live status: refresh on every order / waiter-call change, and every 30 s as a safety net.
+  useEffect(() => {
+    if (!live) return;
+    const off = cafeId ? browserApi().subscribeToOrders(cafeId, () => router.refresh()) : null;
+    const poll = setInterval(() => router.refresh(), 30_000);
+    return () => {
+      off?.();
+      clearInterval(poll);
+    };
+  }, [live, cafeId, router]);
 
   const area = floor.areas.find((a) => a.id === areaId) ?? null;
   const tables = useMemo(
@@ -384,6 +406,25 @@ export function TablesManager({
                 ))}
             </div>
 
+            {live && tables.length > 0 ? (
+              <ul aria-label={t("statusLegend")} className="flex flex-wrap gap-xs">
+                {TABLE_STATUSES.map((st) => {
+                  const n = tables.filter(
+                    (x) => x.isActive && statusOf(status, x.id) === st,
+                  ).length;
+                  return (
+                    <li
+                      key={st}
+                      className={`inline-flex items-center gap-xs rounded-full px-sm py-xs text-caption font-semibold ${STATUS_STYLE[st].badge}`}
+                    >
+                      <Icon name={STATUS_STYLE[st].icon} className="text-icon-sm" />
+                      {t(`status.${st}`)} · {n}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
+
             {view === "3d" && tables.length > 0 ? (
               <div className="grid grid-cols-1 gap-md lg:grid-cols-3">
                 <div className="flex flex-col gap-xs lg:col-span-2">
@@ -394,6 +435,7 @@ export function TablesManager({
                       selectedId={picked}
                       onSelect={(t) => setPicked(t?.id ?? null)}
                       colors={{ primary: colors.primary, container: colors.container }}
+                      status={status}
                     />
                   </div>
                   <p className="text-caption text-on-surface-variant">{t("help3d")}</p>
@@ -427,6 +469,9 @@ export function TablesManager({
                     <div className="flex flex-col gap-sm rounded-xl border border-surface-container-high p-md">
                       {svg ? (
                         <QrImage svg={svg} alt={t("tableQrAlt", { label: tb.label })} />
+                      ) : null}
+                      {live && tb.isActive ? (
+                        <StatusBadge status={statusOf(status, tb.id)} label={t} />
                       ) : null}
                       <p className="text-body-lg font-bold text-on-surface">
                         {tb.label}{" "}
@@ -469,6 +514,7 @@ export function TablesManager({
                 saving={pending}
                 onOpen={(t) => setTableForm(t)}
                 onSave={(layout) => run(() => saveLayoutAction(slug, layout))}
+                status={status}
               />
             ) : tables.length === 0 ? (
               <EmptyState
@@ -500,6 +546,8 @@ export function TablesManager({
                             <span className="rounded-full bg-surface-container-high px-sm text-caption font-semibold text-on-surface-variant">
                               {t("off")}
                             </span>
+                          ) : live ? (
+                            <StatusBadge status={statusOf(status, tb.id)} label={t} />
                           ) : null}
                         </div>
                         <p className="flex items-center gap-xs text-body-sm text-on-surface-variant">
@@ -797,6 +845,24 @@ function TableFields({
         label={table ? t("save") : t("addTable")}
       />
     </form>
+  );
+}
+
+function StatusBadge({
+  status,
+  label,
+}: {
+  status: keyof typeof STATUS_STYLE;
+  label: ReturnType<typeof useTranslations<"tables">>;
+}) {
+  const s = STATUS_STYLE[status];
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center gap-xs rounded-full px-sm text-caption font-semibold ${s.badge} ${status === "calling" ? "motion-safe:animate-pulse" : ""}`}
+    >
+      <Icon name={s.icon} className="text-icon-xs" />
+      {label(`status.${status}`)}
+    </span>
   );
 }
 

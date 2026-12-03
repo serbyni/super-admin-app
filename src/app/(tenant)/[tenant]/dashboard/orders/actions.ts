@@ -111,7 +111,33 @@ export async function setOrderRadiusAction(slug: string, metres: number): Promis
     return failure(e);
   }
   refresh(slug);
-  return { ok: true, message: msg("orderRadiusSaved", { metres }) };
+  return {
+    ok: true,
+    message: metres === 0 ? msg("orderRadiusAny") : msg("orderRadiusSaved", { metres }),
+  };
+}
+
+/** Customer's waiter call: "On my way" (the customer's page shows it) or done. */
+export async function answerWaiterCallAction(
+  slug: string,
+  id: string,
+  status: "accepted" | "done",
+): Promise<OrderResult> {
+  const gate = await ensureCan(slug, "orders.handle");
+  if (!gate.ok) return { ok: false, message: gate.message };
+  if (!isId(id) || (status !== "accepted" && status !== "done"))
+    return { ok: false, message: msg("checkForm") };
+  try {
+    await serverApi().orders.answerCall(slug, id, status);
+  } catch (e) {
+    if (isDataError(e, "invalid_status")) return { ok: false, message: msg("waiterCallTaken") };
+    return failure(e);
+  }
+  refresh(slug);
+  return {
+    ok: true,
+    message: status === "accepted" ? msg("waiterCallAccepted") : msg("waiterCallDone"),
+  };
 }
 
 const pushKeys = z.object({

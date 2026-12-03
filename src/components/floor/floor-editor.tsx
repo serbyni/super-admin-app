@@ -12,6 +12,7 @@ import {
   snap,
 } from "@/lib/tables/geometry";
 import type { Area, CafeTable } from "@/lib/tables/schema";
+import { STATUS_STYLE, statusOf, type TableStatusMap } from "@/lib/tables/status";
 
 /*
  * Top-down floor plan of one area. The SVG viewBox is in METRES (0 0 width depth), so pointer
@@ -31,13 +32,23 @@ type Props = {
   onOpen: (table: CafeTable) => void;
   /** Tells the parent whether there are unsaved moves (to warn before leaving). */
   onDirtyChange?: (dirty: boolean) => void;
+  /** Live status of busy tables (colours the tables); null = no status shown. */
+  status?: TableStatusMap | null;
 };
 
 const SNAP = 0.25;
 const NUDGE = 0.1;
 const pos = (t: CafeTable): Placement => ({ id: t.id, x: t.x, y: t.y, rotation: t.rotation });
 
-export function FloorEditor({ area, tables, saving, onSave, onOpen, onDirtyChange }: Props) {
+export function FloorEditor({
+  area,
+  tables,
+  saving,
+  onSave,
+  onOpen,
+  onDirtyChange,
+  status = null,
+}: Props) {
   const t = useTranslations("tables.floor");
   const tt = useTranslations("tables");
   const svg = useRef<SVGSVGElement>(null);
@@ -255,11 +266,14 @@ export function FloorEditor({ area, tables, saving, onSave, onOpen, onDirtyChang
             const f = footprint(tb.shape, tb.seats);
             const isSel = tb.id === selected;
             const bad = clash.has(tb.id);
+            const st = status && tb.isActive ? statusOf(status, tb.id) : null;
             const top = bad
               ? "fill-error-container stroke-error"
-              : isSel
-                ? "fill-secondary-container stroke-primary"
-                : "fill-surface-container-lowest stroke-outline";
+              : st
+                ? STATUS_STYLE[st].plan
+                : isSel
+                  ? "fill-secondary-container stroke-primary"
+                  : "fill-surface-container-lowest stroke-outline";
             return (
               <g
                 key={tb.id}
@@ -322,6 +336,13 @@ export function FloorEditor({ area, tables, saving, onSave, onOpen, onDirtyChang
                 >
                   {tb.label}
                 </text>
+                {st === "calling" ? (
+                  <circle
+                    r={Math.max(f.w, f.d) / 2 + 0.3}
+                    className="pointer-events-none fill-none stroke-error motion-safe:animate-pulse"
+                    strokeWidth={0.06}
+                  />
+                ) : null}
                 {isSel ? (
                   <circle
                     r={Math.max(f.w, f.d) / 2 + 0.45}

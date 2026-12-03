@@ -59,6 +59,7 @@ async function OrdersPage({
   const tables = (floor?.tables ?? [])
     .filter((x) => x.isActive)
     .map((x) => ({ id: x.id, label: x.label, area: areaName.get(x.areaId) ?? "" }));
+  const calls = history ? [] : await api.orders.calls(tenant);
   const base = `${tenantDashboard(cafe.slug).replace(/\/$/, "")}/orders`;
 
   return (
@@ -134,6 +135,7 @@ async function OrdersPage({
             board={board}
             today={today?.orders ?? []}
             tables={tables}
+            calls={calls}
           />
         </div>
       )}

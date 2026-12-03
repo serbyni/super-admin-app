@@ -66,4 +66,17 @@ describe("add-on notifications", () => {
     expect(d.body).toContain("February 8");
     expect(d.href).toBe("/lune/dashboard/website?mode=occasion&occasion=w1");
   });
+
+  it("tells the staff which table calls a waiter and why, and opens the orders board", () => {
+    const d = n("waiter_called", {
+      cafe_slug: "lune",
+      table_label: "T4",
+      order_number: 12,
+      reason: "bill",
+      note: "Card please",
+    });
+    expect(d.title).toBe("Table T4 calls a waiter");
+    expect(d.body).toBe("Wants the bill · order #12 · “Card please”");
+    expect(d.href).toBe("/lune/dashboard/orders");
+  });
 });

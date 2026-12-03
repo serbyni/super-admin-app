@@ -53,11 +53,18 @@ export class BrowserApi {
 
   /**
    * Live updates of a café's orders (private channel 'orders:<cafeId>', café members only):
-   * called with {id, number, status, isNew} on every new order or change.
+   * called with {id, number, status, isNew} on every new order or change, and with `call`
+   * ('open' | 'accepted' | 'done') when a customer's waiter call changes.
    */
   subscribeToOrders(
     cafeId: string,
-    onOrder: (e: { id: string; number: number; status: string; isNew: boolean }) => void,
+    onOrder: (e: {
+      id: string;
+      number: number;
+      status: string;
+      isNew: boolean;
+      call?: string;
+    }) => void,
   ): () => void {
     const channel = this.db.channel(`orders:${cafeId}`, { config: { private: true } });
     let cancelled = false;
@@ -66,9 +73,21 @@ export class BrowserApi {
       if (cancelled) return;
       channel
         .on("broadcast", { event: "order" }, ({ payload }) => {
-          const p = payload as { id?: string; number?: number; status?: string; isNew?: boolean };
+          const p = payload as {
+            id?: string;
+            number?: number;
+            status?: string;
+            isNew?: boolean;
+            call?: string;
+          };
           if (p?.id)
-            onOrder({ id: p.id, number: p.number ?? 0, status: p.status ?? "", isNew: !!p.isNew });
+            onOrder({
+              id: p.id,
+              number: p.number ?? 0,
+              status: p.status ?? "",
+              isNew: !!p.isNew,
+              call: p.call,
+            });
         })
         .subscribe();
     })();

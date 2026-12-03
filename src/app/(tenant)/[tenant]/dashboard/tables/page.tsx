@@ -17,6 +17,7 @@ import { cafePalette } from "@/lib/cafes/theme";
 import { serverApi } from "@/lib/data/server-api";
 import { siteUrl } from "@/lib/env";
 import { TablesManager } from "./manager";
+import { can } from "@/lib/access/ability";
 import { tenantTrail } from "@/lib/navigation/tenant-trail";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -34,7 +35,7 @@ async function Tables({
   const { tenant } = await params;
   const sp = await searchParams;
   const { area } = sp;
-  const { user } = await requireTenantAccess(tenant, "tables.read");
+  const { user, ability } = await requireTenantAccess(tenant, "tables.read");
   const locale = await applyOwnerLocale();
   const [t, ts, tp] = await Promise.all([
     getTranslations("tables"),
@@ -51,6 +52,8 @@ async function Tables({
     qrCardText(cafe.locale),
     api.stats.tables(tenant, period.from, period.to),
   ]);
+  // Live status (orders, waiter calls): only for members who can see orders.
+  const status = can(ability, "orders.read") ? await api.tables.status(tenant) : null;
   const base = `${tenantDashboard(cafe.slug).replace(/\/$/, "")}/tables`;
   const fl = formatLocale(locale);
   const count = new Intl.NumberFormat(fl);
@@ -122,6 +125,8 @@ async function Tables({
         initialArea={typeof area === "string" ? area : null}
         printHref={`${base}/print`}
         stats={{ sales: tablesSales(stats), currency: cafe.currency }}
+        cafeId={cafe.id}
+        status={status}
       />
     </TenantShell>
   );

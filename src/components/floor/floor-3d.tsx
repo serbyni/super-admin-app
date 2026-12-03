@@ -8,6 +8,13 @@ import { CanvasTexture, SRGBColorSpace } from "three";
 import { Icon } from "@/components/ui/icon";
 import { chairs, footprint } from "@/lib/tables/geometry";
 import type { Area, CafeTable } from "@/lib/tables/schema";
+import {
+  STATUS_STYLE,
+  TABLE_STATUSES,
+  statusOf,
+  type TableStatus,
+  type TableStatusMap,
+} from "@/lib/tables/status";
 
 /*
  * 3D view of one area (three.js via React Three Fiber). Same layout data and geometry as the 2D
@@ -22,6 +29,8 @@ export type Floor3DProps = {
   onSelect: (t: CafeTable | null) => void;
   /** Café brand colours (hex) for the selected table and the floor tint. */
   colors: { primary: string; container: string };
+  /** Live status of busy tables (colours the table tops); null = no status shown. */
+  status?: TableStatusMap | null;
 };
 
 /** Furniture materials (neutral café palette). */
@@ -87,19 +96,29 @@ function Table3D({
   area,
   selected,
   primary,
+  statusColor,
   onSelect,
 }: {
   t: CafeTable;
   area: Area;
   selected: boolean;
   primary: string;
+  /** Status colour of the table top (live status), or null. */
+  statusColor: string | null;
   onSelect: (t: CafeTable) => void;
 }) {
   const [hover, setHover] = useState(false);
   const f = footprint(t.shape, t.seats);
   const bar = t.shape === "bar";
   const h = bar ? TABLE_H.bar : TABLE_H.normal;
-  const top = selected || hover ? primary : t.isActive ? MAT.top : MAT.topOff;
+  const top =
+    statusColor && !hover
+      ? statusColor
+      : selected || hover
+        ? primary
+        : t.isActive
+          ? MAT.top
+          : MAT.topOff;
   const chairColor = t.isActive ? MAT.chair : MAT.chairOff;
 
   return (
@@ -176,7 +195,21 @@ function Table3D({
   );
 }
 
-export default function Floor3D({ area, tables, selectedId, onSelect, colors }: Floor3DProps) {
+export default function Floor3D({
+  area,
+  tables,
+  selectedId,
+  onSelect,
+  colors,
+  status = null,
+}: Floor3DProps) {
+  // Status colours come from the theme (CSS variables); this view only runs in the browser.
+  const statusColors = useMemo(() => {
+    const css = getComputedStyle(document.documentElement);
+    return Object.fromEntries(
+      TABLE_STATUSES.map((s) => [s, css.getPropertyValue(STATUS_STYLE[s].token).trim()]),
+    ) as Record<TableStatus, string>;
+  }, []);
   const t = useTranslations("tables.floor");
   const size = Math.max(area.widthM, area.depthM);
   const wallH = 0.25;
@@ -235,6 +268,7 @@ export default function Floor3D({ area, tables, selectedId, onSelect, colors }: 
           area={area}
           selected={t.id === selectedId}
           primary={colors.primary}
+          statusColor={status && t.isActive ? statusColors[statusOf(status, t.id)] || null : null}
           onSelect={onSelect}
         />
       ))}
