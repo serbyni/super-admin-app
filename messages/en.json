@@ -1964,5 +1964,70 @@
       "inactive": "Activate the Loyalty points add-on first.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "wheel": {
+    "metaTitle": "Lucky wheel",
+    "title": "Lucky wheel",
+    "description": "Customers spin a wheel and win prizes you choose — after an order, once a day or for points. The odds are yours.",
+    "back": "Marketing",
+    "inactive": "The Lucky wheel add-on is not active for your café. Your settings are kept but customers can't spin.",
+    "stats": {
+      "spins": "Spins",
+      "week": "This week",
+      "prizesWon": "Prizes won",
+      "vouchersUsed": "Prizes used",
+      "discountGiven": "Discount given"
+    },
+    "rules": {
+      "title": "When can customers spin?",
+      "enabled": "Wheel on",
+      "afterOrder": "After each served order",
+      "daily": "Once a day",
+      "pointsSpin": "For loyalty points",
+      "pointsCost": "Points per spin",
+      "pointsNeedsLoyalty": "Needs the Loyalty points program to be on.",
+      "prizeDays": "Prizes valid for (days)",
+      "signIn": "Customers sign in with their e-mail to spin."
+    },
+    "slices": {
+      "title": "Slices",
+      "hint": "4 to 12 slices. Chance = weight ÷ total of weights. \"Try again\" slices keep costs under control.",
+      "label": "Text on the wheel",
+      "kind": "Prize",
+      "kinds": {
+        "percent": "% off",
+        "fixed": "Amount off",
+        "free_item": "Free item",
+        "points": "Bonus points",
+        "nothing": "Try again"
+      },
+      "value": "Value",
+      "item": "Item",
+      "itemPick": "Choose",
+      "weight": "Weight",
+      "chance": "Chance",
+      "add": "Add a slice",
+      "remove": "Remove {label}",
+      "up": "Move up",
+      "down": "Move down"
+    },
+    "preview": "Preview",
+    "save": "Save the wheel",
+    "saved": "Wheel saved",
+    "defaults": {
+      "tenOff": "-10 %",
+      "fiveOff": "-5 %",
+      "oneOff": "-1 {currency}",
+      "tryAgain": "Try again"
+    },
+    "errors": {
+      "rules": "Choose at least one way to spin, or switch the wheel off.",
+      "pointsCost": "Enter the points per spin.",
+      "prizeDays": "Enter 1 to 365 days.",
+      "slices": "Check the slices: 4 to 12, each with a text, a valid value and a weight (0–1000).",
+      "weights": "At least one slice needs a weight above 0.",
+      "inactive": "Activate the Lucky wheel add-on first.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

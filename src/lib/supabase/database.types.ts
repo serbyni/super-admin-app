@@ -1036,6 +1036,19 @@ export type Database = {
         };
         Returns: undefined;
       };
+      get_my_wheel: { Args: { p_slug: string }; Returns: Json };
+      save_my_wheel: {
+        Args: {
+          p_after_order: boolean;
+          p_daily: boolean;
+          p_enabled: boolean;
+          p_points_cost: number;
+          p_prize_days: number;
+          p_slices: Json;
+          p_slug: string;
+        };
+        Returns: undefined;
+      };
     };
     Enums: {
       [_ in never]: never;
