@@ -1964,5 +1964,70 @@
       "inactive": "Activez d'abord l'option Points de fidélité.",
       "generic": "Une erreur est survenue. Veuillez réessayer."
     }
+  },
+  "wheel": {
+    "metaTitle": "Roue de la chance",
+    "title": "Roue de la chance",
+    "description": "Vos clients font tourner une roue et gagnent des lots que vous choisissez — après une commande, chaque jour ou contre des points. Vous fixez les chances.",
+    "back": "Marketing",
+    "inactive": "L'option Roue de la chance n'est pas active pour votre café. Vos réglages sont conservés mais vos clients ne peuvent pas jouer.",
+    "stats": {
+      "spins": "Tours",
+      "week": "Cette semaine",
+      "prizesWon": "Lots gagnés",
+      "vouchersUsed": "Lots utilisés",
+      "discountGiven": "Remises accordées"
+    },
+    "rules": {
+      "title": "Quand vos clients peuvent-ils jouer ?",
+      "enabled": "Roue active",
+      "afterOrder": "Après chaque commande servie",
+      "daily": "Une fois par jour",
+      "pointsSpin": "Contre des points de fidélité",
+      "pointsCost": "Points par tour",
+      "pointsNeedsLoyalty": "Nécessite le programme de fidélité actif.",
+      "prizeDays": "Validité des lots (jours)",
+      "signIn": "Vos clients se connectent avec leur e-mail pour jouer."
+    },
+    "slices": {
+      "title": "Cases",
+      "hint": "De 4 à 12 cases. Chance = poids ÷ total des poids. Les cases « Retentez » gardent vos coûts sous contrôle.",
+      "label": "Texte sur la roue",
+      "kind": "Lot",
+      "kinds": {
+        "percent": "Remise %",
+        "fixed": "Remise montant",
+        "free_item": "Article offert",
+        "points": "Points bonus",
+        "nothing": "Retentez"
+      },
+      "value": "Valeur",
+      "item": "Article",
+      "itemPick": "Choisir",
+      "weight": "Poids",
+      "chance": "Chance",
+      "add": "Ajouter une case",
+      "remove": "Retirer {label}",
+      "up": "Monter",
+      "down": "Descendre"
+    },
+    "preview": "Aperçu",
+    "save": "Enregistrer la roue",
+    "saved": "Roue enregistrée",
+    "defaults": {
+      "tenOff": "-10 %",
+      "fiveOff": "-5 %",
+      "oneOff": "-1 {currency}",
+      "tryAgain": "Retentez"
+    },
+    "errors": {
+      "rules": "Choisissez au moins une façon de jouer, ou désactivez la roue.",
+      "pointsCost": "Saisissez les points par tour.",
+      "prizeDays": "Saisissez de 1 à 365 jours.",
+      "slices": "Vérifiez les cases : 4 à 12, chacune avec un texte, une valeur valide et un poids (0–1000).",
+      "weights": "Au moins une case doit avoir un poids supérieur à 0.",
+      "inactive": "Activez d'abord l'option Roue de la chance.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
+    }
   }
 }

@@ -38,6 +38,7 @@ async function Marketing({
         setUp={{
           promo: `${tenantDashboard(cafe.slug).replace(/\/$/, "")}/marketing/promo`,
           loyalty: `${tenantDashboard(cafe.slug).replace(/\/$/, "")}/marketing/loyalty`,
+          wheel: `${tenantDashboard(cafe.slug).replace(/\/$/, "")}/marketing/wheel`,
         }}
         locale={locale}
       />

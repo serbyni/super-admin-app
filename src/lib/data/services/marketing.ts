@@ -20,6 +20,7 @@ import {
   type RewardValues,
 } from "@/lib/marketing/loyalty";
 import { myPromoCodesSchema, type MyPromoCodes } from "@/lib/marketing/promo";
+import { myWheelSchema, type MyWheel, type WheelValues } from "@/lib/marketing/wheel";
 import { createPublicClient } from "@/lib/supabase/public";
 import { unwrap } from "../errors";
 import type { LazyDb } from "../types";
@@ -215,6 +216,34 @@ export class MarketingService {
         p_customer: customerId,
         p_delta: delta,
         p_note: note,
+      }),
+    );
+  }
+
+  /* ── Lucky wheel (marketing.read / marketing.edit; saving needs the add-on) ── */
+
+  async wheel(slug: string): Promise<MyWheel> {
+    const raw = unwrap(
+      "get_my_wheel",
+      await (await this.db()).rpc("get_my_wheel", { p_slug: slug }),
+    );
+    return myWheelSchema.parse(raw);
+  }
+
+  async saveWheel(slug: string, w: WheelValues): Promise<void> {
+    unwrap(
+      "save_my_wheel",
+      await (
+        await this.db()
+      ).rpc("save_my_wheel", {
+        p_slug: slug,
+        p_enabled: w.enabled,
+        p_after_order: w.afterOrder,
+        p_daily: w.daily,
+        // The SQL function accepts null (= no points spins).
+        p_points_cost: w.pointsCost as number,
+        p_prize_days: w.prizeDays,
+        p_slices: w.slices,
       }),
     );
   }
