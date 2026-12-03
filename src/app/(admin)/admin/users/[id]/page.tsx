@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AdminShell, PageHeader } from "@/components/admin/admin-shell";
@@ -10,6 +9,7 @@ import { formatDateTime } from "@/config/locale";
 import { requireAdmin } from "@/lib/auth/admin";
 import { serverApi } from "@/lib/data/server-api";
 import { DecisionPanel } from "./decision-panel";
+import { adminCrumbs } from "@/lib/navigation/breadcrumbs";
 
 export const metadata: Metadata = { title: "Application" };
 
@@ -31,6 +31,10 @@ async function Application({
   return (
     <>
       <PageHeader
+        breadcrumb={adminCrumbs(
+          { label: "Users", href: "/admin/users" },
+          { label: u.businessName ?? u.fullName ?? "Application" },
+        )}
         title={u.businessName ?? "Application"}
         description={`${u.fullName ?? "Unknown owner"} · ${u.email}`}
         actions={<OwnerStatusChip status={u.status} />}
@@ -101,13 +105,6 @@ async function Application({
             </Row>
             {u.rejectionReason ? <Row label="Decline reason">{u.rejectionReason}</Row> : null}
           </Card>
-          <Link
-            href="/admin/users"
-            className="inline-flex items-center gap-xs text-body-sm font-semibold text-on-surface-variant hover:text-on-surface"
-          >
-            <Icon name="arrow_back" className="text-icon-md" flipRtl />
-            Back to users
-          </Link>
         </div>
       </div>
     </>

@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/icon";
 import { requireAdmin } from "@/lib/auth/admin";
 import { serverApi } from "@/lib/data/server-api";
 import { markAllNotificationsRead } from "@/components/notifications/actions";
+import { adminCrumbs } from "@/lib/navigation/breadcrumbs";
 
 export const metadata: Metadata = { title: "Notifications" };
 
@@ -34,7 +35,11 @@ async function List() {
 export default function NotificationsPage() {
   return (
     <AdminShell active="/admin/notifications">
-      <PageHeader title="Notifications" description="New applications and other platform events." />
+      <PageHeader
+        breadcrumb={adminCrumbs({ label: "Notifications" })}
+        title="Notifications"
+        description="New applications and other platform events."
+      />
       <Suspense fallback={<p className="text-on-surface-variant">Loading…</p>}>
         <List />
       </Suspense>

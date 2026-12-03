@@ -6,6 +6,7 @@ import { ProfileTab } from "@/components/settings/profile-tab";
 import { Icon } from "@/components/ui/icon";
 import { requireAdmin } from "@/lib/auth/guards";
 import { ROUTES } from "@/lib/auth/routes";
+import { adminCrumbs } from "@/lib/navigation/breadcrumbs";
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -39,7 +40,11 @@ async function Settings({
 export default function AdminSettingsPage({ searchParams }: PageProps<"/admin/settings">) {
   return (
     <AdminShell active="/admin/settings">
-      <PageHeader title="Settings" description="Your super-admin account." />
+      <PageHeader
+        breadcrumb={adminCrumbs({ label: "Settings" })}
+        title="Settings"
+        description="Your super-admin account."
+      />
       <Suspense fallback={<p className="text-on-surface-variant">Loading…</p>}>
         <Settings searchParams={searchParams} />
       </Suspense>

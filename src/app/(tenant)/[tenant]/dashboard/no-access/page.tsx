@@ -10,6 +10,7 @@ import { sectionHref, visibleSections } from "@/lib/access/permissions";
 import { requireTenantAccess } from "@/lib/access/server";
 import { tenantDashboard } from "@/lib/auth/routes";
 import { serverApi } from "@/lib/data/server-api";
+import { tenantTrail } from "@/lib/navigation/tenant-trail";
 
 export async function generateMetadata(): Promise<Metadata> {
   await applyOwnerLocale();
@@ -45,7 +46,10 @@ async function NoAccess({
 
   return (
     <TenantShell cafe={cafe} email={access.user.email} active="no-access">
-      <PageHeader title={off ? t("offShiftTitle") : t("title")} />
+      <PageHeader
+        {...await tenantTrail(tenant, { label: off ? t("offShiftTitle") : t("title") })}
+        title={off ? t("offShiftTitle") : t("title")}
+      />
       <section className="flex max-w-card-md flex-col gap-md rounded-xl bg-surface-container-lowest p-lg shadow-sm">
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-container text-on-surface-variant">
           <Icon name={off ? "schedule" : "lock"} className="text-icon-xl" />

@@ -10,6 +10,7 @@ import { CafePageLink } from "@/components/cafe/cafe-page-link";
 import { cafeHost } from "@/lib/cafes/slug";
 import { serverApi } from "@/lib/data/server-api";
 import { cafeRootDomain } from "@/lib/env";
+import { adminCrumbs } from "@/lib/navigation/breadcrumbs";
 
 export const metadata: Metadata = { title: "Cafés" };
 
@@ -128,6 +129,7 @@ export default function CafesPage({ searchParams }: PageProps<"/admin/cafes">) {
   return (
     <AdminShell active="/admin/cafes">
       <PageHeader
+        breadcrumb={adminCrumbs({ label: "Cafés" })}
         title="Cafés"
         description="Every café on Serbi. Platform data only — menus, orders and customers belong to each café."
       />

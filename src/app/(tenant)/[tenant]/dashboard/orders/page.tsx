@@ -18,6 +18,7 @@ import { formatPrice } from "@/lib/menu/schema";
 import { orderTotal, type Order } from "@/lib/orders/schema";
 import { OrdersBoard } from "./board";
 import { PushCard } from "./push-card";
+import { tenantTrail } from "@/lib/navigation/tenant-trail";
 
 export async function generateMetadata(): Promise<Metadata> {
   await applyOwnerLocale();
@@ -62,7 +63,11 @@ async function OrdersPage({
 
   return (
     <TenantShell cafe={cafe} email={user.email} active="orders">
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader
+        {...await tenantTrail(cafe.slug, "orders")}
+        title={t("title")}
+        description={t("description")}
+      />
       <nav
         aria-label={t("title")}
         className="mb-lg flex gap-xs border-b border-surface-container-high"

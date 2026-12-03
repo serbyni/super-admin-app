@@ -2029,5 +2029,10 @@
       "inactive": "Activez d'abord l'option Roue de la chance.",
       "generic": "Une erreur est survenue. Veuillez réessayer."
     }
+  },
+  "breadcrumb": {
+    "label": "Fil d'Ariane",
+    "dashboard": "Tableau de bord",
+    "noAccess": "Accès refusé"
   }
 }

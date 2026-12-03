@@ -1,12 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
 import { TextField } from "@/components/auth/fields";
 import { FormAlert } from "@/components/auth/form-alert";
 import { SubmitButton } from "@/components/auth/submit-button";
 import { IconPicker } from "@/components/admin/icon-picker";
-import { Icon } from "@/components/ui/icon";
 import { DEFAULT_BUSINESS_ICON } from "@/config/business-icons";
 import type { AdminBusinessType } from "@/lib/business-types/schema";
 import { saveBusinessType, type BusinessTypeFormState } from "./actions";
@@ -75,14 +73,7 @@ export function BusinessTypeForm({ type }: { type?: AdminBusinessType }) {
           Active — shown to café owners at registration
         </span>
       </label>
-      <div className="flex flex-col-reverse gap-sm sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          href="/admin/business"
-          className="inline-flex items-center gap-xs text-body-sm font-semibold text-on-surface-variant hover:text-on-surface"
-        >
-          <Icon name="arrow_back" className="text-icon-md" flipRtl />
-          Back to list
-        </Link>
+      <div className="flex flex-col-reverse gap-sm sm:flex-row sm:items-center sm:justify-end">
         <div className="sm:w-64">
           <SubmitButton icon="save" pendingLabel="Saving…">
             {type ? "Save changes" : "Create business type"}

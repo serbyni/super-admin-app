@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { AdminShell, PageHeader } from "@/components/admin/admin-shell";
 import { BusinessTypeForm } from "../business-type-form";
 import { listBusinessTypesForAdmin } from "../data";
+import { adminCrumbs } from "@/lib/navigation/breadcrumbs";
 
 export const metadata: Metadata = { title: "Edit business type" };
 
@@ -25,7 +26,13 @@ async function Editor({ params }: { params: PageProps<"/admin/business/[id]">["p
 export default function EditBusinessTypePage({ params }: PageProps<"/admin/business/[id]">) {
   return (
     <AdminShell active="/admin/business">
-      <PageHeader title="Edit business type" />
+      <PageHeader
+        breadcrumb={adminCrumbs(
+          { label: "Business types", href: "/admin/business" },
+          { label: "Edit business type" },
+        )}
+        title="Edit business type"
+      />
       <Suspense fallback={<p className="text-on-surface-variant">Loading…</p>}>
         <Editor params={params} />
       </Suspense>

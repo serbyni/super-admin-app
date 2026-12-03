@@ -8,6 +8,7 @@ import { formatDateTime } from "@/config/locale";
 import { requireAdmin } from "@/lib/auth/admin";
 import type { OwnerStatus } from "@/lib/auth/owner-status";
 import { serverApi } from "@/lib/data/server-api";
+import { adminCrumbs } from "@/lib/navigation/breadcrumbs";
 
 export const metadata: Metadata = { title: "Users" };
 
@@ -124,6 +125,7 @@ export default function UsersPage({ searchParams }: PageProps<"/admin/users">) {
   return (
     <AdminShell active="/admin/users">
       <PageHeader
+        breadcrumb={adminCrumbs({ label: "Users" })}
         title="Users"
         description="Café owner applications. Review pending applications, then approve or decline — the owner is emailed automatically."
       />

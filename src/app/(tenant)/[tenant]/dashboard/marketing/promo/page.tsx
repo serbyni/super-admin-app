@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageHeader, TenantShell } from "@/components/tenant/tenant-shell";
-import { Icon } from "@/components/ui/icon";
 import { applyOwnerLocale } from "@/i18n/owner-locale";
 import { can } from "@/lib/access/ability";
 import { requireTenantAccess } from "@/lib/access/server";
-import { tenantDashboard } from "@/lib/auth/routes";
 import { serverApi } from "@/lib/data/server-api";
 import { PromoManager } from "./manager";
+import { tenantTrail } from "@/lib/navigation/tenant-trail";
 
 export async function generateMetadata(): Promise<Metadata> {
   await applyOwnerLocale();
@@ -39,14 +37,11 @@ async function Promo({
     .map((i) => ({ id: i.id, name: i.name, price: i.price as number }));
   return (
     <TenantShell cafe={cafe} email={user.email} active="marketing">
-      <Link
-        href={`${tenantDashboard(cafe.slug).replace(/\/$/, "")}/marketing`}
-        className="mb-sm inline-flex items-center gap-xs text-body-sm font-semibold text-primary hover:text-primary-container"
-      >
-        <Icon name="arrow_back" className="text-icon-md" flipRtl />
-        {t("back")}
-      </Link>
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader
+        {...await tenantTrail(cafe.slug, "marketing", { label: t("title") })}
+        title={t("title")}
+        description={t("description")}
+      />
       <PromoManager
         slug={cafe.slug}
         currency={cafe.currency}

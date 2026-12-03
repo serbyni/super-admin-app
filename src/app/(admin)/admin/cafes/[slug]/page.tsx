@@ -16,6 +16,7 @@ import { serverApi } from "@/lib/data/server-api";
 import { CafeAddonsCard } from "./addons-card";
 import { CafeLanguagesCard } from "./languages-card";
 import { cafeRootDomain } from "@/lib/env";
+import { adminCrumbs } from "@/lib/navigation/breadcrumbs";
 
 export const metadata: Metadata = { title: "Café" };
 
@@ -36,14 +37,8 @@ async function Cafe({ params }: { params: PageProps<"/admin/cafes/[slug]">["para
 
   return (
     <>
-      <Link
-        href="/admin/cafes"
-        className="mb-sm inline-flex items-center gap-xs text-body-sm font-semibold text-primary hover:text-primary-container"
-      >
-        <Icon name="arrow_back" className="text-icon-md" flipRtl />
-        All cafés
-      </Link>
       <PageHeader
+        breadcrumb={adminCrumbs({ label: "Cafés", href: "/admin/cafes" }, { label: c.name })}
         title={c.name}
         description={cafeHost(c.slug, cafeRootDomain())}
         actions={

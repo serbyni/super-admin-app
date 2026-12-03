@@ -8,6 +8,7 @@ import { requireAdmin } from "@/lib/auth/admin";
 import { serverApi } from "@/lib/data/server-api";
 import { languageLabel } from "@/lib/i18n/languages";
 import { DecideButtons } from "./decide-buttons";
+import { adminCrumbs } from "@/lib/navigation/breadcrumbs";
 
 export const metadata: Metadata = { title: "Languages" };
 
@@ -105,6 +106,7 @@ export default function LanguagesPage({ searchParams }: PageProps<"/admin/langua
   return (
     <AdminShell active="/admin/languages">
       <PageHeader
+        breadcrumb={adminCrumbs({ label: "Languages" })}
         title="Languages"
         description="Requests from café owners for extra menu languages (beyond English, French and Arabic)."
       />

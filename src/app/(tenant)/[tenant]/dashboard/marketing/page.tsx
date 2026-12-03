@@ -9,6 +9,7 @@ import { requireTenantAccess } from "@/lib/access/server";
 import { tenantDashboard } from "@/lib/auth/routes";
 import { serverApi } from "@/lib/data/server-api";
 import { AddonCards } from "./addon-cards";
+import { tenantTrail } from "@/lib/navigation/tenant-trail";
 
 export async function generateMetadata(): Promise<Metadata> {
   await applyOwnerLocale();
@@ -29,7 +30,11 @@ async function Marketing({
   if (!cafe) notFound();
   return (
     <TenantShell cafe={cafe} email={user.email} active="marketing">
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader
+        {...await tenantTrail(cafe.slug, "marketing")}
+        title={t("title")}
+        description={t("description")}
+      />
       <AddonCards
         slug={cafe.slug}
         addons={addons}
