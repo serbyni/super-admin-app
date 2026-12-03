@@ -1,5 +1,15 @@
+"use client";
+
 import { Bagel_Fat_One, Lalezar } from "next/font/google";
 import type { CSSProperties } from "react";
+import {
+  OccasionBanner,
+  OccasionButtonIcon,
+  OccasionCardBadge,
+  OccasionGarland,
+  OccasionPattern,
+  useOccasionButton,
+} from "@/components/occasions/occasion-decor";
 import { Icon } from "@/components/ui/icon";
 import type { CafePalette } from "@/lib/cafes/theme";
 import { mediaUrl } from "@/lib/media/config";
@@ -18,7 +28,8 @@ import {
  * renders (Kiln-style): the hero over the cup with the chunky display font and the coloured word,
  * "Today's pour", the dark highlights band, "How ordering works" as numbered photo cards, the
  * story + gallery in a dark block, the menu in big type. Colours are per-café runtime values
- * (inline styles), not design tokens.
+ * (inline styles), not design tokens. Inside an OccasionProvider it also shows the occasion's
+ * decorations where the café site shows them (pattern, garland, banner, buttons, card corners).
  */
 
 // Same faces as the café site; loaded only where the preview is shown.
@@ -101,6 +112,7 @@ export function WebsitePreview({
   featured = [],
   labels = PREVIEW_EN,
   locale = "en",
+  framed = true,
 }: {
   website: Website;
   palette: CafePalette;
@@ -112,8 +124,11 @@ export function WebsitePreview({
   labels?: PreviewLabels;
   /** Language of the previewed texts (Arabic uses the Arabic display face). */
   locale?: string;
+  /** Own rounded frame (editor) or fill the parent's screen (occasion device preview). */
+  framed?: boolean;
 }) {
   const p = palette;
+  const festive = useOccasionButton();
   const display: CSSProperties = {
     fontFamily: `${(locale === "ar" ? lalezar : bagel).style.fontFamily}, sans-serif`,
   };
@@ -131,16 +146,19 @@ export function WebsitePreview({
     <div
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className="mx-auto w-full max-w-card-sm overflow-hidden rounded-2xl border border-surface-container-high shadow-card-warm"
+      className={`relative isolate w-full ${framed ? "mx-auto max-w-card-sm overflow-hidden rounded-2xl border border-surface-container-high shadow-card-warm" : "min-h-full"}`}
       style={{ backgroundColor: p.surface, color: p.onSurface }}
     >
+      <OccasionPattern />
       <div
-        className="flex items-center gap-xs px-md py-sm text-body-md font-bold"
-        style={{ color: p.primary }}
+        className="relative z-20 flex items-center gap-xs px-md py-sm text-body-md font-bold"
+        style={{ color: p.primary, backgroundColor: p.surface }}
       >
         <Icon name="local_cafe" className="text-icon-lg" />
         <span className="truncate">{cafeName}</span>
+        <OccasionGarland />
       </div>
+      <OccasionBanner closable={false} closeLabel="" className="mx-sm mt-lg" />
 
       {/* Hero over the cup */}
       <section
@@ -167,16 +185,18 @@ export function WebsitePreview({
           </p>
         ) : null}
         <span
-          className="flex w-fit items-center gap-xs rounded-xl px-md py-sm text-body-sm font-semibold"
+          className={`flex w-fit items-center gap-xs rounded-xl px-md py-sm text-body-sm font-semibold ${festive}`}
           style={{ backgroundColor: p.deep, color: p.onDeep }}
         >
           <Icon name="menu_book" className="text-icon-md" /> {labels.viewMenu}
+          <OccasionButtonIcon />
         </span>
         {featured[0] ? (
           <div
-            className="mt-sm flex flex-col gap-xs border-t pt-sm"
+            className="relative mt-sm flex flex-col gap-xs border-t pt-sm"
             style={{ borderColor: p.variant }}
           >
+            <OccasionCardBadge className="end-0 top-xs h-12 w-12" />
             <span className="text-caption tracking-widest uppercase" style={{ color: p.primary }}>
               {labels.today ?? PREVIEW_EN.today}
             </span>
@@ -222,7 +242,8 @@ export function WebsitePreview({
                 <Accent text={s.title} color={p.primary} />
               </h2>
               {s.text ? <p className="text-caption opacity-80">{s.text}</p> : null}
-              <ol className="flex flex-col">
+              <ol className="relative flex flex-col">
+                <OccasionCardBadge />
                 {labels.steps.slice(0, 3).map((label, n) => {
                   const tone = [
                     [p.container, p.onContainer, p.primary],
@@ -323,7 +344,8 @@ export function WebsitePreview({
                 {labels.popular ?? PREVIEW_EN.popular}
               </span>
             ) : null}
-            <ul className="flex flex-col">
+            <ul className="relative flex flex-col">
+              <OccasionCardBadge className="end-0 -top-10 h-12 w-12" />
               {(featured.length
                 ? featured
                 : [

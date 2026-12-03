@@ -750,7 +750,10 @@
     "anAddon": "Une option",
     "addonLoyalty": "Points de fidélité",
     "addonWheel": "Roue de la chance",
-    "addonPromo": "Codes promo"
+    "addonPromo": "Codes promo",
+    "anOccasion": "Une occasion",
+    "occasionTitle": "Décorations {occasion} disponibles",
+    "occasionBody": "À partir du {date} : prévisualisez-les et activez-les dans Site web › Occasion."
   },
   "authShell": {
     "publicSite": "Site public",
@@ -2038,5 +2041,51 @@
     "label": "Fil d'Ariane",
     "dashboard": "Tableau de bord",
     "noAccess": "Accès refusé"
+  },
+  "occasions": {
+    "modeLabel": "Mode du site",
+    "modeSite": "Site",
+    "modeOccasion": "Occasion",
+    "newCount": "{count} nouvelle(s)",
+    "title": "Occasions",
+    "intro": "Habillez votre site pour le Ramadan, l'Aïd, Noël, l'été… Les décorations s'affichent seulement entre les dates de l'occasion, puis disparaissent toutes seules.",
+    "none": "Aucune occasion pour le moment. Nous vous préviendrons environ une semaine avant la prochaine.",
+    "live": "En cours",
+    "from": "À partir du {date}",
+    "dates": "{from} – {to}",
+    "onSite": "Sur votre site",
+    "show": "Afficher sur mon site",
+    "showLive": "Affichée sur votre site maintenant, jusqu'au {to}.",
+    "showSoon": "Affichée sur votre site du {from} au {to}.",
+    "off": "Non affichée sur votre site.",
+    "partsTitle": "Que décorer",
+    "parts": {
+      "background": "Fond de page et animation",
+      "cards": "Cartes des articles",
+      "buttons": "Boutons principaux",
+      "header": "Guirlande sous l'en-tête",
+      "banner": "Bannière de vœux",
+      "empty": "Carte « Menu bientôt disponible »",
+      "book": "Menu livre 3D"
+    },
+    "greeting": "Vœux",
+    "greetingHint": "Affichés sur la bannière. Laissez une langue vide pour garder les vœux par défaut.",
+    "save": "Enregistrer",
+    "saved": "Enregistré — votre site est à jour",
+    "saveFailed": "Enregistrement impossible. Réessayez.",
+    "over": "Cette occasion est terminée — rechargez la page.",
+    "tooLong": "Les vœux sont limités à 60 caractères.",
+    "preview": "Aperçu",
+    "previewHome": "Accueil",
+    "previewMenu": "Menu",
+    "phone": "Téléphone",
+    "tablet": "Tablette",
+    "desktop": "Ordinateur",
+    "fullscreen": "Plein écran",
+    "closeFullscreen": "Fermer",
+    "previewNote": "L'aperçu montre les décorations même quand elles sont désactivées.",
+    "search": "Rechercher dans le menu",
+    "comingSoonTitle": "Menu bientôt disponible",
+    "comingSoonBody": "Le café prépare son menu."
   }
 }

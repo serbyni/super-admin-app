@@ -40,6 +40,7 @@ const NAV: ShellNavItem[] = [
   { href: "/admin/cafes", icon: "storefront", label: "Cafés" },
   { href: "/admin/languages", icon: "translate", label: "Languages", badge: badge("languages") },
   { href: "/admin/addons", icon: "campaign", label: "Add-ons", badge: badge("addons") },
+  { href: "/admin/occasions", icon: "celebration", label: "Occasions" },
   {
     href: "/admin/notifications",
     icon: "notifications",

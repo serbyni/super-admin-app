@@ -53,4 +53,17 @@ describe("add-on notifications", () => {
     expect(no.title).toBe("Promo codes was not activated");
     expect(no.body).toContain("Later");
   });
+
+  it("tells the owner an occasion is available and opens the Occasion mode", () => {
+    const d = n("occasion_available", {
+      cafe_slug: "lune",
+      occasion: "ramadan",
+      occasion_name: { fr: "Ramadan", en: "Ramadan", ar: "رمضان" },
+      starts_on: "2027-02-08",
+      window_id: "w1",
+    });
+    expect(d.title).toBe("Ramadan decorations are available");
+    expect(d.body).toContain("February 8");
+    expect(d.href).toBe("/lune/dashboard/website?mode=occasion&occasion=w1");
+  });
 });

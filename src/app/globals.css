@@ -154,6 +154,25 @@
 }
 
 @theme {
+  /* Occasions: festive buttons (a short wiggle every few seconds) and tall ambient panels. */
+  --animate-wiggle: wiggle 5s ease-in-out infinite;
+  @keyframes wiggle {
+    0%,
+    84%,
+    100% {
+      transform: rotate(0);
+    }
+    88% {
+      transform: rotate(-4deg) scale(1.03);
+    }
+    92% {
+      transform: rotate(4deg) scale(1.03);
+    }
+    96% {
+      transform: rotate(-2deg);
+    }
+  }
+  --aspect-tall: 9 / 16;
   /* Typography scale (Stitch) */
   --text-display-lg: 40px;
   --text-display-lg--line-height: 1.2;

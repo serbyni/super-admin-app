@@ -750,7 +750,10 @@
     "anAddon": "An add-on",
     "addonLoyalty": "Loyalty points",
     "addonWheel": "Lucky wheel",
-    "addonPromo": "Promo codes"
+    "addonPromo": "Promo codes",
+    "anOccasion": "An occasion",
+    "occasionTitle": "{occasion} decorations are available",
+    "occasionBody": "From {date}: preview them and switch them on in Website › Occasion."
   },
   "authShell": {
     "publicSite": "Public site",
@@ -2038,5 +2041,51 @@
     "label": "Breadcrumb",
     "dashboard": "Dashboard",
     "noAccess": "No access"
+  },
+  "occasions": {
+    "modeLabel": "Website mode",
+    "modeSite": "Site",
+    "modeOccasion": "Occasion",
+    "newCount": "{count} new",
+    "title": "Occasions",
+    "intro": "Dress up your website for Ramadan, Eid, Christmas, the summer… Decorations show only between the occasion's dates, then go away by themselves.",
+    "none": "No occasion right now. We'll tell you about a week before the next one.",
+    "live": "Now",
+    "from": "From {date}",
+    "dates": "{from} – {to}",
+    "onSite": "On your site",
+    "show": "Show on my website",
+    "showLive": "Shown on your site now, until {to}.",
+    "showSoon": "Shown on your site from {from} to {to}.",
+    "off": "Not shown on your site.",
+    "partsTitle": "What to decorate",
+    "parts": {
+      "background": "Page background and animation",
+      "cards": "Item cards",
+      "buttons": "Main buttons",
+      "header": "Garland under the header",
+      "banner": "Greeting banner",
+      "empty": "“Menu coming soon” card",
+      "book": "3D menu book"
+    },
+    "greeting": "Greeting",
+    "greetingHint": "Shown on the banner. Leave a language empty to use the default greeting.",
+    "save": "Save",
+    "saved": "Saved — your website is updated",
+    "saveFailed": "Could not save. Please try again.",
+    "over": "This occasion is over — reload the page.",
+    "tooLong": "Greetings are limited to 60 characters.",
+    "preview": "Preview",
+    "previewHome": "Home",
+    "previewMenu": "Menu",
+    "phone": "Phone",
+    "tablet": "Tablet",
+    "desktop": "Computer",
+    "fullscreen": "Full screen",
+    "closeFullscreen": "Close",
+    "previewNote": "The preview shows the decorations even while they are switched off.",
+    "search": "Search the menu",
+    "comingSoonTitle": "Menu coming soon",
+    "comingSoonBody": "The café is preparing its menu."
   }
 }

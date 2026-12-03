@@ -2,6 +2,7 @@ import en from "../../../messages/en.json";
 import { tenantDashboard, tenantSettings } from "@/lib/auth/routes";
 import type { AppNotification } from "@/lib/data/services/notification-types";
 import { languageLabel } from "@/lib/i18n/languages";
+import { triText } from "@/lib/occasions/schema";
 
 type Key = keyof typeof en.notifications;
 /** Translator of the "notifications" namespace (useTranslations / getTranslations). */
@@ -101,6 +102,25 @@ export function describeNotification(
         body: n.data.note ? t("noteSuffix", { body, note: n.data.note }) : body,
         href: n.data.cafeSlug
           ? `${tenantDashboard(n.data.cafeSlug).replace(/\/$/, "")}/marketing`
+          : "/auth/home",
+      };
+    }
+    case "occasion_available": {
+      const occasion = triText(n.data.occasionName, locale) || t("anOccasion");
+      const date = n.data.startsOn
+        ? new Intl.DateTimeFormat(locale, {
+            day: "numeric",
+            month: "long",
+            timeZone: "UTC",
+          }).format(new Date(`${n.data.startsOn}T00:00:00Z`))
+        : "";
+      const query = n.data.windowId ? `&occasion=${n.data.windowId}` : "";
+      return {
+        icon: "celebration",
+        title: t("occasionTitle", { occasion }),
+        body: t("occasionBody", { date }),
+        href: n.data.cafeSlug
+          ? `${tenantDashboard(n.data.cafeSlug).replace(/\/$/, "")}/website?mode=occasion${query}`
           : "/auth/home",
       };
     }

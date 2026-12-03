@@ -1,9 +1,12 @@
 "use server";
 
+import { z } from "zod";
 import { ensureCan } from "@/lib/access/server";
 import { msg } from "@/i18n/msg";
 import { inputField, isDataError } from "@/lib/data/errors";
 import { serverApi } from "@/lib/data/server-api";
+import { greetingSchema } from "@/lib/occasions/manage";
+import { OCCASION_PARTS } from "@/lib/occasions/schema";
 import { websiteErrors, websiteSchema, type Website } from "@/lib/website/schema";
 
 export type WebsiteResult =
@@ -64,4 +67,36 @@ export async function discardWebsiteAction(slug: string): Promise<WebsiteResult>
     if (isDataError(e)) return failed(msg("discardFailed"));
     throw e;
   }
+}
+
+/** Done, or why not: an "occasions" message key, or a translatable access message. */
+export type OccasionResult =
+  | { ok: true }
+  | { ok: false; code: "tooLong" | "saveFailed" | "over" }
+  | { ok: false; message: string };
+
+/**
+ * Switches an occasion on/off for the café, with the parts to decorate and the greeting. Saved
+ * at once (no draft): it only shows between the occasion's dates.
+ */
+export async function saveOccasionAction(
+  slug: string,
+  windowId: string,
+  input: { enabled: boolean; parts: string[]; greeting: Record<string, string> },
+): Promise<OccasionResult> {
+  const gate = await ensureCan(slug, "website.edit");
+  if (!gate.ok) return { ok: false, message: gate.message };
+  const parts = z.array(z.enum(OCCASION_PARTS)).safeParse(input.parts);
+  const greeting = greetingSchema.safeParse(input.greeting);
+  if (!greeting.success) return { ok: false, code: "tooLong" };
+  if (!parts.success || typeof input.enabled !== "boolean")
+    return { ok: false, code: "saveFailed" };
+  try {
+    await serverApi().occasions.save(slug, windowId, input.enabled, parts.data, greeting.data);
+  } catch (e) {
+    if (isDataError(e, "invalid_status")) return { ok: false, code: "over" };
+    if (isDataError(e)) return { ok: false, code: "saveFailed" };
+    throw e;
+  }
+  return { ok: true };
 }

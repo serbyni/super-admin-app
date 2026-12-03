@@ -12,6 +12,7 @@ import { OrdersService } from "./services/orders";
 import { StatsService } from "./services/stats";
 import { MenuService } from "./services/menu";
 import { NotificationsService } from "./services/notifications";
+import { OccasionsService } from "./services/occasions";
 import { OnboardingService } from "./services/onboarding";
 import { OwnersService } from "./services/owners";
 import { TablesService } from "./services/tables";
@@ -41,6 +42,8 @@ export class ServerApi {
   readonly languages: LanguagesService;
   /** Marketing add-ons (loyalty, wheel, promo): prices, per-café state, requests. */
   readonly marketing: MarketingService;
+  /** Occasions (seasonal decorations): owner choice, admin catalogue. */
+  readonly occasions: OccasionsService;
   /** Orders of the owner's café (board, history, ordering switch). */
   readonly access: AccessService;
   readonly orders: OrdersService;
@@ -64,6 +67,7 @@ export class ServerApi {
     this.menu = new MenuService(db);
     this.languages = new LanguagesService(db);
     this.marketing = new MarketingService(db);
+    this.occasions = new OccasionsService(db);
     this.access = new AccessService(db);
     this.orders = new OrdersService(db);
     this.stats = new StatsService(db);

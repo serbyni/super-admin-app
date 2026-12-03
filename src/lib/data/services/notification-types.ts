@@ -6,7 +6,8 @@ export type NotificationType =
   | "language_requested"
   | "language_request_decided"
   | "addon_requested"
-  | "addon_decided";
+  | "addon_decided"
+  | "occasion_available";
 
 export type AppNotification = {
   id: string;
@@ -23,6 +24,12 @@ export type AppNotification = {
     /** Marketing add-ons: which add-on and the decision (active / declined / ended). */
     addon?: string;
     status?: string;
+    /** Occasions: which one (key + names), its period and the period id. */
+    occasion?: string;
+    occasionName?: { fr?: string; en?: string; ar?: string };
+    startsOn?: string;
+    endsOn?: string;
+    windowId?: string;
   };
   createdAt: string;
   readAt: string | null;
@@ -50,6 +57,14 @@ export function toAppNotification(r: {
       note: typeof d.note === "string" && d.note ? d.note : undefined,
       addon: typeof d.addon === "string" ? d.addon : undefined,
       status: typeof d.status === "string" ? d.status : undefined,
+      occasion: typeof d.occasion === "string" ? d.occasion : undefined,
+      occasionName:
+        d.occasion_name && typeof d.occasion_name === "object"
+          ? (d.occasion_name as { fr?: string; en?: string; ar?: string })
+          : undefined,
+      startsOn: typeof d.starts_on === "string" ? d.starts_on : undefined,
+      endsOn: typeof d.ends_on === "string" ? d.ends_on : undefined,
+      windowId: typeof d.window_id === "string" ? d.window_id : undefined,
     },
     createdAt: r.created_at,
     readAt: r.read_at ?? null,
