@@ -2,7 +2,9 @@ import Link from "next/link";
 import { Suspense, type CSSProperties, type ReactNode } from "react";
 import { signOut } from "@/app/auth/actions";
 import { LiveNotificationsForUser } from "@/components/notifications/live-notifications-for-user";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Icon } from "@/components/ui/icon";
+import type { BreadcrumbItem } from "@/lib/navigation/breadcrumbs";
 
 export type ShellNavItem = {
   href: string;
@@ -165,14 +167,21 @@ export function PageHeader({
   title,
   description,
   actions,
+  breadcrumb,
+  breadcrumbLabel = "Breadcrumb",
 }: {
   title: string;
   description?: string;
   actions?: ReactNode;
+  /** Trail to this page (from @/lib/navigation/breadcrumbs); shown above the title. */
+  breadcrumb?: BreadcrumbItem[];
+  /** Accessible name of the breadcrumb (translated; default English for the admin console). */
+  breadcrumbLabel?: string;
 }) {
   return (
     <div className="mb-lg flex flex-col gap-sm sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
+        {breadcrumb ? <Breadcrumb items={breadcrumb} label={breadcrumbLabel} /> : null}
         <h1 className="text-display-lg text-primary">{title}</h1>
         {description ? <p className="mt-xs text-on-surface-variant">{description}</p> : null}
       </div>

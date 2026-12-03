@@ -26,6 +26,7 @@ import { MenuDisplayTab } from "./menu-display-tab";
 import { LanguagesTab } from "./languages-tab";
 import { formatDateTime } from "@/config/locale";
 import { CafeSettingsForm } from "./forms";
+import { tenantTrail } from "@/lib/navigation/tenant-trail";
 
 export async function generateMetadata(): Promise<Metadata> {
   await applyOwnerLocale();
@@ -69,7 +70,11 @@ async function Settings({
 
   return (
     <TenantShell cafe={cafe} email={user.email} active="settings">
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader
+        {...await tenantTrail(cafe.slug, "settings", { label: t(tab.label) })}
+        title={t("title")}
+        description={t("description")}
+      />
       <nav
         aria-label={t("title")}
         className="mb-lg flex gap-xs overflow-x-auto border-b border-surface-container-high"

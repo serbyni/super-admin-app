@@ -2029,5 +2029,10 @@
       "inactive": "Activate the Lucky wheel add-on first.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb",
+    "dashboard": "Dashboard",
+    "noAccess": "No access"
   }
 }

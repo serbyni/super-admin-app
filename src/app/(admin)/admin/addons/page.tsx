@@ -8,6 +8,7 @@ import { requireAdmin } from "@/lib/auth/admin";
 import { serverApi } from "@/lib/data/server-api";
 import type { AddonRowStatus } from "@/lib/marketing/addons";
 import { ADDON_LABEL, AddonAdminButtons, AddonPrices } from "./controls";
+import { adminCrumbs } from "@/lib/navigation/breadcrumbs";
 
 export const metadata: Metadata = { title: "Add-ons" };
 
@@ -136,6 +137,7 @@ export default function AddonsPage({ searchParams }: PageProps<"/admin/addons">)
   return (
     <AdminShell active="/admin/addons">
       <PageHeader
+        breadcrumb={adminCrumbs({ label: "Add-ons" })}
         title="Add-ons"
         description="Marketing add-ons (loyalty, lucky wheel, promo codes): prices, owner requests and active cafés. Activate once the owner has paid."
       />

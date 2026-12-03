@@ -5,6 +5,7 @@ import { AdminShell, PageHeader } from "@/components/admin/admin-shell";
 import { Icon } from "@/components/ui/icon";
 import { listBusinessTypesForAdmin } from "./data";
 import { SortableBusinessTypes } from "./sortable-table";
+import { adminCrumbs } from "@/lib/navigation/breadcrumbs";
 
 export const metadata: Metadata = { title: "Business types" };
 
@@ -46,6 +47,7 @@ export default function BusinessTypesPage({ searchParams }: PageProps<"/admin/bu
   return (
     <AdminShell active="/admin/business">
       <PageHeader
+        breadcrumb={adminCrumbs({ label: "Business types" })}
         title="Business types"
         description="Categories café owners choose when they register, in this order. Types in use can be deactivated but not deleted."
         actions={

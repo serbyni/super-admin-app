@@ -17,6 +17,7 @@ import { cafePalette } from "@/lib/cafes/theme";
 import { serverApi } from "@/lib/data/server-api";
 import { siteUrl } from "@/lib/env";
 import { TablesManager } from "./manager";
+import { tenantTrail } from "@/lib/navigation/tenant-trail";
 
 export async function generateMetadata(): Promise<Metadata> {
   await applyOwnerLocale();
@@ -65,7 +66,11 @@ async function Tables({
 
   return (
     <TenantShell cafe={cafe} email={user.email} active="tables">
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader
+        {...await tenantTrail(cafe.slug, "tables")}
+        title={t("title")}
+        description={t("description")}
+      />
       <section aria-label={ts("label")} className="mb-lg flex flex-col gap-sm">
         <PeriodBar
           period={period}

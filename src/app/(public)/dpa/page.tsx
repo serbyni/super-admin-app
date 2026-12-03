@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PublicBreadcrumb } from "@/components/public-breadcrumb";
 import { DPA_VERSION } from "@/config/legal";
 
 export const metadata: Metadata = { title: "Data Processing Agreement" };
@@ -7,6 +8,7 @@ export const metadata: Metadata = { title: "Data Processing Agreement" };
 export default function DpaPage() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-md px-gutter py-xl">
+      <PublicBreadcrumb title="Data Processing Agreement" route="/dpa" />
       <p className="w-fit rounded-full bg-secondary-container px-md py-xs text-caption font-semibold text-on-secondary-container uppercase">
         Draft · version {DPA_VERSION}
       </p>

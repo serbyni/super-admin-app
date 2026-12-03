@@ -18,6 +18,7 @@ import { menuSales, noSaleItems } from "@/lib/stats/page-schemas";
 import { delta, resolvePeriod, todayIn } from "@/lib/stats/period";
 import { MenuManager } from "./manager";
 import { CategoriesTab, TagsTab } from "./tables";
+import { tenantTrail } from "@/lib/navigation/tenant-trail";
 
 export async function generateMetadata(): Promise<Metadata> {
   await applyOwnerLocale();
@@ -100,6 +101,7 @@ async function MenuPage({
   return (
     <TenantShell cafe={cafe} email={user.email} active="menu">
       <PageHeader
+        {...await tenantTrail(cafe.slug, "menu")}
         title={t("title")}
         description={
           items

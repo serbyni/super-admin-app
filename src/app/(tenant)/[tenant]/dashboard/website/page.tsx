@@ -13,6 +13,7 @@ import { tenantDashboard } from "@/lib/auth/routes";
 import { formatPrice } from "@/lib/menu/schema";
 import { SPECIALTIES_MAX, defaultWebsite, withAllSections } from "@/lib/website/schema";
 import { WebsiteEditor } from "./editor";
+import { tenantTrail } from "@/lib/navigation/tenant-trail";
 
 export async function generateMetadata(): Promise<Metadata> {
   await applyOwnerLocale();
@@ -47,6 +48,7 @@ async function Website({ params }: { params: PageProps<"/[tenant]/dashboard/webs
   return (
     <TenantShell cafe={cafe} email={user.email} active="website">
       <PageHeader
+        {...await tenantTrail(cafe.slug, "website")}
         title={t("title")}
         description={t("description")}
         actions={<CafePageLink slug={cafe.slug} />}
